@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F7F5EF">
+<meta name="theme-color" content="#FBF9F4">
 <meta name="app-version" content="1.2.0">
 <title>P.proj</title>
 <style>
 :root{
-  --bg:#F7F5EF; --card:#FDFCF9; --field:#F1EFE7; --field2:#E9E7E0;
+  --bg:#FBF9F4; --card:#FFFEFC; --field:#F4F2EC; --field2:#EDEAE3;
   --ink:#293840; --sub:#5F6E79; --line:#E2DFD5; --line2:#D3CFC4;
-  --accent:#D4A373; --blue:#8DA9C4; --warn:#B36A5E; --ok:#4F7A5C;
-  --checker-a:#DCD9D0; --checker-b:#F2F0E9; --checker-base:#F7F5EF;
-  --frame:#293840; --halo:#F7F5EF;
+  --accent:#D88A62; --blue:#8DA9C4; --warn:#B36A5E; --ok:#4F7A5C;
+  --checker-a:#E2DFD8; --checker-b:#F7F5F0; --checker-base:#FBF9F4;
+  --frame:#293840; --halo:#FBF9F4;
   --shadow:none; --r:6px; --r-s:4px;
 }
 body.dark{
   --bg:#0A0B0C; --card:#15171A; --field:#1C1F22; --field2:#111315;
   --ink:#E9E4DC; --sub:#9D968C; --line:#2A2D31; --line2:#3A3E43;
-  --accent:#D08A4F; --blue:#8DA9C4; --warn:#D0785E; --ok:#8FA98F;
+  --accent:#D27C55; --blue:#8DA9C4; --warn:#D0785E; --ok:#8FA98F;
   --checker-a:#1D2022; --checker-b:#24272A; --checker-base:#121415;
   --frame:#E9E4DC; --halo:#0A0B0C;
 }
@@ -96,6 +96,7 @@ body:not(.app-stack) .stage-tools{display:flex;align-items:center;gap:8px;min-wi
 body:not(.app-stack) .stage-tools #renderStatus{max-width:46vw}
 body:not(.app-stack) .side{grid-area:side;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 body:not(.app-stack) .side-scroll{padding:7px;gap:7px}
+body:not(.app-stack) .side-scroll > *{flex:0 0 auto}
 body:not(.app-stack) .side .params{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:5px;height:auto;padding:0;min-height:0}
 body:not(.app-stack) .side .params .p-grid,
 body:not(.app-stack) .side .params .p-ctx,
@@ -188,6 +189,29 @@ body:not(.app-stack) .hint{display:block!important}
 .src-wrap{position:relative;aspect-ratio:2/1;border:1px solid var(--line);background-color:var(--checker-base);background-image:linear-gradient(45deg,var(--checker-a) 25%,transparent 25%),linear-gradient(-45deg,var(--checker-a) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--checker-a) 75%),linear-gradient(-45deg,transparent 75%,var(--checker-a) 75%);background-size:14px 14px;background-position:0 0,0 7px,7px -7px,-7px 0;overflow:hidden}
 #srcPreview{display:block;width:100%;height:100%}
 .src-badge{position:absolute;right:3px;bottom:3px;background:var(--card);border:1px solid var(--line);color:var(--sub);font:700 7.5px/1.4 ui-monospace,monospace;letter-spacing:.08em;padding:1px 4px}
+.src-range{margin-top:6px;border-top:1px solid var(--line);padding-top:5px}
+.src-range-bar{display:flex;align-items:center;gap:6px;margin-top:6px;min-width:0}
+.src-range-summary{flex:1 1 auto;min-width:0;font-size:8px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src-range-toggle{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-size:8.5px;line-height:1;padding:5px 7px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.src-range-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.src-range-chev{display:inline-block;font-size:8px;transition:transform .15s}
+#srcRangeToggle[aria-expanded="true"] .src-range-chev{transform:rotate(180deg)}
+.src-range-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.src-range-head b{font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+.src-range-reset{border:1px solid var(--line);background:var(--field);color:var(--sub);font-size:8px;line-height:1;padding:3px 6px;border-radius:4px;cursor:pointer}
+.src-range-body{display:flex;align-items:flex-start;gap:7px;min-width:0}
+.src-range-fields{flex:1 1 auto;min-width:0}
+#srcRangePreview{flex:0 0 auto;width:112px;height:56px;border:1px solid var(--line);border-radius:3px;background:var(--field);display:block}
+.src-range-row{display:flex;align-items:center;gap:3px;margin-top:3px;font-size:8.5px;color:var(--sub);min-width:0}
+.src-range-row>span:first-child{flex:0 0 auto}
+.src-range-row input{flex:1 1 0;width:0;min-width:0;height:22px;padding:2px 4px;font-size:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:4px;text-align:right}
+.src-range-row .deg,.src-range-row .sep{flex:0 0 auto}
+.src-range-row .sep{font-size:8px;color:var(--sub)}
+.src-range .hint{margin-top:3px}
+body.lang-en .src-range-row{font-size:8px}
+body.lang-en .src-range-row input{font-size:9px}
+body.lang-en .src-range-toggle{font-size:7.7px}
+body.lang-en .src-range-summary{font-size:7.5px}
 .tab-panel{display:none}
 .tab-panel.on{display:block}
 .side-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:5px;margin-bottom:6px;border-bottom:1px solid var(--line)}
@@ -335,11 +359,14 @@ input[type=range].custom-slider::-moz-range-thumb{width:11px;height:11px;border-
 body.app-stack{overflow:auto;padding-bottom:env(safe-area-inset-bottom)}
 body.app-stack .app{display:flex;flex-direction:column;height:auto;min-height:100vh;gap:7px;padding:7px}
 body.app-stack .topbar{order:1;height:46px;flex:0 0 auto}
+.tab-scroll-hint{display:none}
+body.app-stack .tab-scroll-hint{order:2;display:none;align-items:center;justify-content:center;gap:6px;min-height:22px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--sub);font-size:9px;font-weight:600;letter-spacing:.02em;line-height:1.3;text-align:center}
+body.app-stack .tab-scroll-hint.on{display:flex}
 body.app-stack .brand{padding:0 8px}
 body.app-stack .brand .bs{display:none}
 body.app-stack #tabs button{font-size:10px;gap:4px}
 body.app-stack #tabs button .idx{display:none}
-body.app-stack .rail{order:2;flex:0 0 auto;flex-direction:row;height:40px;padding:4px;gap:4px}
+body.app-stack .rail{order:3;flex:0 0 auto;flex-direction:row;height:40px;padding:4px;gap:4px}
 body.app-stack .rail-btn{flex:1;height:30px;flex-direction:row;gap:6px}
 body.app-stack .rail-btn .ri{width:14px;height:14px}
 body.app-stack .rail-btn .ri svg{width:14px;height:14px}
@@ -358,6 +385,8 @@ body.app-stack .image-panel{order:3}
 body.app-stack .side-group{order:5}
 body.app-stack .about{order:8;margin:0}
 body.app-stack .action-bar{order:7;position:sticky;bottom:0;z-index:50;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border:1px solid var(--line);background:var(--card)}
+body.app-stack .action-options{flex-wrap:wrap;gap:4px 6px}
+body.app-stack #renderStatus{flex:1 0 100%;order:3;text-align:left;font-size:8px;padding-top:1px}
 body.app-stack .src-wrap{max-height:260px}
 
 @media (max-width:1100px){
@@ -440,6 +469,25 @@ body.app-stack .topbar{position:sticky;top:0;z-index:60}
 .picker-item.on{border-color:var(--accent);background:var(--card);font-weight:600}
 @media (orientation:portrait){.picker-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:420px){.picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* English UI layout tuning */
+body.lang-en #tabs button{font-size:9.4px;padding:0 6px;gap:4px}
+body.lang-en.app-stack #tabs button{font-size:8.4px;padding:0 2px;gap:2px;min-width:max-content;flex:1 1 auto;white-space:nowrap;letter-spacing:0}
+body.lang-en.app-stack .bar-pick{padding:0 4px!important;gap:3px}
+body.lang-en.app-stack .bar-pick .bp-title,body.lang-en.app-stack .bar-pick .bp-val{font-size:7.8px!important}
+body.lang-en .ctx-row label{flex-basis:64px;font-size:9px;letter-spacing:0;text-transform:none}
+body.lang-en .ctrl-row>label{flex-basis:62px;font-size:8.6px;letter-spacing:0;text-transform:none}
+body.lang-en #panel-planet .ctx-row label{flex-basis:64px;font-size:8.6px}
+body.lang-en .p-title{letter-spacing:0}
+body.lang-en .panel-head b,body.lang-en .side-head b{letter-spacing:0}
+body.lang-en .pp-key{flex-basis:38px}
+body.lang-en #projPickBtn .pp-title{font-size:12.5px;letter-spacing:0}
+body.lang-en .bp-title{font-size:8.5px}
+body.lang-en .bp-title{letter-spacing:0}
+body.lang-en .mini-head b{letter-spacing:0}
+body.lang-en .proj-zh{display:none!important}
+body.lang-en .proj-text{justify-content:center}
+body.lang-en .grid .p-tag,body.lang-en .p-row .hint{letter-spacing:0}
 
 /* ===== 单文件 · 竖版极简 ===== */
 .back-home,#layoutBtn,.side-info,details.about,.p-readout{display:none!important}
@@ -538,7 +586,7 @@ body.app-stack.adv-hidden .params>.pcell:not(.adv-opt){grid-column:1/-1!importan
 body.app-stack.input-focus .action-bar{display:none!important}
 body.app-stack.actionbar-focus .save-row{display:none!important}
 #projPickBtn{height:auto!important;min-height:0;padding:8px 11px!important;border:1px solid var(--line2)!important;border-radius:9px!important;background:var(--card)!important;color:var(--ink)!important;box-shadow:0 2px 10px rgba(31,41,48,.035);display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:14px;text-align:left!important}
-#projPickBtn:hover{border-color:var(--accent)!important;box-shadow:0 3px 14px rgba(212,163,115,.12)}
+#projPickBtn:hover{border-color:var(--accent)!important;box-shadow:0 3px 14px rgba(216,138,98,.12)}
 #projPickBtn .pp-title{flex:0 0 auto;font-family:"Kaiti SC","STKaiti","KaiTi","Noto Serif CJK SC","Songti SC","SimSun",serif;font-size:20px;font-weight:700;letter-spacing:.06em;line-height:1;color:var(--ink);white-space:nowrap}
 #projPickBtn .pp-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
 #projPickBtn .pp-line{display:flex;align-items:baseline;gap:8px;min-width:0}
@@ -591,18 +639,19 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
 <header class="topbar">
   <nav id="tabs" aria-label="模式">
     <button type="button" data-tab="global" class="on"><span class="idx">01</span>全球投影</button>
-    <button type="button" data-tab="equator"><span class="idx">02</span>变换赤道</button>
-    <button type="button" data-tab="hemisphere"><span class="idx">03</span>半球</button>
-    <button type="button" data-tab="region"><span class="idx">04</span>区域</button>
-    <button type="button" data-tab="planet"><span class="idx">05</span>球面投影</button>
+    <button type="button" data-tab="equator"><span class="idx">02</span>赤道变换</button>
+    <button type="button" data-tab="hemisphere"><span class="idx">03</span>半球投影</button>
+    <button type="button" data-tab="region"><span class="idx">04</span>区域视图</button>
+    <button type="button" data-tab="planet"><span class="idx">05</span>星球仪</button>
     <button type="button" data-tab="inverse"><span class="idx">06</span>逆变换</button>
   </nav>
   <div class="top-util" id="topUtil" aria-label="界面控制"></div>
 </header>
+<div id="tabScrollHint" class="tab-scroll-hint">左右滑动，查看全部 6 个模式 →</div>
 
 <aside class="rail">
-  <button id="railPreview" class="rail-btn" type="button" title="回到预览"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14"/><path d="M3 12h18M12 5v14"/></svg></span><span class="rl">预览</span></button>
-  <button id="themeBtn" class="rail-btn" type="button" title="切换夜间模式"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="7"/><path d="M12 5a7 7 0 0 1 0 14z" fill="currentColor" stroke="none"/></svg></span><span class="rl" id="themeTxt">夜间</span></button>
+  <button id="themeBtn" class="rail-btn" type="button" title="切换主题模式"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="7"/><path d="M12 5a7 7 0 0 1 0 14z" fill="currentColor" stroke="none"/></svg></span><span class="rl" id="themeTxt">深色</span></button>
+  <button id="langBtn" class="rail-btn" type="button" title="切换界面语言" data-i18n-ignore="1"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 6h8M8 4v2M5.5 6c0 3.2 2.1 6.2 5.5 7.3M12 9c-1.1 2.3-3.2 4.3-6.5 5.2"/><path d="m14 20 4-9 4 9M15.5 17h5"/></svg></span><span class="rl" id="langTxt">EN</span></button>
   <button id="resetAllBtn" class="rail-btn" type="button" title="恢复默认参数"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4v6h6"/><path d="M4.5 10a8 8 0 1 1 2 8"/></svg></span><span class="rl">重置</span></button>
 </aside>
 
@@ -615,55 +664,57 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
     <div class="placeholder">
       <div class="ph-grid"></div>
       <div class="ph-title">等待渲染</div>
-      载入 2:1 底图后自动生成 · 棋盘格为投影边界外
+      载入 2:1 源影像后自动生成 · 棋盘格表示投影边界外
     </div>
   </div>
 </main>
 
 <section class="params" id="params">
   <div class="pcell p-grid">
-    <div class="p-title">网格间隔</div>
+    <div class="p-title">经纬网间隔</div>
     <div class="ctx-row"><label for="lonStepSel">经线</label><select id="lonStepSel"></select></div>
     <div class="ctx-row"><label for="latStepSel">纬线</label><select id="latStepSel"></select></div>
     <div class="wheel-row">
       <span class="p-tag">经</span>
-      <button id="btnNoLon" class="btn btn-outline wheel-btn" type="button">不画</button>
+      <button id="btnNoLon" class="btn btn-outline wheel-btn" type="button">不绘制</button>
       <div class="wheel-shell"><div class="wheel-container" id="wheelLon"></div><div class="wheel-fade-left"></div><div class="wheel-fade-right"></div></div>
     </div>
     <div class="wheel-row">
       <span class="p-tag">纬</span>
-      <button id="btnNoLat" class="btn btn-outline wheel-btn" type="button">不画</button>
+      <button id="btnNoLat" class="btn btn-outline wheel-btn" type="button">不绘制</button>
       <div class="wheel-shell"><div class="wheel-container" id="wheelLat"></div><div class="wheel-fade-left"></div><div class="wheel-fade-right"></div></div>
     </div>
-    <div class="hint">滑动选择；选“不画”关闭该方向。</div>
+    <div class="hint">滚动选择；选“不绘制”隐藏该方向。</div>
   </div>
 
   <div class="pcell p-ctx">
-    <div class="p-title">当前参数 <span class="tag" id="ctxTag">全球</span></div>
+    <div class="p-title">投影参数 <span class="tag" id="ctxTag">全球</span></div>
     <div class="ctx-group" data-tab="global">
       <div class="ctx-row"><label for="projLonRange">中央经线</label><input type="range" id="projLonRange" min="-180" max="180" step="0.5" value="0"><input type="number" id="projLon" value="0" step="0.5" class="num-in"></div>
     </div>
     <div class="ctx-group" data-tab="equator" hidden>
-      <div class="ctx-row"><label for="eqSpinRange">自旋</label><input type="range" id="eqSpinRange" min="0" max="360" step="1" value="0"><input type="number" id="eqSpin" value="0" class="num-in"></div>
+      <div class="ctx-row"><label for="eqSpinRange">绕轴旋转</label><input type="range" id="eqSpinRange" min="0" max="360" step="1" value="0"><input type="number" id="eqSpin" value="0" class="num-in"></div>
     </div>
     <div class="ctx-group" data-tab="hemisphere" hidden>
-      <div class="ctx-row"><label for="hemLonRange">中心经</label><input type="range" id="hemLonRange" min="-180" max="180" step="1" value="0"><input type="number" id="hemLon" value="0" class="num-in"></div>
-      <div class="ctx-row"><label for="hemLatRange">中心纬</label><input type="range" id="hemLatRange" min="-90" max="90" step="1" value="0"><input type="number" id="hemLat" value="0" class="num-in"></div>
+      <div class="ctx-row"><label for="hemLonRange">中心经线</label><input type="range" id="hemLonRange" min="-180" max="180" step="1" value="0"><input type="number" id="hemLon" value="0" class="num-in"></div>
+      <div class="ctx-row"><label for="hemLatRange">中心纬度</label><input type="range" id="hemLatRange" min="-90" max="90" step="1" value="0"><input type="number" id="hemLat" value="0" class="num-in"></div>
     </div>
     <div class="ctx-group" data-tab="region" hidden>
-      <div class="ctx-row"><label for="regZoomRange">缩放</label><input type="range" id="regZoomRange" min="0.5" max="6" step="0.1" value="1"><input type="number" id="regZoom" value="1" step="0.1" class="num-in"></div>
-      <div class="ctx-row"><label for="regOffXRange">水平</label><input type="range" id="regOffXRange" min="-600" max="600" step="5" value="0"><input type="number" id="regOffX" value="0" step="5" class="num-in"></div>
-      <div class="ctx-row"><label for="regOffYRange">垂直</label><input type="range" id="regOffYRange" min="-600" max="600" step="5" value="0"><input type="number" id="regOffY" value="0" step="5" class="num-in"></div>
+      <div class="ctx-row"><label for="regZoomRange">缩放比例</label><input type="range" id="regZoomRange" min="0.5" max="6" step="0.1" value="1"><input type="number" id="regZoom" value="1" step="0.1" class="num-in"></div>
+      <div class="ctx-row"><label for="regOffXRange">水平偏移</label><input type="range" id="regOffXRange" min="-600" max="600" step="5" value="0"><input type="number" id="regOffX" value="0" step="5" class="num-in"></div>
+      <div class="ctx-row"><label for="regOffYRange">垂直偏移</label><input type="range" id="regOffYRange" min="-600" max="600" step="5" value="0"><input type="number" id="regOffY" value="0" step="5" class="num-in"></div>
     </div>
     <div class="p-readout"><span>投影</span><b id="bandProj">—</b></div>
     <div class="p-readout"><span>画布</span><b id="bandSize">—</b></div>
-    <button id="moreOptsBtn" class="ls-more" type="button" aria-expanded="false">更多参数</button>
+    <button id="moreOptsBtn" class="ls-more" type="button" aria-expanded="false">高级参数</button>
   </div>
 
   <div class="pcell p-labels adv-opt">
-    <div class="p-title">标注 / 边框</div>
-    <select id="labelPos"><option value="out" selected>标注在图外</option><option value="in">标注在图内</option></select>
-    <label class="chk"><input type="checkbox" id="showBorder" checked> 单实线边框</label>
+    <div class="p-title">注记与图框</div>
+    <select id="labelPos"><option value="out" selected>注记在图外</option><option value="in">注记在图内</option></select>
+    <label class="chk"><input type="checkbox" id="showBorder" checked> 单线图框</label>
+    <label class="chk"><input type="checkbox" id="tightCrop" checked> 紧贴投影范围</label>
+    <div class="hint" id="tightHint">画布不再保留 6px 透明边距；局部范围会裁到所选范围。图外注记需要留白，请改用图内注记或关闭紧贴。</div>
     <div class="chk-grid">
       <span class="p-tag">经</span>
       <label><input type="checkbox" id="labLonTop">上</label>
@@ -676,31 +727,31 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
       <label><input type="checkbox" id="labLatMid">中</label>
       <label><input type="checkbox" id="labLatRight">右</label>
     </div>
-    <div class="p-row" style="justify-content:space-between"><span class="hint">文字颜色</span><div id="btnLabelColor" class="color-btn"><div class="color-preview"></div><span class="color-text">#FFFFFF</span></div></div>
-    <div class="hint" style="margin-top:auto">字号按画布短边自适应；标注与边界保留间距。</div>
+    <div class="p-row" style="justify-content:space-between"><span class="hint">注记颜色</span><div id="btnLabelColor" class="color-btn"><div class="color-preview"></div><span class="color-text">#FFFFFF</span></div></div>
+    <div class="hint" style="margin-top:auto">字号按画布短边自适应；注记与边界保留间距。</div>
   </div>
 
   <div class="pcell p-gridstyle adv-opt">
-    <div class="p-title">网格线</div>
+    <div class="p-title">经纬网线</div>
     <div id="btnGridColor" class="color-btn"><div class="color-preview"></div><span class="color-text">#FFFFFF</span></div>
     <select id="gridDash"><option value="0">实线</option><option value="1">常规虚线</option><option value="2">短虚线</option><option value="3" selected>点线</option></select>
     <div class="p-row"><input type="range" id="gridWidthRange" min="0.5" max="4" step="0.1" value="1.2"><input type="number" id="gridWidth" value="1.2" step="0.1" class="num-in"></div>
   </div>
 
   <div class="pcell p-bg adv-opt">
-    <div class="p-title">背景</div>
+    <div class="p-title">画布背景</div>
     <select id="bgMode"><option value="transparent" selected>透明</option><option value="opaque">不透明</option></select>
     <div id="bgColorRow" class="p-row" hidden style="justify-content:space-between"><span class="hint">颜色</span><div id="btnBgColor" class="color-btn"><div class="color-preview"></div><span class="color-text">#FFFFFF</span></div></div>
-    <div class="hint" style="margin-top:auto">仅完整图；经纬线透明蒙版始终透明。</div>
+    <div class="hint" style="margin-top:auto">仅完整图像；经纬线透明蒙版始终透明。</div>
   </div>
 
   <div class="pcell p-special adv-opt">
     <div class="p-title">特殊纬线</div>
     <select id="specialDash"><option value="0" selected>实线</option><option value="1">常规虚线</option><option value="2">短虚线</option><option value="3">点线</option></select>
     <div class="p-row"><input type="range" id="specialWidthRange" min="0.5" max="5" step="0.1" value="1.4"><input type="number" id="specialWidth" value="1.4" step="0.1" class="num-in"></div>
-    <div class="special-hint">线型与粗细应用于下方赤道 / 回归 / 极圈</div>
+    <div class="special-hint">线型与粗细应用于下方赤道 / 回归线 / 极圈</div>
     <div class="p-row"><button id="toggleEq" class="btn btn-outline btn-sm toggle-btn" type="button">赤道</button><div id="btnEqColor" class="color-btn"><div class="color-preview"></div></div></div>
-    <div class="p-row"><button id="toggleTrop" class="btn btn-outline btn-sm toggle-btn" type="button">回归</button><div id="btnTropColor" class="color-btn"><div class="color-preview"></div></div></div>
+    <div class="p-row"><button id="toggleTrop" class="btn btn-outline btn-sm toggle-btn" type="button">回归线</button><div id="btnTropColor" class="color-btn"><div class="color-preview"></div></div></div>
     <div class="p-row"><button id="togglePolar" class="btn btn-outline btn-sm toggle-btn" type="button">极圈</button><div id="btnPolarColor" class="color-btn"><div class="color-preview"></div></div></div>
   </div>
 </section>
@@ -708,18 +759,48 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
 <aside class="side">
   <div class="side-scroll">
     <section class="image-panel">
-      <div class="panel-head"><b>底图</b><span class="micro">2:1</span></div>
-      <div class="src-wrap"><canvas id="srcPreview" title="点击放大底图"></canvas><div class="src-badge">2:1</div></div>
+      <div class="panel-head"><b>源影像</b><span class="micro">2:1</span></div>
+      <div class="src-wrap"><canvas id="srcPreview" title="点击放大源影像"></canvas><div class="src-badge">2:1</div></div>
       <div class="row" style="margin-top:6px">
-        <button id="pickBtn" class="btn btn-primary grow" type="button">选择图片</button>
-        <button id="demoBtn" class="btn btn-outline grow" type="button">示例图</button>
+        <button id="pickBtn" class="btn btn-primary grow" type="button">载入影像</button>
+        <button id="demoBtn" class="btn btn-outline grow" type="button">导入示例影像</button>
       </div>
       <input type="file" id="fileInput" accept="image/*" hidden>
-      <div id="imgInfo" class="meta">未选择图片 · 建议 2:1 等距圆柱</div>
+      <div id="imgInfo" class="meta">未载入影像 · 建议 2:1 等距圆柱</div>
+      <div class="src-range-bar" id="srcRangeBar">
+        <span class="src-range-summary" id="srcRangeSummary">默认按全球范围导入</span>
+        <button type="button" id="srcRangeToggle" class="src-range-toggle" aria-expanded="false" aria-controls="srcRangeBox">
+          <span>调整导入图所属经纬范围</span><span class="src-range-chev">▾</span>
+        </button>
+      </div>
+      <div class="src-range" id="srcRangeBox" hidden>
+        <div class="src-range-head"><b>导入范围</b><button type="button" id="srcRangeReset" class="src-range-reset">全球</button></div>
+        <div class="src-range-body">
+          <div class="src-range-fields">
+            <div class="src-range-row">
+              <span>经度</span>
+              <input type="number" id="srcLonMin" min="-180" max="180" step="1" value="-180" aria-label="经度西界">
+              <span class="deg">°</span><span class="sep">～</span>
+              <input type="number" id="srcLonMax" min="-180" max="180" step="1" value="180" aria-label="经度东界">
+              <span class="deg">°</span>
+            </div>
+            <div class="src-range-row">
+              <span>纬度</span>
+              <input type="number" id="srcLatMin" min="-90" max="90" step="1" value="-90" aria-label="纬度南界">
+              <span class="deg">°</span><span class="sep">～</span>
+              <input type="number" id="srcLatMax" min="-90" max="90" step="1" value="90" aria-label="纬度北界">
+              <span class="deg">°</span>
+            </div>
+            <div class="hint" id="srcRangeNote">等距圆柱</div>
+          </div>
+          <canvas id="srcRangePreview" width="240" height="120" aria-label="导入范围在等距圆柱中的位置"></canvas>
+        </div>
+      </div>
+      <div class="src-range src-range-off" id="srcRangeInverse" hidden>逆变换按完整源影像处理，不使用导入范围。</div>
     </section>
 
     <section class="side-group">
-      <div class="side-head"><b>投影 / 参数</b><span class="tag" id="tabLabel">全球</span></div>
+      <div class="side-head"><b>投影与参数</b><span class="tag" id="tabLabel">全球</span></div>
 
       <div class="tab-panel on" id="panel-global">
         <div class="field" style="display:none"><label for="projType">投影</label><select id="projType">
@@ -762,10 +843,10 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
         </select></div>
         <button type="button" id="projPickBtn" class="btn btn-outline"
           style="width:100%;text-align:left">
-          <span class="pp-title">投影选择</span>
+          <span class="pp-title">投影库</span>
           <span class="pp-info">
-            <span class="pp-line"><span class="pp-key">名称</span><span id="projPickName">平等地球</span></span>
-            <span class="pp-line"><span class="pp-key">性质</span><span id="projPickCat">等面积</span></span>
+            <span class="pp-line"><span class="pp-key">投影名称</span><span id="projPickName">平等地球</span></span>
+            <span class="pp-line"><span class="pp-key">投影性质</span><span id="projPickCat">等面积</span></span>
           </span>
           <span class="pp-arrow">›</span>
         </button>
@@ -791,19 +872,19 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
 
       <div class="tab-panel" id="panel-equator">
         <div class="seg" style="margin-bottom:6px">
-          <button id="eqModeA_Btn" class="btn btn-primary" type="button">A 指定北极</button>
-          <button id="eqModeB_Btn" class="btn btn-outline" type="button">B 两点定义</button>
+          <button id="eqModeA_Btn" class="btn btn-primary" type="button">按北极定义</button>
+          <button id="eqModeB_Btn" class="btn btn-outline" type="button">按两点定义</button>
         </div>
         <div id="eqModeA">
-          <div class="ctrl-row"><label for="eqLatRange">北极纬</label><input type="range" id="eqLatRange" min="-90" max="90" step="1" value="0"><input type="number" id="eqLat" value="0" class="num-in"></div>
-          <div class="ctrl-row"><label for="eqLonRange">北极经</label><input type="range" id="eqLonRange" min="-180" max="180" step="1" value="90"><input type="number" id="eqLon" value="90" class="num-in"></div>
-          <div class="hint">默认北极位于 0°, 90°E，原来的 0° 经线会成为新赤道。自旋在下方“当前参数”中调整。</div>
+          <div class="ctrl-row"><label for="eqLatRange">新北极纬度</label><input type="range" id="eqLatRange" min="-90" max="90" step="1" value="0"><input type="number" id="eqLat" value="0" class="num-in"></div>
+          <div class="ctrl-row"><label for="eqLonRange">新北极经度</label><input type="range" id="eqLonRange" min="-180" max="180" step="1" value="90"><input type="number" id="eqLon" value="90" class="num-in"></div>
+          <div class="hint">默认新北极位于 0°, 90°E，原 0° 经线成为新赤道；绕轴旋转在下方“投影参数”中调整。</div>
         </div>
         <div id="eqModeB" style="display:none">
-          <div class="ctrl-row"><label for="eqALatRange">点A纬</label><input type="range" id="eqALatRange" min="-90" max="90" step="1" value="0"><input type="number" id="eqALat" value="0" class="num-in"></div>
-          <div class="ctrl-row"><label for="eqALonRange">点A经</label><input type="range" id="eqALonRange" min="-180" max="180" step="1" value="0"><input type="number" id="eqALon" value="0" class="num-in"></div>
-          <div class="ctrl-row"><label for="eqBLatRange">点B纬</label><input type="range" id="eqBLatRange" min="-90" max="90" step="1" value="0"><input type="number" id="eqBLat" value="0" class="num-in"></div>
-          <div class="ctrl-row"><label for="eqBLonRange">点B经</label><input type="range" id="eqBLonRange" min="-180" max="180" step="1" value="90"><input type="number" id="eqBLon" value="90" class="num-in"></div>
+          <div class="ctrl-row"><label for="eqALatRange">点 A 纬度</label><input type="range" id="eqALatRange" min="-90" max="90" step="1" value="0"><input type="number" id="eqALat" value="0" class="num-in"></div>
+          <div class="ctrl-row"><label for="eqALonRange">点 A 经度</label><input type="range" id="eqALonRange" min="-180" max="180" step="1" value="0"><input type="number" id="eqALon" value="0" class="num-in"></div>
+          <div class="ctrl-row"><label for="eqBLatRange">点 B 纬度</label><input type="range" id="eqBLatRange" min="-90" max="90" step="1" value="0"><input type="number" id="eqBLat" value="0" class="num-in"></div>
+          <div class="ctrl-row"><label for="eqBLonRange">点 B 经度</label><input type="range" id="eqBLonRange" min="-180" max="180" step="1" value="90"><input type="number" id="eqBLon" value="90" class="num-in"></div>
           <div style="border:1px solid var(--line);overflow:hidden;background:var(--checker-base);margin-top:5px">
             <canvas id="pickCanvas" style="width:100%;aspect-ratio:2/1;display:block;touch-action:none;cursor:crosshair"></canvas>
           </div>
@@ -813,7 +894,7 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
 
       <div class="tab-panel" id="panel-hemisphere">
         <div class="field"><label for="hemProj">投影</label><select id="hemProj">
-<option value="ortho">正射投影（太空视角）</option>
+<option value="ortho">正射投影（正交）</option>
         <option value="lambert">兰伯特等面积（全球盘）</option>
         <option value="stereo">极射赤面（等角）</option>
         <option value="azimuthal">等距方位（全球盘）</option>
@@ -821,7 +902,7 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
         <option value="aziEqu">等距方位半球</option>
         </select></div>
         <label class="chk adv-opt" style="margin:5px 0"><input type="checkbox" id="dualHemi"> 双半球并列（右球为左球对跖点）</label>
-        <div class="hint adv-opt">单球或双球；右球中心 = 纬度取反、经度 +180°。中心经/纬在下方“当前参数”中调整。</div>
+        <div class="hint adv-opt">单球或双球；右球中心 = 纬度取反、经度 +180°。中心经线与纬度在下方“投影参数”中调整。</div>
       </div>
 
       <div class="tab-panel" id="panel-region">
@@ -832,8 +913,8 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
         <option value="bonne">彭纳投影</option>
         </select></div>
         <div class="row" style="gap:5px">
-          <div class="field grow"><label for="regLon">中心经</label><input type="number" id="regLon" value="105" step="0.5"></div>
-          <div class="field grow"><label for="regLat">中心纬</label><input type="number" id="regLat" value="35" step="0.5"></div>
+          <div class="field grow"><label for="regLon">中心经线</label><input type="number" id="regLon" value="105" step="0.5"></div>
+          <div class="field grow"><label for="regLat">中心纬度</label><input type="number" id="regLat" value="35" step="0.5"></div>
         </div>
         <div class="row" style="gap:5px">
           <div class="field grow"><label for="regStdLat1">标准纬1</label><input type="number" id="regStdLat1" value="25" step="0.5"></div>
@@ -855,29 +936,29 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
         <div class="row adv-opt" style="gap:5px">
           <button id="regReset" class="btn btn-outline btn-sm grow" type="button">重置缩放/平移</button>
         </div>
-        <div class="hint" style="margin-top:4px">缩放/平移在下方“当前参数”中调整；图幅宽度由“像素尺寸”控制。</div>
+        <div class="hint" style="margin-top:4px">缩放/平移在下方“投影参数”中调整；图幅宽度由“输出尺寸”控制。</div>
       </div>
 
 
       <div class="tab-panel" id="panel-planet">
-        <div class="seg" style="margin:0 0 2px"><button type="button" id="planetModeParam" class="btn btn-primary btn-sm">参数调节</button><button type="button" id="planetModeFree" class="btn btn-outline btn-sm">自由视角</button></div>
-        <div class="seg" id="planetLookSeg" hidden style="margin:4px 0 2px"><button type="button" id="planetLookGlobe" class="btn btn-primary btn-sm">球体模式</button><button type="button" id="planetLookCamera" class="btn btn-outline btn-sm">摄像机模式</button></div>
-        <div class="ctx-row"><label for="planetProj">投影</label><select id="planetProj"><option value="persp" selected>真实透视</option><option value="ortho">正射投影</option></select></div>
-        <div class="ctx-row"><label for="planetLon">经度X</label><input type="range" id="planetLonRange" min="-180" max="180" step="0.1" value="0"><input type="number" id="planetLon" value="0" step="0.1" class="num-in"></div>
-        <div class="ctx-row"><label for="planetLat">纬度Y</label><input type="range" id="planetLatRange" min="-85" max="85" step="0.1" value="20"><input type="number" id="planetLat" value="20" step="0.1" class="num-in"></div>
-        <div class="ctx-row"><label for="planetZ">高度Z(m)</label><input type="range" id="planetZRange" min="100000" max="60000000" step="1000" value="12000000"><input type="number" id="planetZ" value="12000000" step="1" class="num-in"></div>
-        <div class="ctx-row"><label for="planetTilt">倾角</label><input type="range" id="planetTiltRange" min="-90" max="90" step="0.1" value="-90"><input type="number" id="planetTilt" value="-90" step="0.1" class="num-in"></div>
-        <div class="ctx-row"><label for="planetRoll">滚动</label><input type="range" id="planetRollRange" min="-180" max="180" step="0.1" value="0"><input type="number" id="planetRoll" value="0" step="0.1" class="num-in"></div>
-        <div class="ctx-row"><label for="planetHeading">标头</label><input type="range" id="planetHeadingRange" min="0" max="360" step="0.1" value="0"><input type="number" id="planetHeading" value="0" step="0.1" class="num-in"></div>
-        <div class="ctx-row"><label for="planetFov">视域</label><input type="range" id="planetFovRange" min="1" max="170" step="0.1" value="60"><input type="number" id="planetFov" value="60" step="0.1" class="num-in"></div>
-        <div class="ctx-row"><label for="planetAspect">画幅</label><select id="planetAspect"><option value="1" selected>1:1</option><option value="1.3333">4:3</option><option value="1.5">3:2</option><option value="1.7778">16:9</option><option value="0.75">3:4</option><option value="0.5625">9:16</option><option value="custom">自定义</option></select></div>
+        <div class="seg" style="margin:0 0 2px"><button type="button" id="planetModeParam" class="btn btn-primary btn-sm">参数设置</button><button type="button" id="planetModeFree" class="btn btn-outline btn-sm">自由视角</button></div>
+        <div class="seg" id="planetLookSeg" hidden style="margin:4px 0 2px"><button type="button" id="planetLookGlobe" class="btn btn-primary btn-sm">球心模式</button><button type="button" id="planetLookCamera" class="btn btn-outline btn-sm">相机模式</button></div>
+        <div class="ctx-row"><label for="planetProj">成像方式</label><select id="planetProj"><option value="persp" selected>透视投影</option><option value="ortho">正射投影</option></select></div>
+        <div class="ctx-row"><label for="planetLon">视点经度</label><input type="range" id="planetLonRange" min="-180" max="180" step="0.1" value="0"><input type="number" id="planetLon" value="0" step="0.1" class="num-in"></div>
+        <div class="ctx-row"><label for="planetLat">视点纬度</label><input type="range" id="planetLatRange" min="-85" max="85" step="0.1" value="20"><input type="number" id="planetLat" value="20" step="0.1" class="num-in"></div>
+        <div class="ctx-row"><label for="planetZ">视点高度 (m)</label><input type="range" id="planetZRange" min="100000" max="60000000" step="1000" value="12000000"><input type="number" id="planetZ" value="12000000" step="1" class="num-in"></div>
+        <div class="ctx-row"><label for="planetTilt">俯仰角</label><input type="range" id="planetTiltRange" min="-90" max="90" step="0.1" value="-90"><input type="number" id="planetTilt" value="-90" step="0.1" class="num-in"></div>
+        <div class="ctx-row"><label for="planetRoll">滚转角</label><input type="range" id="planetRollRange" min="-180" max="180" step="0.1" value="0"><input type="number" id="planetRoll" value="0" step="0.1" class="num-in"></div>
+        <div class="ctx-row"><label for="planetHeading">航向角</label><input type="range" id="planetHeadingRange" min="0" max="360" step="0.1" value="0"><input type="number" id="planetHeading" value="0" step="0.1" class="num-in"></div>
+        <div class="ctx-row"><label for="planetFov">视场角</label><input type="range" id="planetFovRange" min="1" max="170" step="0.1" value="60"><input type="number" id="planetFov" value="60" step="0.1" class="num-in"></div>
+        <div class="ctx-row"><label for="planetAspect">画面比例</label><select id="planetAspect"><option value="1" selected>1:1</option><option value="1.3333">4:3</option><option value="1.5">3:2</option><option value="1.7778">16:9</option><option value="0.75">3:4</option><option value="0.5625">9:16</option><option value="custom">自定义</option></select></div>
         <div class="ctx-row" id="planetAspectCustomRow" hidden><label for="planetAspectCustom">宽 / 高</label><input type="number" id="planetAspectCustom" value="1" min="0.1" max="10" step="0.01" class="num-in"></div>
-        <button type="button" id="planetCommit" class="btn btn-primary btn-block" style="margin:3px 0 4px;height:30px">确定视角并渲染</button>
-        <div id="planetHint" style="font-size:10px;color:var(--sub);margin:2px 0 6px;line-height:1.45">X/Y=相机经纬度，Z=高度(m)；倾角 -90=垂直俯视、0=水平；标头 0=北、90=东；视域=对角线视场角。</div>
+        <button type="button" id="planetCommit" class="btn btn-primary btn-block" style="margin:3px 0 4px;height:30px">应用视角并渲染</button>
+        <div id="planetHint" style="font-size:10px;color:var(--sub);margin:2px 0 6px;line-height:1.45">视点经/纬度与高度定义相机位置；俯仰角 −90° 为正下方、0° 为水平；航向角 0° 为北、90° 为东；视场角按对角线计。</div>
       </div>
 
       <div class="tab-panel" id="panel-inverse">
-        <div class="field"><label for="invSource">源投影</label><select id="invSource">
+        <div class="field"><label for="invSource">输入投影</label><select id="invSource">
           <optgroup label="圆柱">
             <option value="equirectangular" selected>等距圆柱</option>
             <option value="mercator">墨卡托（比例数值可调）</option>
@@ -898,13 +979,13 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
             <option value="eckert4">埃克特 IV</option>
           </optgroup>
           <optgroup label="方位 / 极坐标">
-            <option value="orthoCenter">正射球面 · 自定义中心</option>
+            <option value="orthoCenter">正射半球 · 自定义中心</option>
             <option value="d3:Stereographic">立体投影</option>
             <option value="d3:AzimuthalEqualArea">方位等面积</option>
             <option value="d3:AzimuthalEquidistant">方位等距</option>
           </optgroup>
         </select></div>
-        <div class="field"><label for="invTarget">目标投影</label><select id="invTarget">
+        <div class="field"><label for="invTarget">输出投影</label><select id="invTarget">
           <option value="equirectangular" selected>等距圆柱（2:1）</option>
           <option value="mercator">墨卡托（比例数值可调）</option>
           <option value="equalEarth">Equal Earth</option>
@@ -922,7 +1003,7 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
           <option value="d3:AzimuthalEqualArea">方位等面积</option>
           <option value="d3:AzimuthalEquidistant">方位等距</option>
         </select></div>
-        <div class="hint" style="margin-top:3px">方位/极坐标：正射球面的中心纬设为 +90° 或 −90° 即为极地半球；Stereographic 等为常用方位投影。</div>
+        <div class="hint" style="margin-top:3px">方位与极坐标：正射半球中心纬度设为 +90° 或 −90° 即为极点；Stereographic 等为常用方位投影。</div>
         <div class="inv-stage" id="invStage">
           <canvas id="invPreview" aria-label="逆变换对齐预览"></canvas>
           <div class="inv-toolbar">
@@ -934,15 +1015,15 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
           </div>
           <div class="inv-ov-hint">拖动对齐 · 滚轮 / 双指缩放</div>
         </div>
-        <div class="hint" style="margin-top:5px">框内为原图；框外压黑便于对齐。调整好后点“确定”或“开始渲染”。</div>
+        <div class="hint" style="margin-top:5px">框内为源影像；框外压黑便于对齐。调整好后点“确定”或“开始渲染”。</div>
         <div id="invSourceOpts">
           <div class="ctx-row" id="invLatRow"><label for="invLatLimit">纬度范围</label><input type="range" id="invLatLimitRange" min="10" max="90" step="0.5" value="85"><input type="number" id="invLatLimit" value="85" step="0.5" class="num-in"></div>
           <div class="ctx-row" id="invLonRow"><label for="invLon0">中央经线</label><input type="range" id="invLon0Range" min="-180" max="180" step="1" value="0"><input type="number" id="invLon0" value="0" step="1" class="num-in"></div>
-          <div class="ctx-row" id="invMercSrcRow" hidden><label for="invMercRatioSrc">源比例</label><input type="number" id="invMercRatioSrc" value="1" min="0.1" max="10" step="0.01" class="num-in" style="width:68px;flex:0 0 68px"></div>
-          <div class="ctx-row" id="invMercTgtRow" hidden><label for="invMercRatioTgt">目标比例</label><input type="number" id="invMercRatioTgt" value="1" min="0.1" max="10" step="0.01" class="num-in" style="width:68px;flex:0 0 68px"></div>
+          <div class="ctx-row" id="invMercSrcRow" hidden><label for="invMercRatioSrc">输入比例</label><input type="number" id="invMercRatioSrc" value="1" min="0.1" max="10" step="0.01" class="num-in" style="width:68px;flex:0 0 68px"></div>
+          <div class="ctx-row" id="invMercTgtRow" hidden><label for="invMercRatioTgt">输出比例</label><input type="number" id="invMercRatioTgt" value="1" min="0.1" max="10" step="0.01" class="num-in" style="width:68px;flex:0 0 68px"></div>
           <div id="invOrthoRow" hidden>
-            <div class="ctx-row"><label for="invOrthoLon">中心经</label><input type="range" id="invOrthoLonRange" min="-180" max="180" step="0.5" value="0"><input type="number" id="invOrthoLon" value="0" step="0.5" class="num-in"></div>
-            <div class="ctx-row"><label for="invOrthoLat">中心纬</label><input type="range" id="invOrthoLatRange" min="-90" max="90" step="0.5" value="0"><input type="number" id="invOrthoLat" value="0" step="0.5" class="num-in"></div>
+            <div class="ctx-row"><label for="invOrthoLon">中心经线</label><input type="range" id="invOrthoLonRange" min="-180" max="180" step="0.5" value="0"><input type="number" id="invOrthoLon" value="0" step="0.5" class="num-in"></div>
+            <div class="ctx-row"><label for="invOrthoLat">中心纬度</label><input type="range" id="invOrthoLatRange" min="-90" max="90" step="0.5" value="0"><input type="number" id="invOrthoLat" value="0" step="0.5" class="num-in"></div>
           </div>
           <div class="ctx-row"><label for="invZoom">对齐缩放</label><input type="range" id="invZoomRange" min="0.2" max="10" step="0.01" value="1"><input type="number" id="invZoom" value="1" step="0.01" class="num-in"></div>
           <div class="ctx-row"><label for="invOffX">水平偏移</label><input type="range" id="invOffXRange" min="-1" max="1" step="0.005" value="0"><input type="number" id="invOffX" value="0" step="0.005" class="num-in"></div>
@@ -956,7 +1037,8 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
         <div class="info-row"><span>坐标极值</span><b id="infoBounds">—</b></div>
         <div class="info-row"><span>画布</span><b id="infoSize">—</b></div>
         <div class="info-row"><span>输出</span><b id="infoOut">—</b></div>
-        <div class="info-row"><span>底图</span><b id="infoSrc">—</b></div>
+        <div class="info-row" id="infoCropRow" hidden><span>裁切</span><b id="infoCrop">—</b></div>
+        <div class="info-row"><span>源影像</span><b id="infoSrc">—</b></div>
       </div>
     </section>
 
@@ -964,16 +1046,17 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
       <summary>参数与实现说明</summary>
       <div class="body">
         <ul>
-          <li>底图按 <b>2:1 等距圆柱</b> 解释：−180°→180°，90°→−90°。非 2:1 会被拉伸但不影响网格贴合。</li>
-          <li>默认 <b>Equal Earth 平等地球</b> + <b>白色点线 30°</b>；边框只有 1px 单实线。</li>
+          <li>源影像按等距圆柱解释，默认全球 −180°→180°、90°→−90°；可在“导入范围”设为局部经纬度范围，非默认比例会按所选范围拉伸。逆变换始终使用完整源影像。</li>
+          <li>紧贴投影范围默认开启：画布不再额外留 6px 透明边距；局部范围按所选经纬度在当前投影中的包围盒裁切渲染。关闭后可保留整幅投影画布；图外注记需要留白。</li>
+          <li>默认 <b>Equal Earth 平等地球</b> + <b>白色点线 30°</b>；图框只有 1px 单实线。</li>
           <li>多圆锥系列共用“纬线圆弧 + 经差压缩”模型；<code>computePolyBounds()</code> 在赤道与极点扫描真实 <code>xMax / yMax</code>。</li>
-          <li>栅格、网格、标注、边缘 AA 共用同一套 <code>mapPt / sampleNorm</code>，保证经纬网与原图贴合。</li>
-          <li>标注字号按短边自适应；图内 / 图外可选，并与边界保持间距。</li>
+          <li>栅格、经纬网、注记与边缘抗锯齿共用同一套 <code>mapPt / sampleNorm</code>，保证经纬网与源影像贴合。</li>
+          <li>注记字号按短边自适应；图内 / 图外可选，并与边界保持间距。</li>
           <li>赤道 / 回归线 / 极圈独立线型与粗细；回归线按 23.44° 固定。背景透明或不透明可选。</li>
-          <li>半球双球并列：右球中心为左球对跖点。区域图与球面投影支持自定义宽高比。</li>
-          <li>渲染分块让出主线程；采样精度可选原像素 / 标准 4× 边缘 AA / 精细 2× 超采样。</li>
-          <li>插值模式可选最近邻、双线性、双三次、Lanczos 3；最近邻保留原始像素颜色与硬边。</li>
-          <li>导出图片可选完整图，或仅经纬线透明蒙版；打开导出面板会自动绘制需要的内容。</li>
+          <li>半球双球并列：右球中心为左球对跖点。区域视图与星球仪支持自定义宽高比。</li>
+          <li>渲染分块让出主线程；重采样质量可选原始像素 / 标准 4× 边缘抗锯齿 / 精细 2× 超采样。</li>
+          <li>插值方法可选最近邻、双线性、双三次、Lanczos 3；最近邻保留原始像素颜色与硬边。</li>
+          <li>导出图像可选完整图像，或仅经纬线透明蒙版；打开导出面板会自动绘制需要的内容。</li>
         </ul>
       </div>
     </details>
@@ -982,68 +1065,68 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
   <div class="action-bar">
     <div class="action-options">
       <button id="sizePickBtn" class="btn btn-outline bar-pick" type="button">
-        <span class="bp-title">像素尺寸</span><span class="bp-val" id="sizePickVal">原图</span><span class="bp-arrow">›</span>
+        <span class="bp-title">导出参数</span><span class="bp-val" id="sizePickVal">原始像素</span><span class="bp-arrow">›</span>
       </button>
       <button id="samplePickBtn" class="btn btn-outline bar-pick" type="button">
-        <span class="bp-title">采样精度</span><span class="bp-val" id="samplePickVal">标准 · 双线性</span><span class="bp-arrow">›</span>
+        <span class="bp-title">渲染参数</span><span class="bp-val" id="samplePickVal">标准 · 双线性</span><span class="bp-arrow">›</span>
       </button>
       <span id="renderStatus">就绪</span>
     </div>
     <div id="inlineProgress"><div id="inlineProgressFill"></div></div>
     <div class="action-main">
       <button id="renderBtn" class="btn btn-primary" type="button">开始渲染</button>
-      <button id="exportBtn" class="btn btn-blue" type="button" disabled>导出图片</button>
+      <button id="exportBtn" class="btn btn-blue" type="button" disabled>导出图像</button>
     </div>
   </div>
 </aside>
 
 </div>
 
-<div id="sizeModal" class="mini-modal" role="dialog" aria-modal="true" aria-label="像素尺寸">
+<div id="sizeModal" class="mini-modal" role="dialog" aria-modal="true" aria-label="输出尺寸">
   <div class="mini-card">
-    <div class="mini-head"><b>像素尺寸</b><button type="button" class="mini-close" data-close aria-label="关闭">×</button></div>
+    <div class="mini-head"><b>输出尺寸</b><button type="button" class="mini-close" data-close aria-label="关闭">×</button></div>
     <div class="mini-body">
       <div class="seg grow">
-        <button class="btn sizeBtn on" data-size="native" type="button">原图尺寸</button>
+        <button class="btn sizeBtn on" data-size="native" type="button">原始像素尺寸</button>
         <button class="btn sizeBtn" data-size="custom" type="button">自定义</button>
       </div>
-      <div id="customSizeBox"><input type="number" id="customWidth" value="2400" min="200" max="12000" step="100" placeholder="宽度 px"><span class="mini-hint">px</span></div>
-      <div class="mini-hint">高度按投影自动计算；自定义只设置输出宽度。</div>
+      <div id="customSizeBox"><input type="number" id="customWidth" value="2400" min="200" max="100000" step="100" placeholder="宽度 px"><span class="mini-hint">px</span></div>
+      <div class="mini-hint">高度按投影自动计算；自定义设置整幅投影宽度。局部范围紧贴裁切后实际画布会小于整幅；若源图本身是局部图块，保持像素密度时整幅宽度 ≈ 图块宽度 × 360 / 经度跨度。</div>
     </div>
     <div class="mini-foot"><button type="button" class="btn btn-primary btn-sm" data-close>完成</button></div>
   </div>
 </div>
 
-<div id="samplingModal" class="mini-modal" role="dialog" aria-modal="true" aria-label="采样精度与插值">
+<div id="samplingModal" class="mini-modal" role="dialog" aria-modal="true" aria-label="重采样质量与插值">
   <div class="mini-card">
-    <div class="mini-head"><b>采样精度与插值</b><button type="button" class="mini-close" data-close aria-label="关闭">×</button></div>
+    <div class="mini-head"><b>重采样质量与插值</b><button type="button" class="mini-close" data-close aria-label="关闭">×</button></div>
     <div class="mini-body">
-      <label class="mini-label" for="quality">采样精度</label>
+      <label class="mini-label" for="quality">重采样质量</label>
       <select id="quality">
-        <option value="0">原像素（无抗锯齿）</option>
+        <option value="0">原始像素（无抗锯齿）</option>
         <option value="1" selected>标准 + 4× AA</option>
         <option value="2">精细 2× 超采样</option>
       </select>
-      <label class="mini-label" for="interpMode">插值模式</label>
+      <label class="mini-label" for="interpMode">插值方法</label>
       <select id="interpMode">
         <option value="bilinear" selected>双线性（正常平滑混合）</option>
         <option value="nearest">最近邻（硬边 / 保留原色）</option>
         <option value="bicubic">双三次（更清晰）</option>
         <option value="lanczos">Lanczos 3（高锐度）</option>
       </select>
-      <div class="mini-hint">最近邻不会混合像素、不会产生新颜色；选择“原像素 + 最近邻”可得到最清的硬边。双线性 / 双三次 / Lanczos 会产生平滑或锐化混合。</div>
+      <div class="mini-hint">最近邻不会混合像素、不会产生新颜色；选择“原始像素 + 最近邻”可得到最清的硬边。双线性 / 双三次 / Lanczos 会产生平滑或锐化混合。</div>
     </div>
     <div class="mini-foot"><button type="button" class="btn btn-primary btn-sm" data-close>完成</button></div>
   </div>
 </div>
 
-<div id="exportModal" class="mini-modal" role="dialog" aria-modal="true" aria-label="导出图片">
+<div id="exportModal" class="mini-modal" role="dialog" aria-modal="true" aria-label="导出图像">
   <div class="mini-card">
-    <div class="mini-head"><b>导出图片</b><button type="button" class="mini-close" data-close aria-label="关闭">×</button></div>
+    <div class="mini-head"><b>导出图像</b><button type="button" class="mini-close" data-close aria-label="关闭">×</button></div>
     <div class="mini-body">
       <div class="export-status" id="exportAutoStatus">正在自动绘图…</div>
       <button id="exportFullBtn" class="export-opt" type="button" disabled>
-        <b>完整图</b><span>包含底图、经纬网、边框和标注</span>
+        <b>完整图像</b><span>包含源影像、经纬网、图框和注记</span>
       </button>
       <button id="exportGridBtn" class="export-opt" type="button">
         <b>仅经纬线透明蒙版</b><span>只输出经纬线，透明背景</span>
@@ -1067,7 +1150,7 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
   <div class="fv-top">
     <button type="button" class="btn btn-quiet btn-sm" id="fvClose">关闭</button>
     <div class="fv-title" id="fvTitle">自由视角 · 详细调整</div>
-    <button type="button" class="btn btn-primary btn-sm" id="fvDone">确定视角并渲染</button>
+    <button type="button" class="btn btn-primary btn-sm" id="fvDone">应用视角并渲染</button>
   </div>
   <div class="fv-stage" id="fvStage"><canvas id="fvCanvas" aria-label="自由视角球面示意图"></canvas></div>
   <div class="fv-details-wrap" id="fvSheet">
@@ -1075,9 +1158,9 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
     <div class="fv-details" id="fvDetails"></div>
   </div>
 </div>
-<div id="sampleModal" role="dialog" aria-modal="true" aria-label="示例图">
+<div id="sampleModal" role="dialog" aria-modal="true" aria-label="示例影像">
   <div class="sample-box">
-    <div class="sample-head"><b>示例图</b><button id="sampleClose" class="btn btn-outline btn-sm" type="button">关闭</button></div>
+    <div class="sample-head"><b>示例影像</b><button id="sampleClose" class="btn btn-outline btn-sm" type="button">关闭</button></div>
     <div class="sample-grid" id="sampleGrid"></div>
   </div>
 </div>
@@ -1166,14 +1249,216 @@ const state = {
   colors: defaultColors(),
   bgOpaque: false,
   showEq: false, showTrop: false, showPolar: false,
-  forceStack: false
+  forceStack: false,
+  previewMeta: null,
+  sourceName: '',
+  srcRange: { lonMin: -180, lonMax: 180, latMin: -90, latMax: 90 }
 };
+
+/* ---------------------------------------------------------------- 源影像经纬范围 */
+function fmtSourceAspect(v) {
+  if (!isFinite(v) || v <= 0) return '2:1';
+  if (v >= 1) {
+    const n = Math.abs(v - Math.round(v)) < 0.005 ? String(Math.round(v)) : v.toFixed(2).replace(/\.?0+$/, '');
+    return n + ':1';
+  }
+  return '1:' + (1 / v).toFixed(2).replace(/\.?0+$/, '');
+}
+function sourceRangeIsFull() {
+  const r = state.srcRange;
+  return !!r && r.lonMin <= -180 + 1e-6 && r.lonMax >= 180 - 1e-6 && r.latMin <= -90 + 1e-6 && r.latMax >= 90 - 1e-6;
+}
+function sourceRangePartial() {
+  return state.tab !== 'inverse' && !sourceRangeIsFull();
+}
+function sourceRangeAspect() {
+  const r = state.srcRange || { lonMin: -180, lonMax: 180, latMin: -90, latMax: 90 };
+  return (r.lonMax - r.lonMin) / (r.latMax - r.latMin);
+}
+function expectedSourceAspect() {
+  return state.tab === 'inverse' ? 2 : sourceRangeAspect();
+}
+function normalizeSourceRange(r) {
+  const old = state.srcRange || { lonMin: -180, lonMax: 180, latMin: -90, latMax: 90 };
+  const num = (v, d) => { const x = parseFloat(v); return isFinite(x) ? x : d; };
+  let lonMin = clamp(num(r.lonMin, old.lonMin), -180, 180);
+  let lonMax = clamp(num(r.lonMax, old.lonMax), -180, 180);
+  let latMin = clamp(num(r.latMin, old.latMin), -90, 90);
+  let latMax = clamp(num(r.latMax, old.latMax), -90, 90);
+  if (lonMin > lonMax) { const t = lonMin; lonMin = lonMax; lonMax = t; }
+  if (latMin > latMax) { const t = latMin; latMin = latMax; latMax = t; }
+  if (lonMax - lonMin < 1) {
+    if (lonMax < 180) lonMax = Math.min(180, lonMin + 1);
+    else lonMin = Math.max(-180, lonMax - 1);
+  }
+  if (latMax - latMin < 1) {
+    if (latMax < 90) latMax = Math.min(90, latMin + 1);
+    else latMin = Math.max(-90, latMax - 1);
+  }
+  return { lonMin, lonMax, latMin, latMax };
+}
+function readSourceRangeInputs() {
+  return {
+    lonMin: $('srcLonMin') ? $('srcLonMin').value : -180,
+    lonMax: $('srcLonMax') ? $('srcLonMax').value : 180,
+    latMin: $('srcLatMin') ? $('srcLatMin').value : -90,
+    latMax: $('srcLatMax') ? $('srcLatMax').value : 90
+  };
+}
+function refreshSourceInfo() {
+  const el = $('imgInfo');
+  if (!el) return;
+  const exp = expectedSourceAspect();
+  if (!state.loaded || !state.width) {
+    el.innerHTML = state.tab === 'inverse' ? '未载入影像' : '未载入影像 · 建议 ' + fmtSourceAspect(exp) + ' 等距圆柱';
+    el.style.color = 'var(--sub)';
+    return;
+  }
+  if (state.tab === 'inverse') {
+    el.innerHTML = '已载入 · <b>' + escHtml(state.sourceName || '未命名') + '</b> · ' + state.width + ' × ' + state.height;
+    el.style.color = 'var(--sub)';
+    return;
+  }
+  const ratio = state.width / state.height;
+  const ok = Math.abs(ratio - exp) < Math.max(0.01, exp * 0.015);
+  el.innerHTML = '已载入 · <b>' + escHtml(state.sourceName || '未命名') + '</b> · ' +
+    state.width + ' × ' + state.height + ' · ' + fmtSourceAspect(exp) +
+    (ok ? '' : '<span> · 比例 ' + fmtSourceAspect(ratio) + '，将按 ' + fmtSourceAspect(exp) + ' 拉伸解释</span>');
+  el.style.color = ok ? 'var(--sub)' : 'var(--warn)';
+}
+function syncSourceRangeUI() {
+  const r = state.srcRange || { lonMin: -180, lonMax: 180, latMin: -90, latMax: 90 };
+  const inv = state.tab === 'inverse';
+  const box = $('srcRangeBox'), off = $('srcRangeInverse'), bar = $('srcRangeBar');
+  if (bar) bar.hidden = inv;
+  if (box) box.hidden = inv || !srcRangeOpen;
+  if (off) off.hidden = !inv;
+  const tog = $('srcRangeToggle');
+  if (tog) tog.setAttribute('aria-expanded', srcRangeOpen ? 'true' : 'false');
+  const sum = $('srcRangeSummary');
+  if (sum) sum.textContent = sourceRangeIsFull() ? '默认按全球范围导入' : '当前按局部范围导入';
+  ['srcLonMin','srcLonMax','srcLatMin','srcLatMax'].forEach((id, i) => {
+    const el = $(id);
+    if (el) el.value = [r.lonMin, r.lonMax, r.latMin, r.latMax][i];
+  });
+  const exp = expectedSourceAspect();
+  const label = fmtSourceAspect(exp);
+  const wrap = document.querySelector('.src-wrap');
+  if (wrap) wrap.style.aspectRatio = String(exp);
+  const micro = document.querySelector('.image-panel .panel-head .micro');
+  if (micro) micro.textContent = label;
+  const badge = document.querySelector('.src-badge');
+  if (badge) badge.textContent = label;
+  const note = $('srcRangeNote');
+  if (note) {
+    if (state.loaded && !inv && sourceRangePartial()) {
+      const eq = Math.round(state.width * 360 / (r.lonMax - r.lonMin));
+      note.textContent = '等距圆柱 · 图块等效整幅约 ' + eq + 'px';
+    } else {
+      note.textContent = '等距圆柱';
+    }
+  }
+  refreshSourceInfo();
+  drawSourceRangePreview();
+}
+function setSourceRange(next, silent) {
+  state.srcRange = normalizeSourceRange(next || state.srcRange);
+  syncSourceRangeUI();
+  if (!silent) {
+    if (state.loaded) markDirty();
+    else setStatus('已设置导入范围。');
+  }
+}
+function resetSourceRange(silent) {
+  setSourceRange({ lonMin: -180, lonMax: 180, latMin: -90, latMax: 90 }, silent);
+}
+let srcRangeOpen = false;
+const _rangePrevImgs = { light: null, dark: null };
+const _rangePrevLoading = { light: false, dark: false };
+function rangePreviewKey() { return document.body.classList.contains('dark') ? 'dark' : 'light'; }
+function ensureSourceRangePreviewBg() {
+  const key = rangePreviewKey();
+  if (_rangePrevImgs[key] || _rangePrevLoading[key]) return;
+  const arr = window.SAMPLE_IMAGES || [];
+  const s = key === 'dark' ? arr.find(v => /深蓝/.test(v.name)) : arr.find(v => /海深/.test(v.name));
+  if (!s) return;
+  _rangePrevLoading[key] = true;
+  const im = new Image();
+  im.onload = () => { _rangePrevImgs[key] = im; _rangePrevLoading[key] = false; drawSourceRangePreview(); };
+  im.onerror = () => { _rangePrevLoading[key] = false; };
+  im.src = s.data;
+}
+function drawSourceRangePreview() {
+  const c = $('srcRangePreview');
+  if (!c) return;
+  const g = c.getContext('2d');
+  const W = c.width, H = c.height;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, W, H);
+  g.fillStyle = cssVar('--field', '#F4F2EC');
+  g.fillRect(0, 0, W, H);
+  ensureSourceRangePreviewBg();
+  const bg = _rangePrevImgs[rangePreviewKey()];
+  if (bg) {
+    g.imageSmoothingEnabled = true;
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(bg, 0, 0, W, H);
+  } else {
+    g.strokeStyle = cssVar('--line', '#D8D4CC');
+    g.lineWidth = 0.75;
+    for (let lon = -150; lon <= 150; lon += 30) {
+      const x = (lon + 180) / 360 * W;
+      g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke();
+    }
+    for (let lat = -60; lat <= 60; lat += 30) {
+      const y = (90 - lat) / 180 * H;
+      g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
+    }
+  }
+  /* 经纬网 */
+  g.save();
+  g.strokeStyle = 'rgba(255,255,255,.28)';
+  g.lineWidth = 0.75;
+  for (let lon = -150; lon <= 150; lon += 30) {
+    const x = (lon + 180) / 360 * W;
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke();
+  }
+  for (let lat = -60; lat <= 60; lat += 30) {
+    const y = (90 - lat) / 180 * H;
+    g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
+  }
+  g.restore();
+  const r = state.srcRange;
+  const x = clamp((r.lonMin + 180) / 360 * W, 0, W);
+  const y = clamp((90 - r.latMax) / 180 * H, 0, H);
+  const x2 = clamp((r.lonMax + 180) / 360 * W, 0, W);
+  const y2 = clamp((90 - r.latMin) / 180 * H, 0, H);
+  const w = Math.max(1, x2 - x), h = Math.max(1, y2 - y);
+  /* 范围外压暗，范围内提亮并描边 */
+  g.save();
+  g.beginPath();
+  g.rect(0, 0, W, H);
+  g.rect(x, y, w, h);
+  g.fillStyle = 'rgba(8,12,14,.42)';
+  g.fill('evenodd');
+  g.restore();
+  g.save();
+  g.fillStyle = 'rgba(216,138,98,.16)';
+  g.fillRect(x, y, w, h);
+  g.strokeStyle = cssVar('--accent', '#D88A62');
+  g.lineWidth = 2;
+  g.strokeRect(x + 1, y + 1, Math.max(0, w - 2), Math.max(0, h - 2));
+  g.restore();
+  g.strokeStyle = cssVar('--line', '#D8D4CC');
+  g.lineWidth = 1;
+  g.strokeRect(0.5, 0.5, W - 1, H - 1);
+}
 
 /* ---------------------------------------------------------------- 源图采样 */
 /* 采用像素中心约定：源图第 0 列中心 = 经度 -180 + 0.5*360/w，
    第 0 行中心 = 纬度 90 - 0.5*180/h。少这半个像素会在高分辨率输出里
    变成可见的经纬网整体偏移，因此这里显式减 0.5。 */
-function sampleFilter(src, sw, sh, sx, sy, out, mode) {
+function sampleFilter(src, sw, sh, sx, sy, out, mode, wrapX) {
   const radius = mode === 'lanczos' ? 3 : 2;
   const taps = radius * 2;
   const ix0 = Math.floor(sx), iy0 = Math.floor(sy);
@@ -1194,7 +1479,9 @@ function sampleFilter(src, sw, sh, sx, sy, out, mode) {
     const row = y * sw * 4;
     for (let kx = 0; kx < taps; kx++) {
       const sxi = ix0 + kx - radius + 1;
-      let x = sxi % sw; if (x < 0) x += sw;
+      let x;
+      if (wrapX) { x = sxi % sw; if (x < 0) x += sw; }
+      else x = sxi < 0 ? 0 : (sxi >= sw ? sw - 1 : sxi);
       const w = (KX[kx] / sxw) * wy;
       const i = row + x * 4;
       const a = src[i + 3];
@@ -1216,25 +1503,45 @@ function sampleInto(lam, phi, out) {
   const sw = state.width, sh = state.height;
   if (!sw || !sh) return false;
   const src = state.imageData.data;
-  let sx = (lam + PI) * sw / (2 * PI) - 0.5;
-  let sy = (HPI - phi) * sh / PI - 0.5;
-  sx -= Math.floor(sx / sw) * sw;
-  if (sx < 0) sx += sw;
-  if (sy < 0) sy = 0; else if (sy > sh - 1) sy = sh - 1;
+  const r = state.srcRange;
+  const useRange = state.tab !== 'inverse' && !sourceRangeIsFull();
+  let sx, sy;
+  if (useRange) {
+    let lonDeg = lam * R2D;
+    /* 仅对远离本初子午线的分支做回卷，避免接缝附近的 180° 分支残影 */
+    if (lonDeg < -181) lonDeg += 360;
+    else if (lonDeg > 181) lonDeg -= 360;
+    const latDeg = phi * R2D;
+    /* 避开 ±180 经线的接缝：同一经线在投影两侧有坐标歧义 */
+    const lonLo = r.lonMin + (r.lonMin <= -180 + 1e-6 ? 0.01 : 0);
+    const lonHi = r.lonMax - (r.lonMax >= 180 - 1e-6 ? 0.01 : 0);
+    if (lonDeg < lonLo - 1e-7 || lonDeg > lonHi + 1e-7 ||
+        latDeg < r.latMin - 1e-7 || latDeg > r.latMax + 1e-7) return false;
+    const u = (lonDeg - r.lonMin) / (r.lonMax - r.lonMin);
+    const v = (r.latMax - latDeg) / (r.latMax - r.latMin);
+    sx = clamp(u * sw - 0.5, 0, sw - 1);
+    sy = clamp(v * sh - 0.5, 0, sh - 1);
+  } else {
+    sx = (lam + PI) * sw / (2 * PI) - 0.5;
+    sy = (HPI - phi) * sh / PI - 0.5;
+    sx -= Math.floor(sx / sw) * sw;
+    if (sx < 0) sx += sw;
+    if (sy < 0) sy = 0; else if (sy > sh - 1) sy = sh - 1;
+  }
   if (SAMPLE_MODE === 'nearest') {
     let ix = Math.floor(sx + 0.5);
     let iy = Math.floor(sy + 0.5);
-    ix %= sw; if (ix < 0) ix += sw;
-    iy = clamp(iy, 0, sh - 1);
+    if (useRange) { ix = clamp(ix, 0, sw - 1); iy = clamp(iy, 0, sh - 1); }
+    else { ix %= sw; if (ix < 0) ix += sw; iy = clamp(iy, 0, sh - 1); }
     const i = (iy * sw + ix) * 4;
     out[0] = src[i]; out[1] = src[i + 1]; out[2] = src[i + 2]; out[3] = src[i + 3];
     return true;
   }
   if (SAMPLE_MODE === 'bicubic' || SAMPLE_MODE === 'lanczos') {
-    return sampleFilter(src, sw, sh, sx, sy, out, SAMPLE_MODE);
+    return sampleFilter(src, sw, sh, sx, sy, out, SAMPLE_MODE, !useRange);
   }
   const ix = sx | 0, iy = sy | 0;
-  const ix1 = (ix + 1 === sw) ? 0 : ix + 1;
+  const ix1 = useRange ? Math.min(sw - 1, ix + 1) : ((ix + 1 === sw) ? 0 : ix + 1);
   const iy1 = (iy + 1 < sh) ? iy + 1 : sh - 1;
   const fx = sx - ix, fy = sy - iy;
   const w00 = (1 - fx) * (1 - fy), w01 = fx * (1 - fy);
@@ -2012,7 +2319,7 @@ const POLY = (() => {
       const cutLatDeg = raw.cutLat;
       const rmax = (raw.pole < 0 ? (90 + cutLatDeg) : (90 - cutLatDeg)) * DEG;
       const P = { key, polar: true, pole: raw.pole, rmax, cutLat: cutLatDeg, cmDefault: raw.cm };
-      /* 竖版画布：圆盘做内容，上下各留 11% 给标注 */
+      /* 竖版画布：圆盘做内容，上下各留 11% 给注记 */
       P.xMax = rmax;
       P.yMax = rmax * 1.22;
       cache[key] = P;
@@ -2407,7 +2714,7 @@ const HEMI_PROJS = {
 
 /* ============================================================================
    四、场景：统一提供 mapPt / sampleNorm / outline
-   栅格、经纬网、标注、边界 AA 共用同一组映射，这是“网格与底图贴合”的根。
+   栅格、经纬网、注记与边缘抗锯齿共用同一组映射，这是“网格与源影像贴合”的根。
    ========================================================================== */
 function mercatorYForLat(latDeg) {
   const lat = clamp(latDeg, 1, 89.99) * D2R;
@@ -2489,7 +2796,7 @@ function buildScene(tab, outW) {
     const mapPt = (lat, lon) => {
       /* 经差回卷到 [-180,180)，但保留 +180 这一侧：
          λ=+π 与 λ=-π 是同一条地理经线，却是投影切口的左右两条边。
-         若把 +180 也回卷成 -180，右侧纬线标注会全部叠到左边缘。 */
+         若把 +180 也回卷成 -180，右侧纬线注记会全部叠到左边缘。 */
       let dd = lon - cm;
       dd = ((dd + 180) % 360 + 360) % 360 - 180;
       if (Math.abs(dd + 180) < 1e-9 && (lon - cm) > 0) dd = 180;
@@ -2541,7 +2848,7 @@ function buildScene(tab, outW) {
     };
     return {
       tab, P: null, W, H, kind: 'rect', cut: false, sampleNorm, mapPt,
-      outline: null, topLat: 0, labelName: '变换赤道'
+      outline: null, topLat: 0, labelName: '赤道变换'
     };
   }
 
@@ -2637,8 +2944,8 @@ function buildScene(tab, outW) {
     H = Math.max(2, Math.round(W * (parseFloat(aspectVal) || 0.7)));
   }
   let regClipped = false;
-  if (W * H > 20e6) {
-    const k = Math.sqrt(20e6 / (W * H));
+  if (W * H > 250e6) {
+    const k = Math.sqrt(250e6 / (W * H));
     W = Math.max(200, Math.round(W * k));
     H = Math.max(100, Math.round(H * k));
     regClipped = true;
@@ -2673,7 +2980,7 @@ function buildScene(tab, outW) {
   };
 }
 
-/* 变换赤道的正交基：e0 = 新本初子午线方向，e1 = 新东向，n = 新北极 */
+/* 赤道变换的正交基：e0 = 新本初子午线方向，e1 = 新东向，n = 新北极 */
 function buildEquatorBasis() {
   const modeB = $('eqModeB_Btn').classList.contains('btn-primary');
   let e0, e1, n;
@@ -2716,7 +3023,7 @@ function buildEquatorBasis() {
   return { e0, e1, n };
 }
 
-/* 投影边界折线（用于裁剪 / 描边 / 标尺边框） */
+/* 投影边界折线（用于裁剪 / 描边 / 标尺图框） */
 function buildProjectedOutline(P, W, H, cm, cut) {
   const toPx = q => [(q[0] / (2 * P.xMax) + 0.5) * W, (0.5 - q[1] / (2 * P.yMax)) * H];
   if (P.outlinePoints) return P.outlinePoints.map(toPx);
@@ -2783,7 +3090,7 @@ function buildProjectedOutline(P, W, H, cm, cut) {
 }
 
 /* ============================================================================
-   五、绘制：网格 / 边框 / 标注
+   五、绘制：网格 / 图框 / 注记
    ========================================================================== */
 let currentLonStep = 30, currentLatStep = 30;
 
@@ -2906,7 +3213,7 @@ function drawGraticule(ctx, scene) {
   ctx.restore();
 }
 
-/* ---- 边框：只保留单实线 ---- */
+/* ---- 图框：只保留单实线 ---- */
 function drawFrame(ctx, scene) {
   if (!$('showBorder').checked) return;
   const frame = cssVar('--frame', '#293840');
@@ -2928,7 +3235,7 @@ function drawFrame(ctx, scene) {
   ctx.restore();
 }
 
-/* ---- 标注 ---- */
+/* ---- 注记 ---- */
 function fmtDeg(a) {
   const r = Math.round(a * 10) / 10;
   return Math.abs(r - Math.round(r)) < 1e-6 ? String(Math.round(r)) : r.toFixed(1);
@@ -3304,22 +3611,22 @@ function markDirty() {
   if (!state.loaded || _busy) return;
   $('renderBtn').classList.add('dirty');
   $('renderBtn').textContent = '已修改 · 重新渲染';
-  setStatus('参数已修改，点击“重新渲染”生成新底图。');
+  setStatus('参数已修改，点击“重新渲染”生成新图像。');
   syncExportUI();
 }
 function syncActionLabels() {
   const q = parseInt($('quality') ? $('quality').value : '1', 10) || 0;
   const m = $('interpMode') ? $('interpMode').value : 'bilinear';
-  const qn = { 0: '原像素', 1: '标准', 2: '精细' };
+  const qn = { 0: '原始像素', 1: '标准', 2: '精细' };
   const mn = { nearest: '最近邻', bilinear: '双线性', bicubic: '双三次', lanczos: 'Lanczos 3' };
-  if ($('sizePickVal')) $('sizePickVal').textContent = state.outputSize == null ? '原图' : (Math.round(state.outputSize) + 'px');
+  if ($('sizePickVal')) $('sizePickVal').textContent = state.outputSize == null ? '原始像素' : (Math.round(state.outputSize) + 'px');
   if ($('samplePickVal')) $('samplePickVal').textContent = (qn[q] || '标准') + '·' + (mn[m] || '双线性');
 }
 function syncExportUI() {
   const modal = $('exportModal'); if (!modal) return;
   const ready = !!state.currentBlob && !_busy && !$('renderBtn').classList.contains('dirty');
   if ($('exportFullBtn')) $('exportFullBtn').disabled = !ready;
-  if ($('exportAutoStatus')) $('exportAutoStatus').textContent = _busy ? '正在自动绘图…' : (ready ? '完整图已就绪' : '完整图尚未生成');
+  if ($('exportAutoStatus')) $('exportAutoStatus').textContent = _busy ? '正在自动绘图…' : (ready ? '完整图像已就绪' : '完整图像尚未生成');
 }
 function closeMiniModals() {
   ['sizeModal', 'samplingModal', 'exportModal'].forEach(id => { const m = $(id); if (m) m.classList.remove('on'); });
@@ -3332,7 +3639,7 @@ function openSizeModal() {
 }
 function openSamplingModal() { closeMiniModals(); $('samplingModal').classList.add('on'); }
 function openExportModal() {
-  if (!state.loaded) { setStatus('请先选择一张 2:1 等距圆柱图片。', true); return; }
+  if (!state.loaded) { setStatus('请先载入一张等距圆柱影像。', true); return; }
   closeMiniModals();
   $('exportModal').classList.add('on');
   if (!_busy && (!state.currentBlob || $('renderBtn').classList.contains('dirty'))) render({});
@@ -3343,10 +3650,11 @@ function anyLabels() {
   return ['labLonTop', 'labLonMid', 'labLonBot', 'labLatLeft', 'labLatMid', 'labLatRight'].some(id => $(id).checked);
 }
 function computePad(scene) {
-  const showBorder = $('showBorder').checked;
+  const tight = $('tightCrop') ? $('tightCrop').checked : true;
+  if (tight) return 0;
   const fs = labelFontSize(scene.W, scene.H);
   const outside = $('labelPos').value === 'out';
-  let pad = showBorder ? 6 : 0;
+  let pad = 0;
   if (anyLabels() && outside) pad = Math.max(pad, Math.round(fs * 3.0 + 12));
   return pad;
 }
@@ -3497,10 +3805,63 @@ function downloadBlob(blob, name) {
 function safeName(s) { return String(s).replace(/[\\/:*?"<>|\s]+/g, '_'); }
 function escHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
 
+function applyAlphaMask(ctx, mask, x, y, w, h) {
+  if (!mask) return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'destination-in';
+  ctx.drawImage(mask, x, y, w, h);
+  ctx.restore();
+}
+
+/* 紧贴模式：对局部导入范围，求它在当前投影中的像素包围盒，并把场景裁到该盒。
+   这样渲染和输出都只处理所选范围，而不是先画整幅投影再透明裁掉。 */
+function computeSourceCrop(scene) {
+  if (!sourceRangePartial() || scene.dual) return null;
+  const r = state.srcRange;
+  const nl = 96, nm = 64;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (let j = 0; j <= nm; j++) {
+    const lat = r.latMin + (r.latMax - r.latMin) * j / nm;
+    for (let i = 0; i <= nl; i++) {
+      const lon = r.lonMin + (r.lonMax - r.lonMin) * i / nl;
+      const p = scene.mapPt(lat, lon);
+      if (!p || !isFinite(p[0]) || !isFinite(p[1])) continue;
+      if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0];
+      if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1];
+    }
+  }
+  if (!isFinite(x0) || !isFinite(x1) || !isFinite(y0) || !isFinite(y1)) return null;
+  let cx0 = Math.max(0, Math.min(scene.W, Math.floor(x0 + 1e-6)));
+  let cy0 = Math.max(0, Math.min(scene.H, Math.floor(y0 + 1e-6)));
+  let cx1 = Math.max(0, Math.min(scene.W, Math.ceil(x1 - 1e-6)));
+  let cy1 = Math.max(0, Math.min(scene.H, Math.ceil(y1 - 1e-6)));
+  if (cx1 - cx0 < 1) cx1 = Math.min(scene.W, cx0 + 1);
+  if (cy1 - cy0 < 1) cy1 = Math.min(scene.H, cy0 + 1);
+  if (cx0 <= 0 && cy0 <= 0 && cx1 >= scene.W && cy1 >= scene.H) return null;
+  return { x: cx0, y: cy0, w: cx1 - cx0, h: cy1 - cy0, fullW: scene.W, fullH: scene.H };
+}
+function cropNameSuffix(scene) {
+  if (!scene || !scene.crop) return '';
+  const c = scene.crop;
+  return '_x' + c.x + '_y' + c.y + '_of' + c.fullW + 'x' + c.fullH;
+}
+function cropSceneToBox(scene, b) {
+  const W = b.w, H = b.h;
+  const out = Object.assign({}, scene, {
+    W, H, kind: 'rect', outline: null, crop: b,
+    sampleNorm: (u, v, o, useGuess) => scene.sampleNorm((b.x + u * W) / scene.W, (b.y + v * H) / scene.H, o, useGuess),
+    mapPt: (lat, lon) => {
+      const p = scene.mapPt(lat, lon);
+      return p ? [p[0] - b.x, p[1] - b.y] : null;
+    }
+  });
+  return out;
+}
+
 async function render(opts) {
   opts = opts || {};
   const gridOnly = !!opts.gridOnly;
-  if (!state.loaded) { setStatus('请先选择一张 2:1 等距圆柱图片。', true); return; }
+  if (!state.loaded) { setStatus('请先选择一张等距圆柱图片。', true); return; }
   SAMPLE_MODE = $('interpMode') ? $('interpMode').value : 'bilinear';
   const token = ++_renderToken;
   const t0 = nowMs();
@@ -3508,19 +3869,29 @@ async function render(opts) {
   setBusy(true);
   if (!gridOnly || hadDirty) { state.currentBlob = null; state.currentName = ''; }
   $('renderBtn').classList.remove('dirty');
-  setProgress(0.01, gridOnly ? '生成透明网格…' : '准备渲染…');
+  setProgress(0.01, gridOnly ? '生成透明经纬网…' : '准备渲染…');
   await tick();
   if (token !== _renderToken) return;
 
   try {
     const tab = state.tab;
     let W = Math.max(200, Math.round(state.outputSize || state.width));
-    const MAX_PIX = 20e6;
-    let scene = buildScene(tab, W);
+    const MAX_PIX = 250e6;
+    const tight = $('tightCrop') ? $('tightCrop').checked : true;
+    const cropOn = tight && sourceRangePartial() && tab !== 'inverse';
+    const buildForOutput = (w) => {
+      let sc = buildScene(tab, w);
+      if (cropOn) {
+        const box = computeSourceCrop(sc);
+        if (box) sc = cropSceneToBox(sc, box);
+      }
+      return sc;
+    };
+    let scene = buildForOutput(W);
     let clipped = false;
     while (scene.W * scene.H > MAX_PIX && W > 400) {
       W = Math.round(W * 0.85);
-      scene = buildScene(tab, W);
+      scene = buildForOutput(W);
       clipped = true;
     }
     const pad = computePad(scene);
@@ -3528,13 +3899,14 @@ async function render(opts) {
     const qv = parseInt($('quality').value, 10) || 0;
     const SS = (!gridOnly && qv === 2 && scene.W * scene.H * 4 <= 12e6) ? 2 : 1;
 
+    const rangeMask = sourceRangePartial();
     let base = null;
-    if (!gridOnly) {
+    if (!gridOnly || rangeMask) {
       base = await renderBase(scene, token, SS, qv !== 0);
       if (!base || token !== _renderToken) return;
     }
 
-    setProgress(0.9, gridOnly ? '绘制网格…' : '绘制网格与边框…');
+    setProgress(0.9, gridOnly ? '绘制网格…' : '绘制网格与图框…');
     await tick();
     if (token !== _renderToken) return;
 
@@ -3546,7 +3918,7 @@ async function render(opts) {
       ctx.fillStyle = getRgba(state.colors.bg);
       ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
-    if (base) {
+    if (base && !gridOnly) {
       if (scene.dual) {
         ctx.drawImage(base, pad, pad);
       } else {
@@ -3572,13 +3944,14 @@ async function render(opts) {
       if (!gridOnly) { drawFrame(ctx, scene); drawLabels(ctx, scene); }
       ctx.restore();
     }
+    if (rangeMask) applyAlphaMask(ctx, base, pad, pad, scene.W, scene.H);
 
     if (gridOnly) {
       const gkey = (scene.P && (scene.P.key || scene.P.name)) ? (scene.P.key || scene.P.name) : (scene.dual ? 'hemisphere_dual' : tab);
-      const name = safeName('projection_grid_' + gkey + '_' + scene.W + 'px.png');
+      const name = safeName('projection_grid_' + gkey + '_' + scene.W + 'px' + cropNameSuffix(scene) + '.png');
       const blob = await canvasBlob(canvas);
       downloadBlob(blob, name);
-      setStatus('透明网格已生成：' + scene.W + '×' + scene.H + '（PNG 透明背景）');
+      setStatus('透明经纬网已生成：' + scene.W + '×' + scene.H + '（PNG 透明背景）');
       setProgress(1, '完成');
       setTimeout(() => { if (token === _renderToken) hideProgress(); }, 400);
       if (token === _renderToken) setBusy(false);
@@ -3589,15 +3962,16 @@ async function render(opts) {
     state.renderCanvas = canvas;
     const wasClipped = clipped || !!scene.clipped;
     const sceneKey = (scene.P && (scene.P.key || scene.P.name)) ? (scene.P.key || scene.P.name) : (scene.dual ? 'hemisphere_dual' : tab);
-    $('previewMeta').textContent = scene.W + '×' + scene.H + ' · ' + (scene.labelName || '') + (wasClipped ? ' · 已限幅' : '');
+    state.previewMeta = { w: scene.W, h: scene.H, clipped: wasClipped };
+    syncPreviewMeta();
     syncCurrentProjectionLabel();
     const blob = await canvasBlob(canvas);
     if (token !== _renderToken) return;
     state.currentBlob = blob;
-    state.currentName = safeName('projection_' + sceneKey + '_' + scene.W + 'px.png');
+    state.currentName = safeName('projection_' + sceneKey + '_' + scene.W + 'px' + cropNameSuffix(scene) + '.png');
     const dt = ((nowMs() - t0) / 1000).toFixed(1);
     setProgress(1, '完成');
-    setStatus('完成 · ' + scene.W + '×' + scene.H + ' · ' + dt + 's' + (SS === 2 ? ' · 精细 2×' : '') + (wasClipped ? ' · 已按 2000 万像素上限缩放' : '') + (pad ? ' · 边距 ' + pad + 'px' : ''));
+    setStatus('完成 · ' + scene.W + '×' + scene.H + ' · ' + dt + 's' + (SS === 2 ? ' · 精细 2×' : '') + (wasClipped ? ' · 已按 2.5 亿像素上限缩放' : '') + (pad ? ' · 边距 ' + pad + 'px' : ''));
     setTimeout(() => { if (token === _renderToken) hideProgress(); }, 500);
     if (token === _renderToken) setBusy(false);
   } catch (err) {
@@ -3611,9 +3985,9 @@ async function render(opts) {
 }
 
 /* ============================================================================
-   九、底图载入 / 示例图 / 取点画布
+   九、源影像载入 / 示例影像 / 取点画布
    ========================================================================== */
-const PLACEHOLDER_HTML = '<div class="placeholder"><div class="ph-grid"></div><div class="ph-title">等待渲染</div>选择底图后自动生成 · 棋盘格区域即投影边界外</div>';
+const PLACEHOLDER_HTML = '<div class="placeholder"><div class="ph-grid"></div><div class="ph-title">等待渲染</div>载入源影像后自动生成 · 棋盘格为投影边界外</div>';
 
 function resetPreview() {
   state.previewCanvas = null;
@@ -3623,6 +3997,7 @@ function resetPreview() {
 
 function setSource(canvas, w, h, name, autoRender) {
   state.sourceCanvas = canvas;
+  state.sourceName = name || '未命名';
   state.img = canvas;
   state.width = w; state.height = h;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -3636,20 +4011,11 @@ function setSource(canvas, w, h, name, autoRender) {
   state.currentBlob = null;
   state.renderCanvas = null;
   if ($('exportBtn')) $('exportBtn').disabled = false;
-  const ratio = w / h;
-  const ok = Math.abs(ratio - 2) < 0.02;
-  if (state.tab === 'inverse') {
-    $('imgInfo').innerHTML = '已载入 · <b>' + escHtml(name || '未命名') + '</b> · ' + w + ' × ' + h;
-    $('imgInfo').style.color = 'var(--sub)';
-  } else {
-    $('imgInfo').innerHTML = '已载入 · <b>' + escHtml(name || '未命名') + '</b> · ' + w + ' × ' + h +
-      (ok ? ' · 2:1' : ' · 比例 ' + ratio.toFixed(2) + ':1，将按 2:1 拉伸解释');
-    $('imgInfo').style.color = ok ? 'var(--sub)' : 'var(--warn)';
-  }
+  syncSourceRangeUI();
   resetPreview();
   requestAnimationFrame(drawSourcePreview);
   requestAnimationFrame(() => { try { scheduleInvPreview(); } catch (e) {} });
-  setStatus('已载入底图，开始渲染…');
+  setStatus('已载入源影像，开始渲染…');
   syncActionLabels();
   if (autoRender) render({});
   if (state.tab === 'equator') requestAnimationFrame(drawPickCanvas);
@@ -3662,8 +4028,8 @@ function loadFile(file) {
   const img = new Image();
   img.onload = () => {
     try {
-      if (img.width * img.height > 40e6) {
-        setStatus('图片超过 4000 万像素，请先压缩后再载入。', true);
+      if (img.width * img.height > 250e6) {
+        setStatus('图片超过 2.5 亿像素，请先压缩后再载入。', true);
         return;
       }
       const c = document.createElement('canvas');
@@ -3686,9 +4052,9 @@ function loadFile(file) {
   img.src = url;
 }
 
-/* ---- 示例图：1440×720 等距圆柱，15° 经纬网 + 标记点 ---- */
+/* ---- 示例影像：1440×720 等距圆柱，15° 经纬网 + 标记点 ---- */
 
-/* ---- 内置示例图 ---- */
+/* ---- 内置示例影像 ---- */
 function buildSampleCards() {
   const grid = $('sampleGrid');
   if (!grid || grid.dataset.built) return;
@@ -3724,11 +4090,11 @@ function loadSampleImage(i) {
       const c = document.createElement('canvas');
       c.width = img.width; c.height = img.height;
       c.getContext('2d', { willReadFrequently: true }).drawImage(img, 0, 0);
-      setSource(c, img.width, img.height, '示例图 · ' + s.name, true);
+      setSource(c, img.width, img.height, '示例影像 · ' + s.name, true);
       const m = $('sampleModal'); if (m) m.classList.remove('on');
-    } catch (e) { setStatus('示例图读取失败', true); }
+    } catch (e) { setStatus('示例影像读取失败', true); }
   };
-  img.onerror = () => setStatus('示例图读取失败，请使用“选择图片”。', true);
+  img.onerror = () => setStatus('示例影像读取失败，请使用“载入影像”。', true);
   img.src = s.data;
 }
 (function initSampleModal() {
@@ -3783,7 +4149,7 @@ function buildDemo(autoRender) {
   for (let lon = -180; lon <= 180; lon += 15) {
     const major = lon % 90 === 0;
     g.beginPath(); g.moveTo(X(lon), 0); g.lineTo(X(lon), H);
-    g.strokeStyle = lon === 0 ? 'rgba(212,163,115,.95)'
+    g.strokeStyle = lon === 0 ? 'rgba(216,138,98,.95)'
       : (Math.abs(lon) === 180 ? 'rgba(163,177,138,.9)'
       : (major ? 'rgba(141,169,196,.78)' : 'rgba(141,169,196,.38)'));
     g.lineWidth = lon === 0 ? 2 : (major ? 1.2 : 0.8);
@@ -3792,8 +4158,8 @@ function buildDemo(autoRender) {
   for (let lat = -90; lat <= 90; lat += 15) {
     const major = lat % 90 === 0;
     g.beginPath(); g.moveTo(0, Y(lat)); g.lineTo(W, Y(lat));
-    g.strokeStyle = lat === 0 ? 'rgba(212,163,115,.95)'
-      : (major ? 'rgba(212,163,115,.6)' : 'rgba(141,169,196,.38)');
+    g.strokeStyle = lat === 0 ? 'rgba(216,138,98,.95)'
+      : (major ? 'rgba(216,138,98,.6)' : 'rgba(141,169,196,.38)');
     g.lineWidth = lat === 0 ? 2 : (major ? 1.2 : 0.8);
     g.stroke();
   }
@@ -3801,7 +4167,7 @@ function buildDemo(autoRender) {
   /* 标记点 */
   g.textAlign = 'center'; g.textBaseline = 'middle';
   const marks = [
-    [0, 0, '#D4A373', '0° 0°'],
+    [0, 0, '#D88A62', '0° 0°'],
     [120, 30, '#8DA9C4', '120°E 30°N'],
     [-60, -30, '#A3B18A', '60°W 30°S'],
     [150, 60, '#C9A47A', '150°E 60°N'],
@@ -3822,7 +4188,7 @@ function buildDemo(autoRender) {
     g.fillText(m[3], x, y - 17);
   }
 
-  /* 标题与边框 */
+  /* 标题与图框 */
   g.fillStyle = 'rgba(20,26,30,.55)';
   g.fillRect(12, 12, 330, 26);
   g.fillStyle = '#C8D2D8';
@@ -3833,18 +4199,18 @@ function buildDemo(autoRender) {
   g.lineWidth = 1;
   g.strokeRect(0.5, 0.5, W - 1, H - 1);
 
-  setSource(c, W, H, '示例图（15° 经纬网）', false);
+  setSource(c, W, H, '示例影像（15° 经纬网）', false);
   currentLonStep = 15; currentLatStep = 15;
   if (wheelLonAPI) wheelLonAPI.set(15, false);
   if (wheelLatAPI) wheelLatAPI.set(15, false);
   syncGridSelects();
   $('btnNoLon').className = 'btn btn-outline wheel-btn';
   $('btnNoLat').className = 'btn btn-outline wheel-btn';
-  $('imgInfo').innerHTML = '已载入 · <b>示例图（15° 经纬网）</b> · 1440 × 720 · 2:1';
+  $('imgInfo').innerHTML = '已载入 · <b>示例影像（15° 经纬网）</b> · 1440 × 720 · 2:1';
   if (autoRender) render({});
 }
 
-/* ---- 变换赤道取点画布 ---- */
+/* ---- 赤道变换取点画布 ---- */
 function readEqPoint(which) {
   return {
     lon: parseFloat($(which === 'A' ? 'eqALon' : 'eqBLon').value) || 0,
@@ -3895,7 +4261,7 @@ function drawPickCanvas() {
     g.fillStyle = '#F3F2ED';
     g.fillText(label, x + 13, y);
   };
-  drawPt(A, '#D4A373', 'A');
+  drawPt(A, '#D88A62', 'A');
   drawPt(B, '#8DA9C4', 'B');
 }
 
@@ -3944,7 +4310,8 @@ function initPickCanvas() {
    ========================================================================== */
 function applyTheme(dark) {
   document.body.classList.toggle('dark', !!dark);
-  $('themeTxt').textContent = dark ? '日间' : '夜间';
+  $('themeTxt').textContent = dark ? '浅色' : '深色';
+  if (typeof drawSourceRangePreview === 'function') drawSourceRangePreview();
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', dark ? '#141617' : '#E9EAE6');
   try { localStorage.setItem('pg-theme', dark ? 'dark' : 'light'); } catch (e) {}
@@ -3957,6 +4324,10 @@ const PROJ_SHORT = {
   naturalEarth: '自然地球', kavrayskiy: '卡夫拉伊斯基七世', eckert4: '埃克特 IV'
 };
 function projDisplayShort(key) {
+  if (window.__PPROJ_LANG === 'en' && typeof window.__projEnOf === 'function') {
+    const en = window.__projEnOf(key);
+    if (en) return en;
+  }
   if (PROJ_SHORT[key]) return PROJ_SHORT[key];
   const p = PROJ_LIST[key];
   if (p && p.name) return p.name;
@@ -3970,11 +4341,11 @@ function currentProjLabelText() {
     let name = projDisplayShort(key);
     if (key === 'mercator') {
       const r = clamp(parseFloat(($('mercAspect') || {}).value) || 1, 0.0056, 2.975);
-      name += ' · 高/宽 ' + r.toFixed(3);
+      name += (window.__PPROJ_LANG === 'en' ? ' · H/W ' : ' · 高/宽 ') + r.toFixed(3);
     }
     return name;
   }
-  if (tab === 'equator') return '变换赤道';
+  if (tab === 'equator') return window.__PPROJ_LANG === 'en' ? 'Equator Shift' : '赤道变换';
   if (tab === 'hemisphere') {
     const sel = $('hemProj');
     let n = sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : '半球投影';
@@ -3986,13 +4357,23 @@ function currentProjLabelText() {
     const sel = $('regProj');
     return sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : '区域投影';
   }
-  if (tab === 'planet') return '球面投影';
-  if (tab === 'inverse') return '逆变换';
+  if (tab === 'planet') return window.__PPROJ_LANG === 'en' ? 'Orbital Globe' : '星球仪';
+  if (tab === 'inverse') return window.__PPROJ_LANG === 'en' ? 'Inverse Transform' : '逆变换';
   return '—';
 }
+function syncPreviewMeta() {
+  const m = state.previewMeta; const el = $('previewMeta');
+  if (!m || !el) return;
+  el.textContent = m.w + '×' + m.h + ' · ' + currentProjLabelText() + (m.clipped ? ' · 已限幅' : '');
+}
 function syncCurrentProjectionLabel() {
+  const label = currentProjLabelText();
   const el = $('currentProjLabel');
-  if (el) el.textContent = currentProjLabelText();
+  if (el) el.textContent = label;
+  const info = $('infoName');
+  if (info) info.textContent = label;
+  const band = $('bandProj');
+  if (band) band.textContent = label;
 }
 function syncProjectionUI() {
   const key = $('projType').value;
@@ -4045,7 +4426,7 @@ function drawSourcePreview() {
 /* ---------- 参数带随 Tab 切换 ---------- */
 function updateInfo(scene, pad) {
   if (!scene) return;
-  const name = scene.labelName || '—';
+  const name = currentProjLabelText();
   const P = scene.P;
   let bounds = '—';
   if (P && isFinite(P.xMax) && isFinite(P.yMax)) bounds = P.xMax.toFixed(3) + ' / ' + P.yMax.toFixed(3);
@@ -4058,20 +4439,37 @@ function updateInfo(scene, pad) {
   set('infoSize', size);
   set('infoOut', out);
   set('infoSrc', state.width ? state.width + '×' + state.height : '—');
+  const cr = scene.crop;
+  const crRow = $('infoCropRow');
+  if (crRow) {
+    crRow.hidden = !cr;
+    if (cr) set('infoCrop', 'x=' + cr.x + ' y=' + cr.y + ' · ' + cr.fullW + '×' + cr.fullH);
+  }
   set('bandProj', name);
   set('bandSize', size);
 }
 
 function syncContextBand() {
   const tab = state.tab || 'global';
-  const names = { global: '全球', equator: '赤道', hemisphere: '半球', region: '区域', planet: '球面', inverse: '逆变换' };
+  const names = { global: '全球', equator: '赤道变换', hemisphere: '半球投影', region: '区域视图', planet: '星球仪', inverse: '逆变换' };
   document.querySelectorAll('.ctx-group').forEach(g => { g.hidden = g.dataset.tab !== tab; });
   const pctx = document.querySelector('.p-ctx');
   if (pctx) pctx.style.display = (tab === 'planet' || tab === 'inverse') ? 'none' : '';
   const c = $('ctxTag'); if (c) c.textContent = names[tab] || '全球';
   const tl = $('tabLabel'); if (tl) tl.textContent = names[tab] || '全球';
   syncCurrentProjectionLabel();
+  syncSourceRangeUI();
 }
+
+/* ---------- 移动端标签栏溢出提示 ---------- */
+function syncTabScrollHint() {
+  const tabs = $('tabs'), hint = $('tabScrollHint');
+  if (!tabs || !hint) return;
+  const overflow = tabs.scrollWidth > tabs.clientWidth + 2;
+  hint.classList.toggle('on', overflow);
+  hint.setAttribute('aria-hidden', String(!overflow));
+}
+window.__syncTabScrollHint = syncTabScrollHint;
 
 /* ---------- 横版 / 竖版 ---------- */
 function syncLayout(init) {
@@ -4084,8 +4482,9 @@ function syncLayout(init) {
   if (sideScroll && params && params.parentElement !== sideScroll) sideScroll.appendChild(params);
   const top = $('topUtil');
   if (top) {
-    const tb = $('themeBtn'), rb = $('resetAllBtn');
+    const tb = $('themeBtn'), rb = $('resetAllBtn'), lb = $('langBtn');
     if (tb && tb.parentElement !== top) top.appendChild(tb);
+    if (lb && lb.parentElement !== top) top.appendChild(lb);
     if (rb && rb.parentElement !== top) top.appendChild(rb);
   }
   const tools = document.querySelector('.stage-tools');
@@ -4093,16 +4492,17 @@ function syncLayout(init) {
   if (tools && status && status.parentElement !== tools) tools.appendChild(status);
 }
 
-/* 尺寸变化后重画底图预览，避免画布尺寸和容器不同步造成错位 */
+/* 尺寸变化后重画源影像预览，避免画布尺寸和容器不同步造成错位 */
 let __resizeTimer = 0;
 window.addEventListener('resize', () => {
   clearTimeout(__resizeTimer);
   __resizeTimer = setTimeout(() => {
     try { drawSourcePreview(); } catch (e) {}
+    syncTabScrollHint();
   }, 180);
 });
 window.addEventListener('orientationchange', () => {
-  setTimeout(() => { try { drawSourcePreview(); } catch (e) {} }, 320);
+  setTimeout(() => { try { drawSourcePreview(); } catch (e) {} syncTabScrollHint(); }, 320);
 });
 
 /* ---------- 恢复默认 ---------- */
@@ -4153,6 +4553,7 @@ function resetAll() {
   ['labLonTop', 'labLonMid', 'labLonBot', 'labLatLeft', 'labLatMid', 'labLatRight'].forEach(id => { $(id).checked = false; });
   $('labelPos').value = 'out';
   $('showBorder').checked = true;
+  if ($('tightCrop')) $('tightCrop').checked = true;
   $('bgMode').value = 'transparent';
   $('bgColorRow').hidden = true;
   $('quality').value = '1';
@@ -4176,7 +4577,7 @@ function resetAll() {
 
 
 /* ============================================================================
-   球面投影（透视） + 逆变换
+   星球仪（透视） + 逆变换
    ========================================================================== */
 const PLANET_R_M = 6371000;
 function pnum(id, def) {
@@ -4231,7 +4632,7 @@ function buildPlanetScene(outW, camOverride) {
   const C = [Rc * n[0], Rc * n[1], Rc * n[2]];
   const C2 = Rc * Rc;
   const fov = cam.fov;
-  /* 视域（ArcGIS 口径）为对角线视场角，换算到画面垂直半角 */
+  /* 视场角（ArcGIS 口径）为对角线视场角，换算到画面垂直半角 */
   const t = Math.tan(fov * D2R / 2) / Math.sqrt(1 + aspect * aspect);
   const D0 = Math.sqrt(Math.max(1e-9, Rc * Rc - 1));
   const CdotF = C[0] * f[0] + C[1] * f[1] + C[2] * f[2];
@@ -4332,12 +4733,12 @@ function buildPlanetScene(outW, camOverride) {
     globeShape = { circle, poly };
   }
 
-  const Pmeta = { xMax: 1, yMax: 1, name: '球面投影（' + (proj === 'ortho' ? '正射' : '透视') + '）', key: 'planet', kind: 'rect' };
+  const Pmeta = { xMax: 1, yMax: 1, name: '星球仪（' + (proj === 'ortho' ? '正射' : '透视') + '）', key: 'planet', kind: 'rect' };
   return {
     tab: 'planet', P: Pmeta, W, H, kind: 'rect', cut: false,
     sampleNorm, mapPt, outline: null, topLat: 90,
     proj, look: cam.look, globeShape,
-    labelName: '球面投影 · X ' + cam.lon.toFixed(1) + '° Y ' + cam.lat.toFixed(1) +
+    labelName: '星球仪 · X ' + cam.lon.toFixed(1) + '° Y ' + cam.lat.toFixed(1) +
       '° Z ' + (cam.z / 1000).toFixed(0) + 'km · ' + (proj === 'ortho' ? '正射' : '透视')
   };
 }
@@ -4459,7 +4860,7 @@ function drawInvPreview() {
     }
     g.stroke();
   };
-  g.strokeStyle = cssVar('--accent', '#D4A373');
+  g.strokeStyle = cssVar('--accent', '#D88A62');
   g.lineWidth = Math.max(1, dpr * 0.8);
   g.globalAlpha = 0.85;
   const N = 60;
@@ -4530,7 +4931,7 @@ function initGridSelects() {
   const fill = (sel, values, cur) => {
     sel.innerHTML = '';
     const o0 = document.createElement('option');
-    o0.value = '0'; o0.textContent = '不画'; sel.appendChild(o0);
+    o0.value = '0'; o0.textContent = '不绘制'; sel.appendChild(o0);
     values.forEach(v => {
       const o = document.createElement('option');
       o.value = String(v); o.textContent = v + '°'; sel.appendChild(o);
@@ -4600,7 +5001,7 @@ function drawPlanetGlobeShape(ctx, scene) {
 }
 function drawPlanetTextureBase(ctx, scene) {
   if (!state.loaded || !state.imageData) return;
-  const maxSide = state.planetEditorOpen ? 260 : 190;
+  const maxSide = state.planetDragging ? 170 : (state.planetEditorOpen ? 260 : 190);
   const q = Math.min(1, maxSide / Math.max(scene.W, scene.H, 1));
   const bw = Math.max(64, Math.round(scene.W * q));
   const bh = Math.max(64, Math.round(scene.H * q));
@@ -4625,6 +5026,7 @@ function drawPlanetTextureBase(ctx, scene) {
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(off, 0, 0, scene.W, scene.H);
   ctx.restore();
+  return off;
 }
 function paintPlanetSchematic(canvas, W, withTexture) {
   const scene = buildPlanetScene(W);
@@ -4640,10 +5042,12 @@ function paintPlanetSchematic(canvas, W, withTexture) {
   ctx.save();
   ctx.translate(pad, pad);
   drawPlanetGlobeShape(ctx, scene);
-  if (withTexture !== false) drawPlanetTextureBase(ctx, scene);
+  let tex = null;
+  if (withTexture !== false) tex = drawPlanetTextureBase(ctx, scene);
   drawGraticule(ctx, scene);
   drawLabels(ctx, scene);
   drawFrame(ctx, scene);
+  if (tex && sourceRangePartial()) applyAlphaMask(ctx, tex, 0, 0, scene.W, scene.H);
   ctx.restore();
   return scene;
 }
@@ -4656,8 +5060,8 @@ function planetSchematicWidth(target) {
   return Math.min(1200, Math.max(360, Math.round(fit * 1.5)));
 }
 function schematicMetaText(scene) {
-  return '示意图 · ' + (scene.proj === 'ortho' ? '正射投影' : '真实透视') +
-    ' · ' + (scene.look === 'globe' ? '球体模式' : '摄像机模式');
+  return '示意图 · ' + (scene.proj === 'ortho' ? '正射投影' : '透视投影') +
+    ' · ' + (scene.look === 'globe' ? '球心模式' : '相机模式');
 }
 function drawPlanetSchematicMain() {
   if (state.tab !== 'planet' || !state.planetFree) return;
@@ -4665,8 +5069,9 @@ function drawPlanetSchematicMain() {
   if (!box) return;
   const W = Math.min(1000, Math.max(420, Math.round((box.clientWidth || 360) * 1.5)));
   const c = document.createElement('canvas');
-  const scene = paintPlanetSchematic(c, W, !state.planetDragging);
+  const scene = paintPlanetSchematic(c, W, true);
   showPreview(c);
+  state.previewMeta = null;
   state.currentBlob = null;
   state.renderCanvas = null;
   const sb = $('saveBtn'), sg = $('saveGridBtn');
@@ -4688,10 +5093,10 @@ function drawPlanetSchematicEditor() {
   const canvas = $('fvCanvas');
   if (!canvas) return;
   const W = planetSchematicWidth($('fvStage'));
-  const scene = paintPlanetSchematic(canvas, W, !state.planetDragging);
+  const scene = paintPlanetSchematic(canvas, W, true);
   const title = $('fvTitle');
-  if (title) title.textContent = '自由视角 · ' + (scene.proj === 'ortho' ? '正射投影' : '真实透视') +
-    ' · ' + (scene.look === 'globe' ? '球体模式' : '摄像机模式');
+  if (title) title.textContent = '自由视角 · ' + (scene.proj === 'ortho' ? '正射投影' : '透视投影') +
+    ' · ' + (scene.look === 'globe' ? '球心模式' : '相机模式');
 }
 
 let _planetPreviewRaf = 0;
@@ -4733,7 +5138,7 @@ function syncPlanetModeUI() {
   const tiltN = $('planetTilt'), tiltR = $('planetTiltRange');
   const disableTilt = free && look === 'globe';
   [tiltN, tiltR].forEach(el => { if (el) el.disabled = disableTilt; });
-  if (tiltN) tiltN.title = disableTilt ? '球体模式自动居中；切到摄像机模式后可调倾角' : '';
+  if (tiltN) tiltN.title = disableTilt ? '球心模式自动居中；切到相机模式后可调俯仰角' : '';
 
   const rb = $('resultBox');
   if (rb) {
@@ -4745,8 +5150,8 @@ function syncPlanetModeUI() {
   const hint = $('planetHint');
   if (hint) {
     hint.textContent = free
-      ? '自由视角：单指旋转，双指方向/捏合缩放；球体模式自动居中，摄像机模式固定相机位置、按当前倾角左右观察；点击示意图进入详细调整。'
-      : 'X/Y=相机经纬度，Z=高度(m)；倾角 -90=垂直俯视、0=水平；标头 0=北、90=东；视域=对角线视场角。';
+      ? '自由视角：单指旋转，双指方向/捏合缩放；球心模式自动居中，相机模式固定视点、按当前俯仰角左右观察；点击示意图进入详细调整。'
+      : 'X/Y=视点经/纬度，Z=视点高度 (m)；俯仰角 −90° 为正下方、0° 为水平；航向角 0° 为北、90° 为东；视场角按对角线计。';
   }
 }
 function setPlanetLook(look) {
@@ -4817,6 +5222,7 @@ function drawPlanetRayPreview() {
   drawFrame(ctx, scene);
   drawLabels(ctx, scene);
   ctx.restore();
+  if (state.loaded && sourceRangePartial()) applyAlphaMask(ctx, base, pad, pad, scene.W, scene.H);
   showPreview(c);
   state.currentBlob = null;
   state.renderCanvas = null;
@@ -4863,8 +5269,8 @@ function commitPlanetView() {
   closePlanetEditor(true);
   state.planetFree = false;
   syncPlanetModeUI();
-  if (!state.loaded) { setStatus('请先选择一张底图。', true); return; }
-  setStatus('视角参数已保存，正在按当前参数精确渲染…');
+  if (!state.loaded) { setStatus('请先载入一张源影像。', true); return; }
+  setStatus('视角参数已保存，正在按当前参数渲染…');
   render({});
 }
 function bindPlanetPad(el, onTap) {
@@ -4999,7 +5405,7 @@ function initPlanetUI() {
     state.planetFree = true;
     state.planetLook = 'globe';
     syncPlanetModeUI();
-    setStatus('自由视角示意图 · 点击示意图进入详细调整；确定视角后渲染精确图。');
+    setStatus('自由视角示意图 · 点击示意图进入详细调整；应用视角后渲染精确图。');
     schedulePlanetPreview();
   };
   const commit = $('planetCommit');
@@ -5409,7 +5815,7 @@ function initInvPreviewDrag() {
   bind('invZoomOut', () => setView((+$('invZoom').value || 1) / 1.06, +$('invOffX').value || 0, +$('invOffY').value || 0));
   bind('invFit', () => setView(1, 0, 0));
   bind('invApply', () => {
-    if (!state.loaded) { setStatus('请先选择一张图片。', true); return; }
+    if (!state.loaded) { setStatus('请先载入一张源影像。', true); return; }
     render({});
   });
 }
@@ -5434,7 +5840,7 @@ function syncInvLatUI() {
   function sync() {
     const hidden = document.body.classList.contains('adv-hidden');
     if (btn) {
-      btn.textContent = hidden ? '更多参数 ▾' : '收起参数 ▴';
+      btn.textContent = hidden ? '高级参数 ▾' : '收起参数 ▴';
       btn.classList.toggle('on', !hidden);
       btn.setAttribute('aria-expanded', String(!hidden));
     }
@@ -5575,11 +5981,20 @@ function initUI() {
   let dark = false;
   try { dark = localStorage.getItem('pg-theme') === 'dark'; } catch (e) {}
   applyTheme(dark);
+  requestAnimationFrame(syncTabScrollHint);
   $('themeBtn').onclick = () => applyTheme(!document.body.classList.contains('dark'));
-  $('railPreview').onclick = () => {
-    const rb = $('resultBox');
-    if (rb) rb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if ($('langBtn')) $('langBtn').onclick = () => { if (typeof window.__toggleLanguage === 'function') window.__toggleLanguage(); };
+  ['srcLonMin','srcLonMax','srcLatMin','srcLatMax'].forEach(id => {
+    const el = $(id);
+    if (el) el.addEventListener('change', () => setSourceRange(readSourceRangeInputs()));
+  });
+  if ($('srcRangeReset')) $('srcRangeReset').onclick = () => resetSourceRange(false);
+  if ($('srcRangeToggle')) $('srcRangeToggle').onclick = () => {
+    srcRangeOpen = !srcRangeOpen;
+    syncSourceRangeUI();
+    if (srcRangeOpen) { ensureSourceRangePreviewBg(); drawSourceRangePreview(); }
   };
+  syncSourceRangeUI();
   if ($('layoutBtn')) $('layoutBtn').onclick = () => {};
   $('resetAllBtn').onclick = () => resetAll();
 
@@ -5637,7 +6052,7 @@ function initUI() {
       let v = parseFloat(el.value);
       if (!isFinite(v)) v = 0;
       if (id === 'customWidth') {
-        v = clamp(Math.round(v), 200, 12000);
+        v = clamp(Math.round(v), 200, 100000);
         state.outputSize = v;
       }
       if (id === 'axisTilt') v = clamp(v, 0, 90);
@@ -5696,7 +6111,7 @@ function initUI() {
       markDirty();
     });
   });
-  ['showBorder','dualHemi'].forEach(id => $(id).addEventListener('change', markDirty));
+  ['showBorder','dualHemi','tightCrop'].forEach(id => $(id) && $(id).addEventListener('change', markDirty));
   $('bgMode').addEventListener('change', () => {
     state.bgOpaque = $('bgMode').value === 'opaque';
     $('bgColorRow').hidden = !state.bgOpaque;
@@ -5785,7 +6200,7 @@ function initUI() {
         $('sizeModal').classList.remove('on');
       } else {
         let v = parseInt($('customWidth').value, 10) || Math.round(state.width || 2400);
-        v = clamp(v, 200, 12000);
+        v = clamp(v, 200, 100000);
         $('customWidth').value = v;
         state.outputSize = v;
         $('customSizeBox').style.display = 'flex';
@@ -5825,7 +6240,7 @@ function initUI() {
     };
   });
 
-  /* 变换赤道模式 */
+  /* 赤道变换模式 */
   $('eqModeA_Btn').onclick = () => {
     $('eqModeA_Btn').className = 'btn btn-primary';
     $('eqModeB_Btn').className = 'btn btn-outline';
@@ -5932,7 +6347,7 @@ initUI();
         }
         if (q.get('cm') !== null && q.get('cm') !== undefined) setProjLon(parseFloat(q.get('cm')) || 0);
         if (q.get('pole')) $('polyPole').value = q.get('pole');
-        if (q.get('w')) { const w = clamp(parseInt(q.get('w'), 10) || 1440, 200, 12000); state.outputSize = w; $('customWidth').value = w; document.querySelectorAll('.sizeBtn').forEach(b => b.classList.toggle('on', b.dataset.size === 'custom')); $('customSizeBox').style.display = 'flex'; }
+        if (q.get('w')) { const w = clamp(parseInt(q.get('w'), 10) || 1440, 200, 100000); state.outputSize = w; $('customWidth').value = w; document.querySelectorAll('.sizeBtn').forEach(b => b.classList.toggle('on', b.dataset.size === 'custom')); $('customSizeBox').style.display = 'flex'; }
         if (q.get('grid') !== null && q.get('grid') !== undefined) {
           const gv = +q.get('grid');
           currentLonStep = gv; currentLatStep = gv;
@@ -6000,7 +6415,7 @@ initUI();
 <div class="picker" id="projPicker" hidden>
   <div class="picker-panel">
     <div class="picker-head">
-      <b>选择投影</b><span class="micro" id="pickerCount"></span><span class="sp"></span>
+      <b>投影库</b><span class="micro" id="pickerCount"></span><span class="sp"></span>
       <button type="button" class="picker-close" id="projPickerClose">关闭</button>
     </div>
     <div class="picker-body" id="projPickerBody"></div>
@@ -6047,6 +6462,7 @@ initUI();
     perspectiveCylindrical:'other', cube:'other', doubleStereographic:'angle', hotine:'angle'
   };
   const LABEL = { area:'等面积', angle:'等角', mix:'折衷', azi:'方位', poly:'多圆锥', other:'其它' };
+  const EN_CAT = { area:'Equal-area', angle:'Conformal', mix:'Compromise', azi:'Azimuthal', poly:'Polyconic', other:'Other' };
   const ORDER = ['area', 'angle', 'mix', 'azi', 'poly', 'other'];
   // 与内置投影重合的 d3 版本不再列出，保留本工具调校过的内置版
   const D3_DUP = new Set([
@@ -6127,9 +6543,22 @@ initUI();
     eckertGreifendorff:'Eckert-Greifendorff', perspectiveCylindrical:'Perspective Cylindrical',
     cube:'Cube', doubleStereographic:'Double Stereographic', hotine:'Rectified Skew Orthomorphic'
   };
+  function humanize(k) {
+    let x = String(k || '').replace(/^d3:/, '');
+    if (x === 'AlbersUsa') return 'Albers USA';
+    if (x === 'TwoPointEquidistantUsa') return 'Two-Point Equidistant USA';
+    if (x === 'Winkel3') return 'Winkel Tripel';
+    x = x.replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+         .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+         .replace(/([A-Za-z])(\d)/g, '$1 $2')
+         .replace(/Van Der/g, 'Van der')
+         .replace(/Sinu Mollweide/g, 'Sinu-Mollweide')
+         .replace(/Sinus Mollweide/g, 'Sinus-Mollweide');
+    return x;
+  }
   function enOf(key) {
-    if (key.indexOf('d3:') === 0) return key.slice(3);
-    return EN[key] || key;
+    if (key.indexOf('d3:') === 0) return humanize(key);
+    return EN[key] || humanize(key);
   }
   function projByKey(key) {
     if (typeof POLY_KEYS !== 'undefined' && POLY_KEYS.has(key)) {
@@ -6318,8 +6747,9 @@ initUI();
       });
       const sec = document.createElement('section');
       sec.className = 'picker-sec';
+      sec.dataset.cat = c; sec.dataset.count = keys.length;
       const h4 = document.createElement('h4');
-      h4.textContent = LABEL[c] + ' · ' + keys.length;
+      h4.textContent = (window.__PPROJ_LANG === 'en' ? EN_CAT[c] : LABEL[c]) + ' · ' + keys.length;
       sec.appendChild(h4);
       const grid = document.createElement('div');
       grid.className = 'picker-grid';
@@ -6350,7 +6780,7 @@ initUI();
       body.appendChild(sec);
       total += keys.length;
     });
-    count.textContent = total + ' 种';
+    count.textContent = total + (window.__PPROJ_LANG === 'en' ? ' projections' : ' 种');
     body.querySelectorAll('.picker-item').forEach((b) => {
       b.addEventListener('click', () => {
         sel.value = b.dataset.k;
@@ -6363,14 +6793,29 @@ initUI();
 
   function syncBtn() {
     const k = sel.value;
-    name.textContent = labelOf(k);
-    catEl.textContent = LABEL[catOf(k)];
+    const isEn = window.__PPROJ_LANG === 'en';
+    name.textContent = isEn ? enOf(k) : labelOf(k);
+    catEl.textContent = isEn ? (EN_CAT[catOf(k)] || 'Other') : LABEL[catOf(k)];
     body.querySelectorAll('.picker-item').forEach((b) => {
       b.classList.toggle('on', b.dataset.k === k);
     });
   }
 
+  function syncLanguageUI() {
+    const isEn = window.__PPROJ_LANG === 'en';
+    if (!built) { syncBtn(); return; }
+    body.querySelectorAll('.picker-sec').forEach((sec) => {
+      const h4 = sec.querySelector('h4');
+      if (h4) h4.textContent = (isEn ? EN_CAT[sec.dataset.cat] : LABEL[sec.dataset.cat]) + ' · ' + sec.dataset.count;
+    });
+    let total = 0;
+    body.querySelectorAll('.picker-sec').forEach((sec) => { total += parseInt(sec.dataset.count || '0', 10) || 0; });
+    count.textContent = total + (isEn ? ' projections' : ' 种');
+    syncBtn();
+  }
+  window.__projEnOf = enOf;
   window.__syncProjPicker = syncBtn;
+  window.__syncProjPickerLanguage = syncLanguageUI;
 
   let built = false, builtDark = false;
   function open() {
@@ -6394,6 +6839,563 @@ initUI();
   sel.addEventListener('change', syncBtn);
 
   syncBtn();
+})();
+
+</script>
+<script>
+/* P.proj UI language layer: Chinese (default) / English. */
+(function () {
+  'use strict';
+  const D = {
+  "全球投影": "Global",
+  "赤道变换": "Equator Shift",
+  "半球投影": "Hemisphere",
+  "区域视图": "Region",
+  "星球仪": "Orbital Globe",
+  "逆变换": "Inverse",
+  "全球": "Global",
+  "赤道": "Equator",
+  "半球": "Hemisphere",
+  "区域": "Region",
+  "预览": "Preview",
+  "当前投影：": "Current projection: ",
+  "未渲染": "Not rendered",
+  "等待渲染": "Waiting for image",
+  "就绪": "Ready",
+  "载入 2:1 源影像后自动生成 · 棋盘格表示投影边界外": "Load a 2:1 equirectangular image to begin · checkerboard marks the projection boundary",
+  "载入源影像后自动生成 · 棋盘格为投影边界外": "Load a source image to begin · checkerboard marks the projection boundary",
+  "源影像": "Source Image",
+  "源影像按": "The source image is interpreted as",
+  "投影与参数": "Projection & Parameters",
+  "投影库": "Projection Library",
+  "投影名称": "Name",
+  "投影性质": "Type",
+  "投影参数": "Projection Parameters",
+  "投影信息": "Projection Info",
+  "坐标极值": "Coordinate Bounds",
+  "画布": "Canvas",
+  "输出": "Output",
+  "投影": "Projection",
+  "经纬网间隔": "Graticule Interval",
+  "经线": "Longitude",
+  "纬线": "Latitude",
+  "经": "Lon",
+  "纬": "Lat",
+  "不绘制": "Off",
+  "高级参数": "Advanced Parameters",
+  "收起参数": "Collapse Parameters",
+  "高级参数 ▾": "Advanced Parameters ▾",
+  "收起参数 ▴": "Collapse Parameters ▴",
+  "注记与图框": "Labels & Frame",
+  "注记置于图外": "Labels Outside",
+  "注记置于图内": "Labels Inside",
+  "单线图框": "Single-line Frame",
+  "注记颜色": "Label Color",
+  "上": "Top",
+  "中": "Middle",
+  "下": "Bottom",
+  "左": "Left",
+  "右": "Right",
+  "经纬网线": "Graticule",
+  "画布背景": "Background",
+  "特殊纬线": "Special Parallels",
+  "回归线": "Tropics",
+  "极圈": "Polar Circles",
+  "实线": "Solid",
+  "常规虚线": "Dashed",
+  "短虚线": "Short dash",
+  "点线": "Dotted",
+  "透明": "Transparent",
+  "不透明": "Opaque",
+  "线型与粗细应用于下方赤道 / 回归线 / 极圈": "Line style and width apply to Equator / Tropics / Polar Circles below",
+  "仅完整图像；经纬线透明蒙版始终透明。": "Full image only; the graticule-only mask is always transparent.",
+  "字号按画布短边自适应；注记与边界保留间距。": "Label size adapts to the short edge; labels keep clear of the frame.",
+  "注记字号按短边自适应；图内 / 图外可选，并与边界保持间距。": "Label size adapts to the short edge; labels can be inside or outside with frame clearance.",
+  "滚动选择；选“不绘制”隐藏该方向。": "Scroll to select; choose “Off” to hide that direction.",
+  "滑动选择；选“不绘制”隐藏该方向。": "Scroll to select; choose “Off” to hide that direction.",
+  "输出尺寸": "Output Size",
+  "原始像素": "Original",
+  "原始像素尺寸": "Original Pixel Size",
+  "重采样质量": "Resampling",
+  "重采样质量与插值": "Resampling Quality & Interpolation",
+  "插值方法": "Interpolation Method",
+  "标准·双线性": "Std/Bilin",
+  "标准 · 双线性": "Std/Bilin",
+  "开始渲染": "Render",
+  "重新渲染": "Render Again",
+  "已修改 · 重新渲染": "Modified · Render Again",
+  "导出图像": "Export Image",
+  "导入示例影像": "Import Sample Image",
+  "导出参数": "Export",
+  "渲染参数": "Render",
+  "左右滑动，查看全部 6 个模式 →": "Swipe to see all 6 modes →",
+  "完整图像": "Full Image",
+  "完整图像尚未生成": "Full image not yet generated",
+  "完整图像已就绪": "Full image ready",
+  "仅经纬线透明蒙版": "Graticule-only Transparent Mask",
+  "包含源影像、经纬网、图框和注记": "Includes source image, graticule, frame and labels",
+  "只输出经纬线，透明背景": "Graticule only, transparent background",
+  "正在自动绘图…": "Preparing image…",
+  "关闭": "Close",
+  "确定": "Apply",
+  "取消": "Cancel",
+  "完成": "Done",
+  "适配": "Fit",
+  "重置": "Reset",
+  "颜色": "Color",
+  "透明度": "Opacity",
+  "明度": "Lightness",
+  "饱和度": "Saturation",
+  "色相": "Hue",
+  "默认": "Default",
+  "深色": "Dark",
+  "浅色": "Light",
+  "重启": "Restart",
+  "未载入影像": "No image loaded",
+  "导入范围": "Input Extent",
+  "调整导入图所属经纬范围": "Adjust Import Extent",
+  "默认按全球范围导入": "Global extent by default",
+  "当前按局部范围导入": "Partial extent selected",
+  "导入范围在等距圆柱中的位置": "Import extent position in Equirectangular",
+  "经度": "Longitude",
+  "纬度": "Latitude",
+  "等距圆柱": "Equirectangular",
+  "逆变换按完整源影像处理，不使用导入范围。": "Inverse transform processes the full source image and ignores the input extent.",
+  "已设置导入范围。": "Input extent set.",
+  "经度西界": "West bound",
+  "经度东界": "East bound",
+  "纬度南界": "South bound",
+  "纬度北界": "North bound",
+
+  "示意图 · 正射投影 · 球心模式": "Schematic · Orthographic · Globe center",
+  "示意图 · 正射投影 · 相机模式": "Schematic · Orthographic · Camera",
+  "示意图 · 透视投影 · 球心模式": "Schematic · Perspective · Globe center",
+  "示意图 · 透视投影 · 相机模式": "Schematic · Perspective · Camera",
+  "自由视角 · 正射投影 · 球心模式": "Free view · Orthographic · Globe center",
+  "自由视角 · 正射投影 · 相机模式": "Free view · Orthographic · Camera",
+  "自由视角 · 透视投影 · 球心模式": "Free view · Perspective · Globe center",
+  "自由视角 · 透视投影 · 相机模式": "Free view · Perspective · Camera",
+  "点击示意图 · 详细调整": "Click schematic · adjust",
+  "点击示意图进入详细调整": "Click schematic for detailed adjustment",
+  "球心模式自动居中；切到相机模式后可调俯仰角": "Globe-center mode auto-centers; switch to Camera mode to adjust pitch",
+
+  "输出": "Output",
+  "重采样": "Quality",
+  "标准": "Std",
+  "精细": "Fine",
+  "最近邻": "Nearest",
+  "双线性": "Bilinear",
+  "双三次": "Bicubic",
+  "标准·双线性": "Std/Bilin",
+  "标准·最近邻": "Std/Nearest",
+  "标准·双三次": "Std/Bicubic",
+  "标准·Lanczos 3": "Std/Lanczos 3",
+  "精细·双线性": "Fine/Bilin",
+  "精细·最近邻": "Fine/Nearest",
+  "精细·双三次": "Fine/Bicubic",
+  "精细·Lanczos 3": "Fine/Lanczos 3",
+  "原始像素·双线性": "Orig/Bilin",
+  "原始像素·最近邻": "Orig/Nearest",
+  "原始像素·双三次": "Orig/Bicubic",
+  "原始像素·Lanczos 3": "Orig/Lanczos 3",
+
+  "饱和": "Saturation",
+  "投影转换预览": "Projection preview",
+  "已按 2.5 亿像素上限缩放": "scaled to 250 MP limit",
+  "投影转换预览放大": "Projection preview enlarged",
+  "提高终止纬度": "Raise cutoff latitude",
+  "降低终止纬度": "Lower cutoff latitude",
+  "提高高宽比": "Raise height/width ratio",
+  "降低高宽比": "Lower height/width ratio",
+  "示例影像读取失败": "Sample image failed to load",
+  "示例影像读取失败，请使用“载入影像”。": "Sample image failed to load. Use “Load Image”.",
+
+  "已限幅": "cropped",
+  "区域投影": "Regional Projection",
+  "准备渲染…": "Preparing…",
+  "渲染中…": "Rendering…",
+  "渲染中": "Rendering…",
+  "生成透明网格…": "Generating transparent graticule…",
+  "生成透明经纬网…": "Generating transparent graticule…",
+  "透明经纬网已生成：": "Transparent graticule generated: ",
+  "中央经线": "Center Lon",
+  "注记在图外": "Labels Outside",
+  "注记在图内": "Labels Inside",
+  "载入影像": "Load Image",
+  "示例影像 · 地形 · 海深": "Sample · Terrain · Bathymetry",
+  "地形与海底地形": "Terrain and Bathymetry",
+  "地形 · 深蓝": "Terrain · Deep Blue",
+  "地形图": "Terrain Map",
+  "示例影像 · 地形 · 深蓝": "Sample · Terrain · Deep Blue",
+
+  "返回预览": "Back to preview",
+  "横屏 / 竖屏": "Orientation",
+  "横屏": "Landscape",
+  "竖屏": "Portrait",
+  "返回工坊": "Back to Workshop",
+  "界面控制": "Interface controls",
+  "模式": "Modes",
+  "放大预览": "Zoom preview",
+  "颜色选择": "Color picker",
+  "示例影像": "Sample Image",
+  "自由视角详细调整": "Free-view details",
+  "点击放大源影像": "Click to zoom source image",
+  "点击放大预览": "Click to zoom preview",
+  "放大": "Zoom in",
+  "缩小": "Zoom out",
+  "切换主题模式": "Toggle theme",
+  "恢复默认参数": "Reset defaults",
+  "回到预览": "Back to preview",
+  "切换界面语言": "Switch language",
+  "自由视角球面示意图": "Free-view globe schematic",
+  "逆变换对齐预览": "Inverse-transform alignment preview",
+  "宽度 px": "Width px",
+  "参数与实现说明": "Parameters & Implementation Notes",
+  "投影选择": "Select Projection",
+  "成像方式": "Camera",
+  "参数设置": "Parameters",
+  "自由视角": "Free View",
+  "球心模式": "Globe-center Mode",
+  "相机模式": "Camera Mode",
+  "透视投影": "Perspective",
+  "正射投影": "Orthographic",
+  "应用视角并渲染": "Apply View & Render",
+  "视点经度": "Longitude",
+  "视点纬度": "Latitude",
+  "视点高度 (m)": "Altitude (m)",
+  "俯仰角": "Pitch",
+  "滚转角": "Roll",
+  "航向角": "Heading",
+  "视场角": "FOV",
+  "画面比例": "Aspect",
+  "宽 / 高": "W / H",
+  "高 / 宽": "H / W",
+  "新北极纬度": "Pole Lat",
+  "新北极经度": "Pole Lon",
+  "绕轴旋转": "Rotation",
+  "按北极定义": "Define by North Pole",
+  "按两点定义": "Define by Two Points",
+  "点 A 纬度": "Point A Latitude",
+  "点 A 经度": "Point A Longitude",
+  "点 B 纬度": "Point B Latitude",
+  "点 B 经度": "Point B Longitude",
+  "默认新北极位于 0°, 90°E，原 0° 经线成为新赤道；绕轴旋转在下方“投影参数”中调整。": "Default new north pole is at 0°, 90°E; the original 0° meridian becomes the new equator. Adjust axial rotation under “Projection Parameters”.",
+  "拖动 A / B 定义新赤道；重合或对跖无效。": "Drag A / B to define the new equator; coincident or antipodal points are invalid.",
+  "双半球并列（右球为左球对跖点）": "Dual Hemispheres (right = antipodal)",
+  "双半球并列（右球为对跖半球）": "Dual Hemispheres (right = antipodal)",
+  "单球或双球；右球中心 = 纬度取反、经度 +180°。中心经线与纬度在下方“投影参数”中调整。": "Single or dual; right globe center = latitude negated, longitude +180°. Adjust center meridian and latitude under “Projection Parameters”.",
+  "中心经线": "Center Lon",
+  "中心纬度": "Center Lat",
+  "纬度范围": "Lat Range",
+  "标准纬1": "Std Lat 1",
+  "标准纬2": "Std Lat 2",
+  "图幅比例": "Aspect",
+  "缩放比例": "Zoom",
+  "水平偏移": "X Offset",
+  "垂直偏移": "Y Offset",
+  "缩放/平移在下方“投影参数”中调整；图幅宽度由“输出尺寸”控制。": "Zoom / pan are adjusted under “Projection Parameters”; width is controlled by “Output Size”.",
+  "重置缩放/平移": "Reset Zoom / Pan",
+  "正射半球 · 自定义中心": "Orthographic Hemisphere · Custom Center",
+  "输入投影": "Input Projection",
+  "输出投影": "Output Projection",
+  "输入比例": "In Aspect",
+  "输出比例": "Out Aspect",
+  "方位与极坐标：正射半球中心纬度设为 +90° 或 −90° 即为极点；Stereographic 等为常用方位投影。": "Azimuthal/polar: setting the orthographic hemisphere center latitude to +90° or −90° gives a polar view; Stereographic is a common azimuthal projection.",
+  "框内为源影像；框外压黑便于对齐。调整好后点“确定”或“开始渲染”。": "Inside the frame is the source image; outside is black to aid alignment. Click “Apply” or “Render” when aligned.",
+  "对齐缩放": "Align Zoom",
+  "拖动对齐 · 滚轮 / 双指缩放": "Drag to align · scroll / pinch to zoom",
+  "标准 + 4× AA": "Standard + 4× AA",
+  "精细 2× 超采样": "Fine 2× supersampling",
+  "原始像素（无抗锯齿）": "Original pixels (no AA)",
+  "双线性（正常平滑混合）": "Bilinear (smooth)",
+  "最近邻（硬边 / 保留原色）": "Nearest (hard edges / original colors)",
+  "双三次（更清晰）": "Bicubic (sharper)",
+  "Lanczos 3（高锐度）": "Lanczos 3 (high sharpness)",
+  "最近邻不会混合像素、不会产生新颜色；选择“原始像素 + 最近邻”可得到最清的硬边。双线性 / 双三次 / Lanczos 会产生平滑或锐化混合。": "Nearest does not blend pixels or create new colors; “Original pixels + Nearest” gives the crispest edges. Bilinear / bicubic / Lanczos produce smooth or sharpened blending.",
+  "极区处理": "Polar Handling",
+  "平头裁切": "Flat-pole Crop",
+  "保留完整极区弧": "Keep Full Polar Arc",
+  "南北极终止纬度": "Polar Cutoff Latitude",
+  "多圆锥按自身边界扫描 xMax / yMax；平头裁切沿 Y0(90°) 水平切齐。": "Polyconic scans its own xMax / yMax bounds; flat-pole crop cuts along Y0(90°).",
+  "高度按投影自动计算；自定义只设置输出宽度。": "Height is computed from the projection; custom mode sets width only.",
+  "视点经/纬度与高度定义相机位置；俯仰角 −90° 为正下方、0° 为水平；航向角 0° 为北、90° 为东；视场角按对角线计。": "Viewpoint longitude/latitude and altitude define the camera; pitch −90° looks straight down, 0° is horizontal; heading 0° is north, 90° east; FOV is measured diagonally.",
+  "X/Y=视点经/纬度，Z=视点高度 (m)；俯仰角 −90° 为正下方、0° 为水平；航向角 0° 为北、90° 为东；视场角按对角线计。": "X/Y = viewpoint lon/lat, Z = viewpoint altitude (m); pitch −90° looks straight down, 0° horizontal; heading 0° north, 90° east; FOV is measured diagonally.",
+  "自由视角：单指旋转，双指方向/捏合缩放；球心模式自动居中，相机模式固定视点、按当前俯仰角左右观察；点击示意图进入详细调整。": "Free view: drag to rotate, pinch/drag to zoom. Globe-center mode auto-centers; Camera mode fixes the viewpoint and pans with the current pitch. Tap the schematic for detailed adjustment.",
+  "自由视角示意图 · 点击示意图进入详细调整；应用视角后渲染精确图。": "Free-view schematic · tap the schematic for details; apply the view to render the exact image.",
+  "参数预览 · 点击“开始渲染”生成精确图": "Parameter preview · click “Render” for the exact image",
+  "参数预览已更新；点击“开始渲染”生成精确图。": "Preview updated; click “Render” for the exact image.",
+  "视角参数已保存，正在按当前参数渲染…": "Camera parameters saved; rendering with current settings…",
+  "请先载入一张源影像。": "Load a source image first.",
+  "请先载入一张等距圆柱影像。": "Load an equirectangular image first.",
+  "请先选择一张等距圆柱图片。": "Choose an equirectangular image first.",
+  "请载入 PNG / JPG / WebP 图片。": "Load a PNG / JPG / WebP image.",
+  "图片超过 2.5 亿像素，请先压缩后再载入。": "The image exceeds 250 MP; compress it before loading.",
+  "无法读取这张图片，请换一张 PNG / JPG / WebP。": "Cannot read this image. Try another PNG / JPG / WebP.",
+  "无法读取图像像素（可能受跨域限制或图像过大）。": "Cannot read image pixels (cross-origin restriction or image too large).",
+  "PNG 生成失败，请降低输出宽度后重试。": "PNG export failed; reduce the output width and retry.",
+  "已恢复默认参数": "Defaults restored",
+  "参数已修改，点击“重新渲染”生成新图像。": "Parameters changed. Click “Render Again” to generate a new image.",
+  "已载入源影像，开始渲染…": "Source image loaded; rendering…",
+  "已载入 ·": "Loaded ·",
+  "比例": "aspect",
+  "，将按 2:1 拉伸解释": ", interpreted as 2:1",
+  "未命名": "Untitled",
+  "示例影像（15° 经纬网）": "Sample image (15° graticule)",
+  "透明经纬网已生成：": "Transparent graticule generated: ",
+  "正在按当前参数渲染…": "Rendering with current settings…",
+  "渲染分块让出主线程；重采样质量可选原始像素 / 标准 4× 边缘抗锯齿 / 精细 2× 超采样。": "Rendering is chunked to yield the main thread; resampling quality: original pixels / standard 4× edge AA / fine 2× supersampling.",
+  "渲染分块让出主线程；重采样质量可选原始像素 / 标准 4× 边缘 AA / 精细 2× 超采样。": "Rendering is chunked to yield the main thread; resampling quality: original pixels / standard 4× edge AA / fine 2× supersampling.",
+  "插值方法可选最近邻、双线性、双三次、Lanczos 3；最近邻保留原始像素颜色与硬边。": "Interpolation: nearest, bilinear, bicubic, Lanczos 3; nearest preserves original colors and hard edges.",
+  "插值模式可选最近邻、双线性、双三次、Lanczos 3；最近邻保留原始像素颜色与硬边。": "Interpolation: nearest, bilinear, bicubic, Lanczos 3; nearest preserves original colors and hard edges.",
+  "导出图像可选完整图像，或仅经纬线透明蒙版；打开导出面板会自动绘制需要的内容。": "Export the full image or a graticule-only transparent mask; opening the export panel draws the required content automatically.",
+  "框内为原始像素；框外压黑便于对齐。调整好后点“确定”或“开始渲染”。": "Inside the frame is the source image; outside is black to aid alignment. Click “Apply” or “Render” when aligned.",
+  "滚轮 / 双指缩放 · 拖动平移 · 双击切换 · 点击空白关闭": "Scroll / pinch to zoom · drag to pan · double-click to toggle · click outside to close",
+  "自由视角 · 详细调整": "Free View · Adjust",
+  "详细参数": "Parameters",
+  "收起": "Collapse",
+  "展开": "Expand",
+  "双半球 · ": "Dual-hemisphere · ",
+  "绘制网格…": "Drawing graticule…",
+  "绘制网格与图框…": "Drawing graticule and frame…",
+  "绘制网格与边框…": "Drawing graticule and frame…",
+  "渲染失败：": "Render failed: ",
+  "读取失败：": "Read failed: ",
+  "格式不支持": "Unsupported format",
+  "正射投影（正交）": "Orthographic (orthogonal)",
+  "兰伯特等面积（全球盘）": "Lambert Equal-Area (global disk)",
+  "极射赤面（等角）": "Stereographic (conformal)",
+  "等距方位（全球盘）": "Azimuthal Equidistant (global disk)",
+  "兰伯特等面积半球": "Lambert Equal-Area Hemisphere",
+  "等距方位半球": "Azimuthal Equidistant Hemisphere",
+  "阿尔伯斯等面积圆锥": "Albers Equal-Area Conic",
+  "兰伯特等角圆锥": "Lambert Conformal Conic",
+  "斜轴等面积方位": "Oblique Azimuthal Equal-Area",
+  "彭纳投影": "Bonne",
+  "正射投影（太空视角）": "Orthographic",
+  "圆柱": "Cylindrical",
+  "伪圆柱 / 折衷": "Pseudocylindrical / Compromise",
+  "方位 / 极坐标": "Azimuthal / Polar",
+  "等距圆柱": "Equirectangular",
+  "墨卡托（比例数值可调）": "Mercator (adjustable aspect)",
+  "米勒圆柱": "Miller Cylindrical",
+  "高尔-彼得斯": "Gall–Peters",
+  "圆柱等面积": "Cylindrical Equal-Area",
+  "Equal Earth 平等地球": "Equal Earth",
+  "罗宾逊 Robinson": "Robinson",
+  "温克尔三重 Winkel Tripel": "Winkel Tripel",
+  "摩尔威德": "Mollweide",
+  "哈默": "Hammer",
+  "正弦": "Sinusoidal",
+  "艾托夫": "Aitoff",
+  "自然地球": "Natural Earth",
+  "卡夫拉伊斯基七世": "Kavrayskiy VII",
+  "埃克特 IV": "Eckert IV",
+  "立体投影": "Stereographic",
+  "方位等面积": "Azimuthal Equal-Area",
+  "方位等距": "Azimuthal Equidistant",
+  "等距圆柱（2:1）": "Equirectangular (2:1)",
+  "罗宾逊": "Robinson",
+  "温克尔三重": "Winkel Tripel",
+  "3:4 竖版": "3:4 Portrait",
+  "自定义": "Custom",
+  "近侧透视": "Near-Side Perspective",
+  "网格间隔": "Graticule Interval",
+  "当前参数": "Projection Parameters",
+  "更多参数": "Advanced Parameters",
+  "标注在图外": "Labels Outside",
+  "标注在图内": "Labels Inside",
+  "文字颜色": "Label Color",
+  "边框": "Frame",
+  "采样精度": "Resampling Quality",
+  "像素尺寸": "Output Size",
+  "导出图片": "Export Image",
+  "完整图": "Full Image",
+  "原图": "Original Pixels",
+  "投影 / 参数": "Projection & Parameters",
+  "球面投影": "Orbital Globe",
+  "变换赤道": "Equator Reorientation",
+  "底图": "Source Image",
+  "选择图片": "Load Image",
+  "示例图": "Sample",
+  "未选择图片 · 建议 2:1 等距圆柱": "No image loaded · 2:1 Equirectangular recommended",
+  "注记": "Label",
+  "图框": "Frame",
+  "紧贴投影范围": "Tight to projection",
+  "裁切": "Crop",
+  "整幅": "Full",
+  "画布不再保留 6px 透明边距；局部范围会裁到所选范围。图外注记需要留白，请改用图内注记或关闭紧贴。": "The 6 px transparent margin is removed; a partial input extent is cropped to the selected extent. Outside labels need padding: use inside labels or turn Tight off.",
+  "高度按投影自动计算；自定义设置整幅投影宽度。局部范围紧贴裁切后实际画布会小于整幅；若源图本身是局部图块，保持像素密度时整幅宽度 ≈ 图块宽度 × 360 / 经度跨度。": "Height follows the projection; Custom sets the full-projection width. With a partial tight crop the actual canvas is smaller. If the source itself is a tile, to keep pixel density set the full width ≈ tile width × 360 / longitude span."
+};
+  const ABOUT_EN = "<ul>\n<li>The source image is interpreted as an <b>Equirectangular</b> map; the default input extent is global −180°→180°, 90°→−90°. Set a local latitude/longitude extent under “Input Extent” to use a tile; non-default aspect ratios are stretched to that extent. Inverse transform always uses the full source image.</li>\n<li>Tight to projection is on by default: the 6 px transparent margin is gone, and a partial extent is rendered cropped to its projected bounding box. Turn it off to keep the full projection canvas; outside labels need their margin.</li>\n<li>Default: <b>Equal Earth</b> + <b>white dotted 30° graticule</b>; the frame is a 1 px solid line.</li>\n<li>The polyconic series share the “circular latitude arcs + longitude convergence” model; <code>computePolyBounds()</code> scans true <code>xMax / yMax</code> at equator and poles.</li>\n<li>Raster, graticule, labels and edge antialiasing share the same <code>mapPt / sampleNorm</code> mapping.</li>\n<li>Label size adapts to the short edge; inside/outside placement with boundary clearance.</li>\n<li>Equator / tropics / polar circles have independent line styles and widths; tropics are fixed at 23.44°. Background may be transparent or opaque.</li>\n<li>Dual hemispheres: right globe is the antipodal hemisphere. Regional view and Orbital Globe support custom aspect ratio.</li>\n<li>Rendering is chunked to yield the main thread; resampling quality: original pixels / standard 4× edge AA / fine 2× supersampling.</li>\n<li>Interpolation: nearest, bilinear, bicubic, Lanczos 3; nearest preserves original colors and hard edges.</li>\n<li>Export either the full image or a graticule-only transparent mask; opening the export panel draws the required content automatically.</li>\n</ul>";
+  const textState = new WeakMap();
+  const attrState = new WeakMap();
+  let lang = 'zh';
+  let aboutBody = document.querySelector('.about .body');
+  let aboutZh = aboutBody ? aboutBody.innerHTML : '';
+  let applying = false;
+
+  function translateString(raw) {
+    if (!raw) return raw;
+    const key = raw.trim();
+    if (!key) return raw;
+    let out = null;
+    if (Object.prototype.hasOwnProperty.call(D, key)) out = D[key];
+    // preserve leading/trailing whitespace for exact replacements
+    if (out !== null) return raw.replace(key, out);
+    // picker category heading / count
+    let m = key.match(/^(等面积|等角|折衷|方位|多圆锥|其它) · (\d+)$/);
+    if (m) {
+      const cats = { '等面积':'Equal-area','等角':'Conformal','折衷':'Compromise','方位':'Azimuthal','多圆锥':'Polyconic','其它':'Other' };
+      return raw.replace(key, cats[m[1]] + ' · ' + m[2]);
+    }
+    m = key.match(/^(\d+)\s*种$/);
+    if (m) return raw.replace(key, m[1] + ' projections');
+    // dynamic status strings
+    if (key.indexOf('完成 · ') === 0) {
+      let t = key.replace('完成 · ', 'Done · ');
+      t = t.replace(/ · 边距 (\d+)px$/, ' · margin $1px');
+      t = t.replace(/ · 精细 2×$/, ' · Fine 2×');
+      t = t.replace(/ · 已按 2.5 亿像素上限缩放$/, ' · scaled to 250 MP limit');
+      return raw.replace(key, t);
+    }
+    if (key.indexOf('渲染失败：') === 0) return raw.replace(key, 'Render failed: ' + key.slice(4));
+    if (key.indexOf('读取失败：') === 0) return raw.replace(key, 'Read failed: ' + key.slice(4));
+    if (key.indexOf('透明经纬网已生成：') === 0) return raw.replace(key, 'Transparent graticule generated: ' + key.slice(8));
+    if (key.indexOf('双半球 · ') === 0) return raw.replace(key, 'Dual-hemisphere · ' + key.slice(5));
+    m = key.match(/^· 比例 ([0-9.]+:[0-9.]+)，将按 ([0-9.]+:[0-9.]+) 拉伸解释$/);
+    if (m) return raw.replace(key, ' · aspect ' + m[1] + ', interpreted as ' + m[2]);
+    m = key.match(/^未载入影像 · 建议 ([0-9.]+:[0-9.]+) 等距圆柱$/);
+    if (m) return raw.replace(key, 'No image loaded · ' + m[1] + ' Equirectangular recommended');
+    m = key.match(/^等距圆柱 · 图块等效整幅约 ([0-9]+)px$/);
+    if (m) return raw.replace(key, 'Equirectangular · tile-equivalent full width ≈ ' + m[1] + ' px');
+    return raw;
+  }
+
+  function skipEl(el) {
+    if (!el) return true;
+    if (el.closest && el.closest('script,style,noscript,.proj-zh,[data-i18n-ignore],.about .body')) return true;
+    return false;
+  }
+
+  function applyText(node) {
+    if (!node || node.nodeType !== 3) return;
+    const el = node.parentElement;
+    if (skipEl(el)) return;
+    const old = textState.get(node);
+    if (lang === 'en') {
+      if (old && node.nodeValue === old.en) return;
+      const src = node.nodeValue;
+      const en = translateString(src);
+      if (en !== src) {
+        textState.set(node, { src, en });
+        node.nodeValue = en;
+      } else if (old) {
+        textState.set(node, { src: node.nodeValue, en: node.nodeValue });
+      }
+    } else if (old && node.nodeValue === old.en) {
+      node.nodeValue = old.src;
+    }
+  }
+
+  function applyAttr(el, attr) {
+    if (!el || el.nodeType !== 1 || skipEl(el)) return;
+    const v = el.getAttribute(attr);
+    if (!v) return;
+    let map = attrState.get(el);
+    if (!map) { map = {}; attrState.set(el, map); }
+    const old = map[attr];
+    if (lang === 'en') {
+      if (old && v === old.en) return;
+      const en = translateString(v);
+      if (en !== v) { map[attr] = { src: v, en }; el.setAttribute(attr, en); }
+      else if (old) map[attr] = { src: v, en: v };
+    } else if (old && v === old.en) {
+      el.setAttribute(attr, old.src);
+    }
+  }
+
+  function applyTree(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { applyText(root); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 11) return;
+    if (root.nodeType === 1) {
+      if (skipEl(root)) return;
+      ['title','aria-label','placeholder','alt'].forEach(a => { if (root.hasAttribute(a)) applyAttr(root, a); });
+    }
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = walker.nextNode())) applyText(n);
+    if (root.querySelectorAll) {
+      root.querySelectorAll('[title],[aria-label],[placeholder],[alt]').forEach(el => {
+        ['title','aria-label','placeholder','alt'].forEach(a => { if (el.hasAttribute(a)) applyAttr(el, a); });
+      });
+    }
+  }
+
+  function applyAbout() {
+    if (!aboutBody) return;
+    aboutBody.innerHTML = lang === 'en' ? ABOUT_EN : aboutZh;
+  }
+
+  function applyAll() {
+    if (applying) return;
+    applying = true;
+    try {
+      applyAbout();
+      applyTree(document.body);
+      // About is handled as one HTML block above; make sure it stays in the right language.
+      if (aboutBody) aboutBody.style.display = '';
+    } finally { applying = false; }
+  }
+
+  const observer = new MutationObserver((muts) => {
+    if (lang !== 'en') return;
+    for (const m of muts) {
+      if (m.type === 'childList') {
+        m.addedNodes.forEach(n => { if (n.nodeType === 1 || n.nodeType === 3) applyTree(n); });
+      } else if (m.type === 'characterData') {
+        applyText(m.target);
+      } else if (m.type === 'attributes') {
+        applyAttr(m.target, m.attributeName);
+      }
+    }
+  });
+  observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['title','aria-label','placeholder','alt'] });
+
+  function setLanguage(next) {
+    lang = next === 'en' ? 'en' : 'zh';
+    window.__PPROJ_LANG = lang;
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+    document.body.classList.toggle('lang-en', lang === 'en');
+    if (lang === 'en') applyAll(); else {
+      // restore text nodes / attributes / about
+      applyAbout();
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = walker.nextNode())) applyText(n);
+      document.querySelectorAll('[title],[aria-label],[placeholder],[alt]').forEach(el => {
+        ['title','aria-label','placeholder','alt'].forEach(a => { if (el.hasAttribute(a)) applyAttr(el, a); });
+      });
+    }
+    const txt = document.getElementById('langTxt');
+    const btn = document.getElementById('langBtn');
+    if (txt) txt.textContent = lang === 'en' ? '中文' : 'EN';
+    if (btn) btn.title = lang === 'en' ? 'Switch language' : '切换界面语言';
+    try { if (typeof window.__syncProjPickerLanguage === 'function') window.__syncProjPickerLanguage(); } catch (e) {}
+    try { if (typeof window.__syncProjPicker === 'function') window.__syncProjPicker(); } catch (e) {}
+    try { if (typeof syncCurrentProjectionLabel === 'function') syncCurrentProjectionLabel(); } catch (e) {}
+    try { if (typeof syncPreviewMeta === 'function') syncPreviewMeta(); } catch (e) {}
+    try { if (typeof window.__syncTabScrollHint === 'function') window.__syncTabScrollHint(); } catch (e) {}
+  }
+
+  window.__toggleLanguage = function () { setLanguage(lang === 'en' ? 'zh' : 'en'); };
+  window.__setLanguage = setLanguage;
+  window.__PPROJ_LANG = 'zh';
+  const btn = document.getElementById('langBtn');
+  if (btn) btn.title = '切换界面语言';
+  const txt = document.getElementById('langTxt');
+  if (txt) txt.textContent = 'EN';
+  // Initial translations are not needed in Chinese; keep the observer ready for dynamic UI.
 })();
 
 </script>
