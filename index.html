@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FBF9F4">
-<meta name="app-version" content="1.2.0">
+<meta name="app-version" content="1.3.0">
 <title>P.proj</title>
 <style>
 :root{
@@ -578,6 +578,7 @@ body.adv-hidden .app{grid-template-rows:50px minmax(0,1fr) 124px}
 #invZoomPct{color:#fff;font-size:10px;font-variant-numeric:tabular-nums;background:rgba(10,14,18,.68);padding:5px 6px;border-radius:4px;min-width:38px;text-align:center}
 .inv-ov-hint{position:absolute;left:6px;bottom:6px;color:rgba(255,255,255,.72);font-size:9px;background:rgba(0,0,0,.42);padding:3px 6px;border-radius:4px;pointer-events:none}
 #invSourceOpts{display:flex;flex-direction:column;gap:4px}
+.inv-eq-hint{margin-top:6px;padding:6px 8px;border:1px dashed #C9A97F;border-radius:6px;background:#FFF8ED;font-size:9px;line-height:1.5;color:#6F6151}
 
 /* --- focus/keyboard and control emphasis --- */
 
@@ -978,6 +979,9 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
             <option value="kavrayskiy">卡夫拉伊斯基七世</option>
             <option value="eckert4">埃克特 IV</option>
           </optgroup>
+          <optgroup label="多圆锥">
+            <option value="eq1963">等差分纬线多圆锥（1963）</option>
+          </optgroup>
           <optgroup label="方位 / 极坐标">
             <option value="orthoCenter">正射半球 · 自定义中心</option>
             <option value="d3:Stereographic">立体投影</option>
@@ -1019,6 +1023,7 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
         <div id="invSourceOpts">
           <div class="ctx-row" id="invLatRow"><label for="invLatLimit">纬度范围</label><input type="range" id="invLatLimitRange" min="10" max="90" step="0.5" value="85"><input type="number" id="invLatLimit" value="85" step="0.5" class="num-in"></div>
           <div class="ctx-row" id="invLonRow"><label for="invLon0">中央经线</label><input type="range" id="invLon0Range" min="-180" max="180" step="1" value="0"><input type="number" id="invLon0" value="0" step="1" class="num-in"></div>
+          <div class="ctx-row" id="invEqCutRow" hidden><label for="invEqCut">源图极区</label><select id="invEqCut"><option value="cut" selected>平头裁切</option><option value="uncut">保留完整极区弧</option></select></div>
           <div class="ctx-row" id="invMercSrcRow" hidden><label for="invMercRatioSrc">输入比例</label><input type="number" id="invMercRatioSrc" value="1" min="0.1" max="10" step="0.01" class="num-in" style="width:68px;flex:0 0 68px"></div>
           <div class="ctx-row" id="invMercTgtRow" hidden><label for="invMercRatioTgt">输出比例</label><input type="number" id="invMercRatioTgt" value="1" min="0.1" max="10" step="0.01" class="num-in" style="width:68px;flex:0 0 68px"></div>
           <div id="invOrthoRow" hidden>
@@ -1029,6 +1034,7 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
           <div class="ctx-row"><label for="invOffX">水平偏移</label><input type="range" id="invOffXRange" min="-1" max="1" step="0.005" value="0"><input type="number" id="invOffX" value="0" step="0.005" class="num-in"></div>
           <div class="ctx-row"><label for="invOffY">垂直偏移</label><input type="range" id="invOffYRange" min="-1" max="1" step="0.005" value="0"><input type="number" id="invOffY" value="0" step="0.005" class="num-in"></div>
         </div>
+        <div class="inv-eq-hint" id="invEqHint" hidden>等差分纬线多圆锥（1963）为作者基于公开资料 + 多轮拟合的近似模型；与官方出版地图不会逐像素一致。源图按所选“源图极区”模型反算，结果用于转换、比较与近似对齐。平头裁切源图会缺少极区，逆变换不会补出被裁掉的内容。</div>
       </div>
 
       <div class="side-info adv-opt">
@@ -1276,7 +1282,14 @@ function sourceRangeAspect() {
   return (r.lonMax - r.lonMin) / (r.latMax - r.latMin);
 }
 function expectedSourceAspect() {
-  return state.tab === 'inverse' ? 2 : sourceRangeAspect();
+  if (state.tab === 'inverse') {
+    try {
+      const P = invSourceProj();
+      if (P && P.xMax > 0 && P.yMax > 0) return P.xMax / P.yMax;
+    } catch (e) {}
+    return 2;
+  }
+  return sourceRangeAspect();
 }
 function normalizeSourceRange(r) {
   const old = state.srcRange || { lonMin: -180, lonMax: 180, latMin: -90, latMax: 90 };
@@ -4748,7 +4761,14 @@ function buildPlanetScene(outW, camOverride) {
 const INV_CYL_KEYS = new Set(['equirectangular','mercator','miller','gallPeters','lambertCEA','d3:Mercator','d3:Miller','d3:Equirectangular','d3:CylindricalEqualArea']);
 function invSourceProj() {
   const key = ($('invSource') && $('invSource').value) || 'equirectangular';
-  const base = PROJ_LIST[key] || PROJ_LIST.equirectangular;
+  const isPoly = POLY_KEYS.has(key);
+  let base;
+  if (isPoly) {
+    const cut = !($('invEqCut') && $('invEqCut').value === 'uncut');
+    base = Object.assign({}, POLY.getProjection(key, cut), { key, name: POLY_NAMES[key] || key });
+  } else {
+    base = PROJ_LIST[key] || PROJ_LIST.equirectangular;
+  }
   let xMax = base.xMax, yMax = base.yMax;
   const cyl = INV_CYL_KEYS.has(key);
   const latLim = clamp(parseFloat(($('invLatLimit') || {}).value) || 90, 1, 89.9);
@@ -4756,7 +4776,8 @@ function invSourceProj() {
     const q = base.fwd(0, latLim * D2R);
     if (q && isFinite(q[1]) && Math.abs(q[1]) > 1e-6) yMax = Math.abs(q[1]);
   }
-  const lon0 = (parseFloat(($('invLon0') || {}).value) || 0) * D2R;
+  const lonRaw = parseFloat(($('invLon0') || {}).value);
+  const lon0 = ((isFinite(lonRaw) ? lonRaw : (isPoly ? (base.cmDefault || 0) : 0)) || 0) * D2R;
   return {
     key, name: base.name || key, xMax, yMax, cyl, latLim, lon0,
     fwd: (lonRad, latRad) => {
@@ -4958,11 +4979,25 @@ function syncGridSelects() {
   if (lonSel) lonSel.value = currentLonStep > 0 ? String(currentLonStep) : '0';
   if (latSel) latSel.value = currentLatStep > 0 ? String(currentLatStep) : '0';
 }
+let invLastSourceKey = '';
 function syncInvLatUI() {
+  const key = ($('invSource') && $('invSource').value) || '';
   const row = $('invLatRow');
-  if (!row) return;
-  const cyl = INV_CYL_KEYS.has(($('invSource') && $('invSource').value) || '');
-  row.style.display = cyl ? '' : 'none';
+  if (row) row.style.display = INV_CYL_KEYS.has(key) ? '' : 'none';
+  const eq = key === 'eq1963';
+  const cutRow = $('invEqCutRow');
+  if (cutRow) cutRow.hidden = !eq;
+  const hint = $('invEqHint');
+  if (hint) hint.hidden = !eq;
+  if (eq && invLastSourceKey !== 'eq1963') {
+    if ($('invLon0')) $('invLon0').value = '150';
+    if ($('invLon0Range')) $('invLon0Range').value = '150';
+  } else if (!eq && invLastSourceKey === 'eq1963') {
+    if ($('invLon0')) $('invLon0').value = '0';
+    if ($('invLon0Range')) $('invLon0Range').value = '0';
+  }
+  invLastSourceKey = key;
+  if (typeof syncSourceRangeUI === 'function') syncSourceRangeUI();
 }
 
 function drawPlanetGlobeShape(ctx, scene) {
@@ -5577,7 +5612,11 @@ function invSourceProj() {
   const sel = $('invSource');
   const key = (sel && sel.value) || 'equirectangular';
   const latLim = clamp(parseFloat(($('invLatLimit') || {}).value) || 90, 1, 89.9);
-  const lon0 = (parseFloat(($('invLon0') || {}).value) || 0) * D2R;
+  const isPoly = POLY_KEYS.has(key);
+  const polyCut = !($('invEqCut') && $('invEqCut').value === 'uncut');
+  const polyBase = isPoly ? Object.assign({}, POLY.getProjection(key, polyCut), { key, name: POLY_NAMES[key] || key }) : null;
+  const lonRaw = parseFloat(($('invLon0') || {}).value);
+  const lon0 = ((isFinite(lonRaw) ? lonRaw : (isPoly ? (polyBase.cmDefault || 0) : 0)) || 0) * D2R;
   if (key === 'orthoCenter') {
     const cLon = (parseFloat(($('invOrthoLon') || {}).value) || 0) * D2R;
     const cLat = clamp(parseFloat(($('invOrthoLat') || {}).value) || 0, -90, 90) * D2R;
@@ -5591,6 +5630,17 @@ function invSourceProj() {
     };
     return { key, name: '正射球面（自定义中心）', xMax: 1, yMax: 1, cyl: false, latLim: 90, lon0: cLon,
       whiteOutside: true, fwd, base: null, kind: 'disk' };
+  }
+  if (isPoly) {
+    return {
+      key, name: polyBase.name || key, xMax: polyBase.xMax, yMax: polyBase.yMax, cyl: false, latLim, lon0,
+      whiteOutside: false, base: polyBase, kind: 'rect',
+      fwd: (lonRad, latRad) => {
+        let l = lonRad - lon0;
+        l = ((l + PI) % (2 * PI) + 2 * PI) % (2 * PI) - PI;
+        return polyBase.fwd(l, latRad);
+      }
+    };
   }
   const mercRatio = key === 'mercator' ? invMercatorRatio('invMercRatioSrc') : null;
   if (mercRatio) {
@@ -5823,6 +5873,7 @@ function syncInvLatUI() {
   const key = ($('invSource') && $('invSource').value) || '';
   const tkey = ($('invTarget') && $('invTarget').value) || '';
   const isOrtho = key === 'orthoCenter';
+  const eq = key === 'eq1963';
   const cyl = INV_SRC_CYL2.has(key);
   const setRow = (id, show) => { const el = $(id); if (el) el.style.display = show ? '' : 'none'; };
   setRow('invLatRow', cyl);
@@ -5830,6 +5881,19 @@ function syncInvLatUI() {
   setRow('invMercSrcRow', key === 'mercator');
   setRow('invMercTgtRow', tkey === 'mercator');
   setRow('invOrthoRow', isOrtho);
+  const cutRow = $('invEqCutRow');
+  if (cutRow) cutRow.hidden = !eq;
+  const hint = $('invEqHint');
+  if (hint) hint.hidden = !eq;
+  if (eq && invLastSourceKey !== 'eq1963') {
+    if ($('invLon0')) $('invLon0').value = '150';
+    if ($('invLon0Range')) $('invLon0Range').value = '150';
+  } else if (!eq && invLastSourceKey === 'eq1963') {
+    if ($('invLon0')) $('invLon0').value = '0';
+    if ($('invLon0Range')) $('invLon0Range').value = '0';
+  }
+  invLastSourceKey = key;
+  if (typeof syncSourceRangeUI === 'function') syncSourceRangeUI();
   const pct = $('invZoomPct');
   if (pct) pct.textContent = Math.round((parseFloat(($('invZoom') || {}).value) || 1) * 100) + '%';
 }
@@ -6040,6 +6104,12 @@ function initUI() {
     });
     const invSrcSel = $('invSource');
     if (invSrcSel) invSrcSel.addEventListener('change', syncInvLatUI);
+    const eqCutSel = $('invEqCut');
+    if (eqCutSel) eqCutSel.addEventListener('change', () => {
+      markDirty();
+      if (typeof syncSourceRangeUI === 'function') syncSourceRangeUI();
+      scheduleInvPreview();
+    });
     syncInvLatUI();
     initInvPreviewDrag();
     scheduleInvPreview();
@@ -7115,6 +7185,11 @@ initUI();
   "极区处理": "Polar Handling",
   "平头裁切": "Flat-pole Crop",
   "保留完整极区弧": "Keep Full Polar Arc",
+  "多圆锥": "Polyconic",
+  "源图极区": "Source Polar Treatment",
+  "等差分纬线多圆锥（1963）": "Latitudinally Equal-Differential Polyconic (1963)",
+  "等差分多圆锥 1963": "Eq. 1963",
+  "等差分纬线多圆锥（1963）为作者基于公开资料 + 多轮拟合的近似模型；与官方出版地图不会逐像素一致。源图按所选“源图极区”模型反算，结果用于转换、比较与近似对齐。": "Latitudinally Equal-Differential Polyconic (1963) is an approximate model fitted by the author from public references and repeated fitting; it is not pixel-exact with official maps. The source is inverted using the selected polar treatment; use results for conversion, comparison and approximate alignment. A flat-pole source is missing the polar regions, and the inverse will not reconstruct what was cut away.",
   "南北极终止纬度": "Polar Cutoff Latitude",
   "多圆锥按自身边界扫描 xMax / yMax；平头裁切沿 Y0(90°) 水平切齐。": "Polyconic scans its own xMax / yMax bounds; flat-pole crop cuts along Y0(90°).",
   "高度按投影自动计算；自定义只设置输出宽度。": "Height is computed from the projection; custom mode sets width only.",
