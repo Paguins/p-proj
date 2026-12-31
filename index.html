@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FBF9F4">
-<meta name="app-version" content="1.3.0">
+<meta name="app-version" content="1.5.2">
 <title>P.proj</title>
 <style>
 :root{
@@ -129,6 +129,23 @@ body:not(.app-stack) .hint{display:block!important}
   background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;
 }
 #resultBox canvas{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;background:transparent}
+.planet-aspect-bar{display:flex;align-items:center;gap:9px;padding:7px 10px;border-top:1px solid var(--line);background:var(--card);flex:0 0 auto;min-width:0}
+.planet-aspect-bar[hidden]{display:none!important}
+.planet-aspect-bar .pa-label{font-size:10px;font-weight:700;color:var(--ink);white-space:nowrap}
+.planet-aspect-bar .pa-slider{flex:1;min-width:80px;min-height:0}
+.planet-aspect-bar .pa-slider input[type=range]{width:100%;display:block}
+.planet-aspect-bar .pa-scale{display:flex;justify-content:space-between;font:8px ui-monospace,monospace;color:var(--sub);line-height:1.25;margin-top:1px}
+.planet-aspect-bar .pa-num{display:flex;align-items:center;gap:4px;font-size:9px;color:var(--sub);white-space:nowrap}
+.planet-aspect-bar .pa-num input{width:58px}
+.planet-aspect-bar .pa-fit{white-space:nowrap}
+body.app-stack .planet-aspect-bar{flex-wrap:nowrap;gap:5px;padding:5px 8px}
+body.app-stack .planet-aspect-bar .pa-label{font-size:9px}
+body.app-stack .planet-aspect-bar .pa-slider{flex:1 1 80px;min-width:50px}
+body.app-stack .planet-aspect-bar .pa-scale{display:none}
+body.app-stack .planet-aspect-bar .pa-num{font-size:0;gap:0}
+body.app-stack .planet-aspect-bar .pa-num input{width:48px;font-size:10px}
+body.app-stack .planet-aspect-bar .pa-fit{flex:0 0 auto;padding:4px 6px;font-size:9px}
+
 .placeholder{text-align:center;color:var(--sub);font-size:10.5px;line-height:1.6;padding:18px}
 .placeholder .ph-title{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
 .ph-grid{display:inline-block;width:30px;height:18px;border:1px solid var(--sub);margin-bottom:8px;position:relative;opacity:.55}
@@ -153,6 +170,50 @@ body:not(.app-stack) .hint{display:block!important}
 .p-bg{grid-column:11/13;grid-row:2}
 .p-special{grid-column:13/15;grid-row:1/3}
 .p-row{display:flex;align-items:center;gap:5px;min-width:0}
+.grid-select-pair{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;min-width:0}
+.grid-line-pair{display:grid;grid-template-columns:1fr 1fr;gap:5px 6px;min-width:0;margin-top:5px}
+.grid-line-card{min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--field);padding:5px;display:flex;flex-direction:column;gap:4px}
+.grid-line-head{display:flex;align-items:center;gap:4px;font-size:8.5px;font-weight:700;color:var(--sub);letter-spacing:.02em}
+.grid-line-tools{display:flex;align-items:center;gap:4px;min-width:0}
+.grid-line-tools .color-btn{padding:2px 4px;flex:0 0 auto}
+.line-style-btn{display:flex;align-items:center;gap:4px;min-width:0;flex:1;height:24px;padding:2px 5px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.line-style-btn:hover,.line-style-btn:focus-visible{border-color:var(--accent);outline:none}
+.line-style-btn .line-style-swatch,.line-style-option canvas{background-color:#aeb8bd;background-image:linear-gradient(45deg,rgba(30,38,44,.55) 25%,transparent 25%,transparent 75%,rgba(30,38,44,.55) 75%),linear-gradient(45deg,rgba(30,38,44,.55) 25%,transparent 25%,transparent 75%,rgba(30,38,44,.55) 75%);background-size:8px 8px;background-position:0 0,4px 4px}
+.line-style-btn .line-style-swatch{width:52px;height:16px;flex:0 0 auto;display:block}
+.line-style-btn span{font-size:8.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.line-style-btn .line-style-arrow{flex:0 0 auto;color:var(--accent);font-size:13px}
+.line-width-row{gap:4px}
+.line-width-row .p-tag{width:14px}
+.line-width-row input[type=range]{flex:1;min-width:0}
+.line-width-row .num-in{flex:0 0 40px;width:40px!important;padding:2px 3px;font-size:9px}
+.special-style-row .line-style-btn{width:100%}
+.wheel-pair{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;min-width:0}
+.wheel-pair .wheel-row{min-width:0}
+.label-pair{display:grid;grid-template-columns:1fr 1fr;gap:3px 5px;min-width:0}
+.label-pos-row{display:flex;align-items:center;gap:6px;min-width:0}
+.label-pos-row .hint,.label-pos-row .label-pos-cap{flex:0 0 auto;white-space:nowrap}
+.label-pos-row .label-pos-cap{font-size:9px;line-height:1.45;color:var(--sub)}
+.label-pos-row .seg{flex:1;min-width:0}
+.label-side-seg .btn{height:24px;font-size:9.5px}
+.label-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;min-width:0;margin-top:2px}
+.label-position-rows,.label-frame-checks{display:flex;flex-direction:column;gap:5px;min-width:0}
+.label-frame-checks .chk{min-height:16px}
+.params>.ls-more{grid-column:1/-1!important;width:100%;min-height:28px;margin:0!important;background:var(--accent);border-color:var(--accent);color:#fff}
+.params>.ls-more.on{background:transparent;border-color:var(--accent);color:var(--accent)}
+.special-toggle-row{display:flex;gap:4px;flex-wrap:wrap;min-width:0}
+.special-toggle-row .p-row{flex:1 1 0;min-width:0;gap:2px}
+.special-toggle-row .toggle-btn{min-width:0;flex:1;padding:2px 3px;font-size:8.5px;height:22px}
+.special-toggle-row .color-btn{padding:1px 3px;height:22px}
+.special-line-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;min-width:0}
+.special-line-card{display:flex;flex-direction:column;gap:4px;min-width:0;border:1px solid var(--line);border-radius:5px;background:var(--field);padding:4px}
+.special-line-head{display:flex;align-items:center;gap:3px;min-width:0}
+.special-line-head .toggle-btn{flex:1;min-width:0;height:22px;padding:2px 3px;font-size:8.5px}
+.special-line-head .color-btn{padding:1px 3px;height:22px;flex:0 0 auto}
+.special-line-card .line-style-btn{width:100%;height:22px}
+.special-line-card .line-style-swatch{width:36px;height:14px}
+.special-line-width{display:flex;align-items:center;gap:2px;min-width:0}
+.special-line-width input[type=range]{flex:1;min-width:14px}
+.special-line-width .num-in{flex:0 0 36px;width:36px!important;padding:2px 3px;font-size:8.5px}
 .p-tag{flex:0 0 auto;width:16px;font-size:9px;font-weight:700;color:var(--sub);text-align:center}
 .special-hint{font-size:9px;line-height:1.45;color:var(--sub)}
 .wheel-row{display:flex;align-items:center;gap:5px;min-width:0}
@@ -250,10 +311,20 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 input:focus,select:focus{border-color:var(--blue)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;margin:0;background:transparent}
 input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line2);border-radius:0}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:var(--accent);border:1px solid var(--card);margin-top:-4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:3px;background:var(--accent);border:1px solid var(--card);margin-top:-4px}
 input[type=range]::-moz-range-track{height:2px;background:var(--line2)}
-input[type=range]::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:var(--accent);border:1px solid var(--card)}
+input[type=range]::-moz-range-thumb{width:9px;height:9px;border-radius:3px;background:var(--accent);border:1px solid var(--card)}
 input.num-in{width:52px;flex:0 0 auto;padding:3px 4px;font-size:10px}
+.num-step-group{display:inline-flex;align-items:center;gap:2px;min-width:0;flex:0 0 auto}
+.num-step-group input{flex:1;min-width:0;width:auto}
+.num-step-btn{width:22px;height:27px;flex:0 0 22px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);border-radius:3px;background:var(--field);color:var(--ink);font-size:15px;font-weight:700;line-height:1;cursor:pointer}
+.num-step-btn:hover,.num-step-btn:focus-visible{border-color:var(--accent);outline:none}
+.num-step-btn:disabled{opacity:.4;cursor:default}
+.field>.num-step-group{width:100%}
+#customSizeBox .num-step-group{flex:1}
+.src-range-row .num-step-group{flex:1 1 0;min-width:0}
+.src-range-row .num-step-group input{flex:1 1 0;width:0;min-width:0}
+.src-range-row .num-step-btn{width:16px;height:27px;flex:0 0 16px;font-size:12px}
 .ctrl-row{display:flex;align-items:center;gap:5px;margin-bottom:5px;min-width:0}
 .ctrl-row>input[type=range]{flex:1 1 auto;width:auto;min-width:0}
 .ctrl-row>label{flex:0 0 52px}
@@ -316,6 +387,32 @@ input.num-in{width:52px;flex:0 0 auto;padding:3px 4px;font-size:10px}
 .mini-body select{width:100%}
 .mini-card .seg{width:100%}
 .mini-card .seg .btn{height:30px}
+.line-style-card{width:min(360px,100%)}
+.select-modal{z-index:1300}
+.select-picker-card{width:min(400px,100%)}
+.select-btn{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-width:0;height:27px;padding:3px 8px;border:1px solid var(--line);border-radius:4px;background:var(--field);color:var(--ink);font-size:10.5px;cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}
+.select-btn:hover,.select-btn:focus-visible{border-color:var(--accent);outline:none}
+.select-btn:disabled{opacity:.45;cursor:default}
+.select-btn-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.select-btn-arrow{flex:0 0 auto;font-size:9px;color:var(--sub)}
+.ctx-row .select-btn{flex:1;width:auto}
+.mini-body .select-btn{width:100%}
+.select-options{display:grid;gap:4px}
+.select-options.compact{grid-template-columns:repeat(2,minmax(0,1fr))}
+.select-options.compact-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.select-options.compact .select-option,.select-options.compact-3 .select-option{padding:5px 7px;font-size:10px}
+.select-option{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--field);color:var(--ink);cursor:pointer;text-align:left;font-size:11px}
+.select-option:hover,.select-option:focus-visible{border-color:var(--accent);outline:none}
+.select-option.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.select-option .select-check{flex:0 0 auto;color:var(--accent);font-weight:700}
+.select-option:disabled{opacity:.45;cursor:default}
+.line-style-card{width:min(360px,100%)}
+.line-style-options{display:grid;gap:5px}
+.line-style-option{display:flex;align-items:center;gap:8px;width:100%;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);cursor:pointer;text-align:left}
+.line-style-option:hover,.line-style-option:focus-visible{border-color:var(--accent);outline:none}
+.line-style-option.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.line-style-option canvas{width:128px;height:22px;flex:0 0 auto;display:block}
+.line-style-option .line-style-option-name{font-size:10px;font-weight:700}
 .mini-foot{display:flex;justify-content:flex-end;margin-top:10px}
 .export-status{font-size:9.5px;color:var(--sub);min-height:14px}
 .export-opt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:10px 11px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:9px;cursor:pointer;text-align:left}
@@ -345,13 +442,46 @@ details.about li{margin:2px 0}
 input[type=range].custom-slider{height:16px;margin:1px 0 0}
 input[type=range].custom-slider::-webkit-slider-runnable-track{height:8px;background:transparent}
 input[type=range].custom-slider::-moz-range-track{height:8px;background:transparent}
-input[type=range].custom-slider::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid var(--ink);cursor:pointer;margin-top:0}
-input[type=range].custom-slider::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--ink);cursor:pointer}
+input[type=range].custom-slider::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:3px;background:#fff;border:2px solid var(--ink);cursor:pointer;margin-top:0}
+input[type=range].custom-slider::-moz-range-thumb{width:11px;height:11px;border-radius:3px;background:#fff;border:2px solid var(--ink);cursor:pointer}
 .num-input-group{display:flex;align-items:center;gap:3px;margin-top:3px;justify-content:flex-end}
 .num-input-group button{width:22px;height:22px;background:var(--field);border:1px solid var(--line);font-weight:700;color:var(--ink);cursor:pointer;padding:0}
 .num-input-group input{width:52px;text-align:center;padding:2px;font-size:10px}
 .preset-colors{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .preset-color{width:20px;height:20px;cursor:pointer;border:1px solid rgba(0,0,0,.16)}
+.color-card{width:min(620px,100%);max-height:calc(100vh - 28px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.28);padding:12px}
+.color-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.color-card-head b{font-size:13px;font-weight:700}
+.color-target{font-size:9px;color:var(--sub);margin-left:6px}
+.color-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(210px,.75fr);gap:12px;align-items:start}
+.color-sv-wrap{position:relative;min-width:0;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--checker-base)}
+#pickerSV{display:block;width:100%;height:auto;aspect-ratio:280/190;cursor:crosshair;touch-action:none}
+.color-sv-mark{position:absolute;left:0;top:0;width:14px;height:14px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.35);transform:translate(-50%,-50%);pointer-events:none}
+.color-side{min-width:0;display:flex;flex-direction:column;gap:2px}
+.color-preview-row{display:flex;align-items:center;gap:9px}
+.color-preview-row .checkerboard{width:62px;height:62px;border-radius:5px}
+.color-strip{position:relative;margin-top:7px}
+.color-strip canvas{display:block;width:100%;height:14px;border:1px solid var(--line);border-radius:3px}
+.color-strip-mark{position:absolute;left:0;top:-2px;width:6px;height:18px;border:2px solid #fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.45);transform:translateX(-50%);pointer-events:none}
+.color-inputs{display:grid;grid-template-columns:1fr;gap:6px;margin-top:9px}
+.color-inputs label{flex:1}
+.color-inputs .num-step-group{flex:1 1 0}
+.color-inputs .num-step-btn{width:18px;height:24px;flex:0 0 18px;font-size:13px}
+.color-inputs label{flex:1;min-width:0;display:flex;align-items:center;gap:4px;font-size:8px;color:var(--sub);text-transform:uppercase;letter-spacing:.04em}
+.color-inputs input{min-width:0;flex:1;width:100%;height:24px;padding:2px 4px;font-size:9px}
+.color-presets-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.color-presets-head span:first-child{font-size:9px;font-weight:700;letter-spacing:.04em;color:var(--ink)}
+.color-presets-hint{font-size:8px;color:var(--sub)}
+.color-presets{display:flex;flex-direction:column;gap:2px;margin-top:5px;max-height:190px;overflow:auto;padding-right:2px}
+.color-preset-row{display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
+.color-preset-row.ramp{grid-template-columns:repeat(8,1fr)}
+.color-swatch{height:18px;min-width:0;border:1px solid rgba(0,0,0,.12);border-radius:2px;cursor:pointer}
+.color-swatch:hover,.color-swatch:focus-visible{outline:1px solid var(--accent);outline-offset:1px}
+@media (max-width:560px){
+  .color-main{grid-template-columns:1fr;gap:8px}
+  .color-side{padding-top:2px}
+  .color-presets{max-height:170px}
+}
 .picker-actions{display:flex;gap:5px;margin-top:10px}
 .picker-actions button{flex:1;padding:8px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid transparent}
 #polyBox{border:1px solid var(--line);background:var(--field);padding:6px;margin-top:5px}
@@ -462,6 +592,30 @@ body.app-stack .topbar{position:sticky;top:0;z-index:60}
 .picker-body{overflow:auto;padding:10px 14px 16px}
 .picker-sec{margin-bottom:14px}
 .picker-sec h4{margin:0 0 6px;font-size:11px;letter-spacing:.12em;color:var(--sub);font-weight:700}
+.picker-loading{padding:22px 8px;text-align:center;font-size:11px;color:var(--sub)}
+.proj-select-card{display:flex;align-items:center;gap:8px;width:100%;min-width:0;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--field);color:var(--ink);cursor:pointer;text-align:left}
+.proj-select-card:hover,.proj-select-card:focus-visible{border-color:var(--accent);outline:none}
+.proj-select-thumb{width:96px;height:54px;flex:0 0 auto;display:block;border:1px solid var(--line);border-radius:4px;background:var(--card);object-fit:contain}
+.proj-select-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.proj-select-cap{font-size:8.5px;color:var(--sub);letter-spacing:.03em}
+.proj-select-name{font-size:11px;font-weight:700;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proj-select-arrow{flex:0 0 auto;color:var(--accent);font-size:18px;line-height:1}
+body.app-stack .proj-select-thumb{width:76px;height:43px}
+body.app-stack .proj-select-name{font-size:10px}
+.inv-proj-row{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);gap:6px;align-items:stretch;margin:4px 0 7px}
+.inv-proj-card{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--field);color:var(--ink);cursor:pointer;text-align:left}
+.inv-proj-card:hover,.inv-proj-card:focus-visible{border-color:var(--accent);outline:none}
+.inv-proj-cap{font-size:8.5px;line-height:1.2;color:var(--sub);letter-spacing:.03em}
+.inv-proj-thumb{width:100%;height:52px;display:block;border:1px solid var(--line);border-radius:4px;background:var(--card);object-fit:contain}
+.inv-proj-name{font-size:10.5px;font-weight:700;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv-proj-arrow{display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:19px;font-weight:700;line-height:1}
+.inv-proj-options .picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.inv-opt{justify-content:flex-start!important;min-height:36px;text-align:left}
+.inv-opt .proj-thumb{width:84px;height:47px}
+body.app-stack .inv-opt .proj-thumb{width:68px;height:38px}
+.inv-opt-name{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+body.app-stack .inv-proj-thumb{height:40px}
+body.app-stack .inv-proj-name{font-size:9.5px}
 .picker-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
 .picker-item{border:1px solid var(--line);background:var(--field);border-radius:4px;
   padding:6px 4px;font-size:11px;line-height:1.25;color:var(--ink);text-align:center;
@@ -481,13 +635,15 @@ body.lang-en #panel-planet .ctx-row label{flex-basis:64px;font-size:8.6px}
 body.lang-en .p-title{letter-spacing:0}
 body.lang-en .panel-head b,body.lang-en .side-head b{letter-spacing:0}
 body.lang-en .pp-key{flex-basis:38px}
-body.lang-en #projPickBtn .pp-title{font-size:12.5px;letter-spacing:0}
+#projPickBtn .pp-thumb{width:64px;height:36px;flex:0 0 auto;display:block;border:1px solid var(--line);border-radius:4px;background:var(--card);object-fit:contain;margin-right:4px}
+#projPickBtn .pp-title{font-size:12.5px;letter-spacing:0}
 body.lang-en .bp-title{font-size:8.5px}
 body.lang-en .bp-title{letter-spacing:0}
 body.lang-en .mini-head b{letter-spacing:0}
 body.lang-en .proj-zh{display:none!important}
 body.lang-en .proj-text{justify-content:center}
 body.lang-en .grid .p-tag,body.lang-en .p-row .hint{letter-spacing:0}
+
 
 /* ===== 单文件 · 竖版极简 ===== */
 .back-home,#layoutBtn,.side-info,details.about,.p-readout{display:none!important}
@@ -567,9 +723,12 @@ input[type=number],select{border-radius:4px}
 body.adv-hidden .adv-opt{display:none!important}
 body.adv-hidden .params{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important}
 body.adv-hidden .params>.pcell:not(.adv-opt){grid-column:auto!important;grid-row:auto!important}
+body.adv-hidden .params>.pcell.p-grid{grid-column:1/-1!important}
+body.adv-hidden .params>.pcell.p-ctx{grid-column:1/-1!important}
+body.app-stack .params>.pcell.p-bg,body:not(.app-stack) .side .params>.pcell.p-bg{grid-column:span 2!important}
 body.adv-hidden .side-info{display:none!important}
 body.adv-hidden .app{grid-template-rows:50px minmax(0,1fr) 124px}
-.inv-stage{position:relative;border:1px solid var(--line);margin:6px 0;border-radius:8px;overflow:hidden;background:#000;touch-action:none}
+.inv-stage{position:relative;border:1px solid var(--line);margin:6px 0;border-radius:8px;overflow:hidden;background:#1a1e21;touch-action:none}
 #invPreview{width:100%;height:240px;display:block;touch-action:none;cursor:grab}
 #invPreview:active{cursor:grabbing}
 .inv-toolbar{position:absolute;top:6px;right:6px;display:flex;align-items:center;gap:4px;z-index:2}
@@ -603,7 +762,7 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
 
 .merc-step-row{display:flex;align-items:center;gap:5px}
 .merc-step-row input{flex:1;min-width:0}
-.merc-step{width:30px;height:27px;flex:0 0 30px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-size:15px;line-height:1;border-radius:5px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.merc-step{width:22px;height:27px;flex:0 0 22px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-size:15px;line-height:1;border-radius:3px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 </style>
 </head>
 <body class="adv-hidden">
@@ -668,24 +827,63 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
       载入 2:1 源影像后自动生成 · 棋盘格表示投影边界外
     </div>
   </div>
+  <div id="planetAspectBar" class="planet-aspect-bar" hidden>
+    <span class="pa-label">画面比例</span>
+    <div class="pa-slider">
+      <input type="range" id="planetAspectRange" min="0" max="1000" step="1" value="500" aria-label="画面比例">
+      <div class="pa-scale"><span>0.05</span><span>1</span><span>50</span></div>
+    </div>
+    <label class="pa-num" for="planetAspect">宽 / 高 <input type="number" id="planetAspect" min="0.05" max="50" step="0.01" value="1"></label>
+    <button type="button" id="planetAspectFit" class="btn btn-outline btn-sm pa-fit" title="按当前预览区比例">适配屏幕</button>
+  </div>
 </main>
 
 <section class="params" id="params">
   <div class="pcell p-grid">
-    <div class="p-title">经纬网间隔</div>
-    <div class="ctx-row"><label for="lonStepSel">经线</label><select id="lonStepSel"></select></div>
-    <div class="ctx-row"><label for="latStepSel">纬线</label><select id="latStepSel"></select></div>
-    <div class="wheel-row">
-      <span class="p-tag">经</span>
-      <button id="btnNoLon" class="btn btn-outline wheel-btn" type="button">不绘制</button>
-      <div class="wheel-shell"><div class="wheel-container" id="wheelLon"></div><div class="wheel-fade-left"></div><div class="wheel-fade-right"></div></div>
+    <div class="p-title">经纬网线</div>
+    <div class="grid-select-pair">
+      <div class="ctx-row"><label for="lonStepSel">经线</label><select id="lonStepSel"></select></div>
+      <div class="ctx-row"><label for="latStepSel">纬线</label><select id="latStepSel"></select></div>
     </div>
-    <div class="wheel-row">
-      <span class="p-tag">纬</span>
-      <button id="btnNoLat" class="btn btn-outline wheel-btn" type="button">不绘制</button>
-      <div class="wheel-shell"><div class="wheel-container" id="wheelLat"></div><div class="wheel-fade-left"></div><div class="wheel-fade-right"></div></div>
+    <div class="wheel-pair">
+      <div class="wheel-row">
+        <span class="p-tag">经</span>
+        <button id="btnNoLon" class="btn btn-outline wheel-btn" type="button">不绘制</button>
+        <div class="wheel-shell"><div class="wheel-container" id="wheelLon"></div><div class="wheel-fade-left"></div><div class="wheel-fade-right"></div></div>
+      </div>
+      <div class="wheel-row">
+        <span class="p-tag">纬</span>
+        <button id="btnNoLat" class="btn btn-outline wheel-btn" type="button">不绘制</button>
+        <div class="wheel-shell"><div class="wheel-container" id="wheelLat"></div><div class="wheel-fade-left"></div><div class="wheel-fade-right"></div></div>
+      </div>
     </div>
-    <div class="hint">滚动选择；选“不绘制”隐藏该方向。</div>
+    <div class="grid-line-pair">
+      <div class="grid-line-card">
+        <div class="grid-line-head"><span class="p-tag">经</span><span>经线样式</span></div>
+        <div class="p-row grid-line-tools">
+          <button type="button" id="btnGridLonColor" class="color-btn" title="经线颜色"><div class="color-preview"></div></button>
+          <button type="button" id="lonStyleBtn" class="line-style-btn" title="选择经线线型">
+            <canvas id="lonStyleSwatch" class="line-style-swatch" width="96" height="18" aria-hidden="true"></canvas>
+            <span id="lonStyleName">点线</span><span class="line-style-arrow" aria-hidden="true">›</span>
+          </button>
+          <select id="lonDash" hidden><option value="0">实线</option><option value="1">常规虚线</option><option value="2">短虚线</option><option value="3" selected>点线</option><option value="4">点划线</option></select>
+        </div>
+        <div class="p-row line-width-row"><span class="p-tag">粗</span><input type="range" id="gridLonWidthRange" min="0.5" max="4" step="0.1" value="1.2"><input type="number" id="gridLonWidth" value="1.2" step="0.1" class="num-in"></div>
+      </div>
+      <div class="grid-line-card">
+        <div class="grid-line-head"><span class="p-tag">纬</span><span>纬线样式</span></div>
+        <div class="p-row grid-line-tools">
+          <button type="button" id="btnGridLatColor" class="color-btn" title="纬线颜色"><div class="color-preview"></div></button>
+          <button type="button" id="latStyleBtn" class="line-style-btn" title="选择纬线线型">
+            <canvas id="latStyleSwatch" class="line-style-swatch" width="96" height="18" aria-hidden="true"></canvas>
+            <span id="latStyleName">点线</span><span class="line-style-arrow" aria-hidden="true">›</span>
+          </button>
+          <select id="latDash" hidden><option value="0">实线</option><option value="1">常规虚线</option><option value="2">短虚线</option><option value="3" selected>点线</option><option value="4">点划线</option></select>
+        </div>
+        <div class="p-row line-width-row"><span class="p-tag">粗</span><input type="range" id="gridLatWidthRange" min="0.5" max="4" step="0.1" value="1.2"><input type="number" id="gridLatWidth" value="1.2" step="0.1" class="num-in"></div>
+      </div>
+    </div>
+    <div class="hint">选择间隔；颜色、线型、粗细可分别设置。</div>
   </div>
 
   <div class="pcell p-ctx">
@@ -707,36 +905,43 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
     </div>
     <div class="p-readout"><span>投影</span><b id="bandProj">—</b></div>
     <div class="p-readout"><span>画布</span><b id="bandSize">—</b></div>
-    <button id="moreOptsBtn" class="ls-more" type="button" aria-expanded="false">高级参数</button>
   </div>
+
+  <button id="moreOptsBtn" class="ls-more" type="button" aria-expanded="false">高级参数</button>
 
   <div class="pcell p-labels adv-opt">
     <div class="p-title">注记与图框</div>
-    <select id="labelPos"><option value="out" selected>注记在图外</option><option value="in">注记在图内</option></select>
-    <label class="chk"><input type="checkbox" id="showBorder" checked> 单线图框</label>
-    <label class="chk"><input type="checkbox" id="tightCrop" checked> 紧贴投影范围</label>
+    <div class="label-pos-row">
+      <span class="label-pos-cap">注记位置</span>
+      <div class="seg label-side-seg" id="labelPosSeg" role="group" aria-label="注记位置">
+        <button type="button" id="labelOutBtn" class="btn btn-primary btn-sm" title="注记在图外" aria-pressed="true">图外</button>
+        <button type="button" id="labelInBtn" class="btn btn-outline btn-sm" title="注记在图内" aria-pressed="false">图内</button>
+      </div>
+    </div>
+    <select id="labelPos" hidden><option value="out" selected>注记在图外</option><option value="in">注记在图内</option></select>
+    <div class="label-layout">
+      <div class="label-position-rows">
+        <div class="chk-grid">
+          <span class="p-tag">经</span>
+          <label><input type="checkbox" id="labLonTop">上</label>
+          <label><input type="checkbox" id="labLonMid">中</label>
+          <label><input type="checkbox" id="labLonBot">下</label>
+        </div>
+        <div class="chk-grid">
+          <span class="p-tag">纬</span>
+          <label><input type="checkbox" id="labLatLeft">左</label>
+          <label><input type="checkbox" id="labLatMid">中</label>
+          <label><input type="checkbox" id="labLatRight">右</label>
+        </div>
+      </div>
+      <div class="label-frame-checks">
+        <label class="chk"><input type="checkbox" id="showBorder" checked> 单线图框</label>
+        <label class="chk"><input type="checkbox" id="tightCrop" checked> 紧贴投影范围</label>
+      </div>
+    </div>
     <div class="hint" id="tightHint">画布不再保留 6px 透明边距；局部范围会裁到所选范围。图外注记需要留白，请改用图内注记或关闭紧贴。</div>
-    <div class="chk-grid">
-      <span class="p-tag">经</span>
-      <label><input type="checkbox" id="labLonTop">上</label>
-      <label><input type="checkbox" id="labLonMid">中</label>
-      <label><input type="checkbox" id="labLonBot">下</label>
-    </div>
-    <div class="chk-grid">
-      <span class="p-tag">纬</span>
-      <label><input type="checkbox" id="labLatLeft">左</label>
-      <label><input type="checkbox" id="labLatMid">中</label>
-      <label><input type="checkbox" id="labLatRight">右</label>
-    </div>
     <div class="p-row" style="justify-content:space-between"><span class="hint">注记颜色</span><div id="btnLabelColor" class="color-btn"><div class="color-preview"></div><span class="color-text">#FFFFFF</span></div></div>
     <div class="hint" style="margin-top:auto">字号按画布短边自适应；注记与边界保留间距。</div>
-  </div>
-
-  <div class="pcell p-gridstyle adv-opt">
-    <div class="p-title">经纬网线</div>
-    <div id="btnGridColor" class="color-btn"><div class="color-preview"></div><span class="color-text">#FFFFFF</span></div>
-    <select id="gridDash"><option value="0">实线</option><option value="1">常规虚线</option><option value="2">短虚线</option><option value="3" selected>点线</option></select>
-    <div class="p-row"><input type="range" id="gridWidthRange" min="0.5" max="4" step="0.1" value="1.2"><input type="number" id="gridWidth" value="1.2" step="0.1" class="num-in"></div>
   </div>
 
   <div class="pcell p-bg adv-opt">
@@ -748,12 +953,45 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
 
   <div class="pcell p-special adv-opt">
     <div class="p-title">特殊纬线</div>
-    <select id="specialDash"><option value="0" selected>实线</option><option value="1">常规虚线</option><option value="2">短虚线</option><option value="3">点线</option></select>
-    <div class="p-row"><input type="range" id="specialWidthRange" min="0.5" max="5" step="0.1" value="1.4"><input type="number" id="specialWidth" value="1.4" step="0.1" class="num-in"></div>
-    <div class="special-hint">线型与粗细应用于下方赤道 / 回归线 / 极圈</div>
-    <div class="p-row"><button id="toggleEq" class="btn btn-outline btn-sm toggle-btn" type="button">赤道</button><div id="btnEqColor" class="color-btn"><div class="color-preview"></div></div></div>
-    <div class="p-row"><button id="toggleTrop" class="btn btn-outline btn-sm toggle-btn" type="button">回归线</button><div id="btnTropColor" class="color-btn"><div class="color-preview"></div></div></div>
-    <div class="p-row"><button id="togglePolar" class="btn btn-outline btn-sm toggle-btn" type="button">极圈</button><div id="btnPolarColor" class="color-btn"><div class="color-preview"></div></div></div>
+    <div class="special-line-grid">
+      <div class="special-line-card">
+        <div class="special-line-head">
+          <button id="toggleEq" class="btn btn-outline btn-sm toggle-btn" type="button">赤道</button>
+          <button type="button" id="btnEqColor" class="color-btn" title="赤道颜色"><div class="color-preview"></div></button>
+        </div>
+        <button type="button" id="eqStyleBtn" class="line-style-btn" title="选择赤道线型">
+          <canvas id="eqStyleSwatch" class="line-style-swatch" width="96" height="18" aria-hidden="true"></canvas>
+          <span id="eqStyleName">实线</span><span class="line-style-arrow" aria-hidden="true">›</span>
+        </button>
+        <select id="eqDash" hidden><option value="0" selected>实线</option><option value="1">常规虚线</option><option value="2">短虚线</option><option value="3">点线</option><option value="4">点划线</option></select>
+        <div class="special-line-width"><input type="range" id="eqWidthRange" min="0.5" max="5" step="0.1" value="1.4"><input type="number" id="eqWidth" value="1.4" step="0.1" class="num-in"></div>
+      </div>
+      <div class="special-line-card">
+        <div class="special-line-head">
+          <button id="toggleTrop" class="btn btn-outline btn-sm toggle-btn" type="button">回归线</button>
+          <button type="button" id="btnTropColor" class="color-btn" title="回归线颜色"><div class="color-preview"></div></button>
+        </div>
+        <button type="button" id="tropStyleBtn" class="line-style-btn" title="选择回归线线型">
+          <canvas id="tropStyleSwatch" class="line-style-swatch" width="96" height="18" aria-hidden="true"></canvas>
+          <span id="tropStyleName">实线</span><span class="line-style-arrow" aria-hidden="true">›</span>
+        </button>
+        <select id="tropDash" hidden><option value="0" selected>实线</option><option value="1">常规虚线</option><option value="2">短虚线</option><option value="3">点线</option><option value="4">点划线</option></select>
+        <div class="special-line-width"><input type="range" id="tropWidthRange" min="0.5" max="5" step="0.1" value="1.4"><input type="number" id="tropWidth" value="1.4" step="0.1" class="num-in"></div>
+      </div>
+      <div class="special-line-card">
+        <div class="special-line-head">
+          <button id="togglePolar" class="btn btn-outline btn-sm toggle-btn" type="button">极圈</button>
+          <button type="button" id="btnPolarColor" class="color-btn" title="极圈颜色"><div class="color-preview"></div></button>
+        </div>
+        <button type="button" id="polarStyleBtn" class="line-style-btn" title="选择极圈线型">
+          <canvas id="polarStyleSwatch" class="line-style-swatch" width="96" height="18" aria-hidden="true"></canvas>
+          <span id="polarStyleName">实线</span><span class="line-style-arrow" aria-hidden="true">›</span>
+        </button>
+        <select id="polarDash" hidden><option value="0" selected>实线</option><option value="1">常规虚线</option><option value="2">短虚线</option><option value="3">点线</option><option value="4">点划线</option></select>
+        <div class="special-line-width"><input type="range" id="polarWidthRange" min="0.5" max="5" step="0.1" value="1.4"><input type="number" id="polarWidth" value="1.4" step="0.1" class="num-in"></div>
+      </div>
+    </div>
+    <div class="special-hint">每个线条可独立设置颜色、线型和粗细。</div>
   </div>
 </section>
 
@@ -844,6 +1082,7 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
         </select></div>
         <button type="button" id="projPickBtn" class="btn btn-outline"
           style="width:100%;text-align:left">
+          <canvas class="pp-thumb" id="projPickThumb" width="192" height="108" aria-hidden="true"></canvas>
           <span class="pp-title">投影库</span>
           <span class="pp-info">
             <span class="pp-line"><span class="pp-key">投影名称</span><span id="projPickName">平等地球</span></span>
@@ -880,6 +1119,10 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
           <div class="ctrl-row"><label for="eqLatRange">新北极纬度</label><input type="range" id="eqLatRange" min="-90" max="90" step="1" value="0"><input type="number" id="eqLat" value="0" class="num-in"></div>
           <div class="ctrl-row"><label for="eqLonRange">新北极经度</label><input type="range" id="eqLonRange" min="-180" max="180" step="1" value="90"><input type="number" id="eqLon" value="90" class="num-in"></div>
           <div class="hint">默认新北极位于 0°, 90°E，原 0° 经线成为新赤道；绕轴旋转在下方“投影参数”中调整。</div>
+          <div style="border:1px solid var(--line);overflow:hidden;background:var(--checker-base);margin-top:5px">
+            <canvas id="eqPoleCanvas" style="width:100%;aspect-ratio:2/1;display:block;touch-action:none;cursor:crosshair"></canvas>
+          </div>
+          <div class="hint" style="margin-top:4px">拖动地图上的红点定义新北极。</div>
         </div>
         <div id="eqModeB" style="display:none">
           <div class="ctrl-row"><label for="eqALatRange">点 A 纬度</label><input type="range" id="eqALatRange" min="-90" max="90" step="1" value="0"><input type="number" id="eqALat" value="0" class="num-in"></div>
@@ -894,7 +1137,7 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
       </div>
 
       <div class="tab-panel" id="panel-hemisphere">
-        <div class="field"><label for="hemProj">投影</label><select id="hemProj">
+        <div class="field" hidden><label for="hemProj">投影</label><select id="hemProj">
 <option value="ortho">正射投影（正交）</option>
         <option value="lambert">兰伯特等面积（全球盘）</option>
         <option value="stereo">极射赤面（等角）</option>
@@ -902,17 +1145,27 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
         <option value="lambertEqu">兰伯特等面积半球</option>
         <option value="aziEqu">等距方位半球</option>
         </select></div>
+        <button type="button" class="proj-select-card" id="hemProjBtn" title="选择投影">
+          <canvas class="proj-select-thumb" id="hemProjThumb" width="192" height="108" aria-hidden="true"></canvas>
+          <span class="proj-select-text"><span class="proj-select-cap">投影</span><b class="proj-select-name" id="hemProjName">正射投影（正交）</b></span>
+          <span class="proj-select-arrow" aria-hidden="true">›</span>
+        </button>
         <label class="chk adv-opt" style="margin:5px 0"><input type="checkbox" id="dualHemi"> 双半球并列（右球为左球对跖点）</label>
         <div class="hint adv-opt">单球或双球；右球中心 = 纬度取反、经度 +180°。中心经线与纬度在下方“投影参数”中调整。</div>
       </div>
 
       <div class="tab-panel" id="panel-region">
-        <div class="field"><label for="regProj">投影</label><select id="regProj">
+        <div class="field" hidden><label for="regProj">投影</label><select id="regProj">
 <option value="albers">阿尔伯斯等面积圆锥</option>
         <option value="lambertConic">兰伯特等角圆锥</option>
         <option value="obliqueAzi">斜轴等面积方位</option>
         <option value="bonne">彭纳投影</option>
         </select></div>
+        <button type="button" class="proj-select-card" id="regProjBtn" title="选择投影">
+          <canvas class="proj-select-thumb" id="regProjThumb" width="192" height="108" aria-hidden="true"></canvas>
+          <span class="proj-select-text"><span class="proj-select-cap">投影</span><b class="proj-select-name" id="regProjName">阿尔伯斯等面积圆锥</b></span>
+          <span class="proj-select-arrow" aria-hidden="true">›</span>
+        </button>
         <div class="row" style="gap:5px">
           <div class="field grow"><label for="regLon">中心经线</label><input type="number" id="regLon" value="105" step="0.5"></div>
           <div class="field grow"><label for="regLat">中心纬度</label><input type="number" id="regLat" value="35" step="0.5"></div>
@@ -944,7 +1197,12 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
       <div class="tab-panel" id="panel-planet">
         <div class="seg" style="margin:0 0 2px"><button type="button" id="planetModeParam" class="btn btn-primary btn-sm">参数设置</button><button type="button" id="planetModeFree" class="btn btn-outline btn-sm">自由视角</button></div>
         <div class="seg" id="planetLookSeg" hidden style="margin:4px 0 2px"><button type="button" id="planetLookGlobe" class="btn btn-primary btn-sm">球心模式</button><button type="button" id="planetLookCamera" class="btn btn-outline btn-sm">相机模式</button></div>
-        <div class="ctx-row"><label for="planetProj">成像方式</label><select id="planetProj"><option value="persp" selected>透视投影</option><option value="ortho">正射投影</option></select></div>
+        <div class="ctx-row" hidden><label for="planetProj">成像方式</label><select id="planetProj"><option value="persp" selected>透视投影</option><option value="ortho">正射投影</option></select></div>
+        <button type="button" class="proj-select-card" id="planetProjBtn" title="选择成像方式">
+          <canvas class="proj-select-thumb" id="planetProjThumb" width="192" height="108" aria-hidden="true"></canvas>
+          <span class="proj-select-text"><span class="proj-select-cap">成像方式</span><b class="proj-select-name" id="planetProjName">透视投影</b></span>
+          <span class="proj-select-arrow" aria-hidden="true">›</span>
+        </button>
         <div class="ctx-row"><label for="planetLon">视点经度</label><input type="range" id="planetLonRange" min="-180" max="180" step="0.1" value="0"><input type="number" id="planetLon" value="0" step="0.1" class="num-in"></div>
         <div class="ctx-row"><label for="planetLat">视点纬度</label><input type="range" id="planetLatRange" min="-85" max="85" step="0.1" value="20"><input type="number" id="planetLat" value="20" step="0.1" class="num-in"></div>
         <div class="ctx-row"><label for="planetZ">视点高度 (m)</label><input type="range" id="planetZRange" min="100000" max="60000000" step="1000" value="12000000"><input type="number" id="planetZ" value="12000000" step="1" class="num-in"></div>
@@ -952,14 +1210,25 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
         <div class="ctx-row"><label for="planetRoll">滚转角</label><input type="range" id="planetRollRange" min="-180" max="180" step="0.1" value="0"><input type="number" id="planetRoll" value="0" step="0.1" class="num-in"></div>
         <div class="ctx-row"><label for="planetHeading">航向角</label><input type="range" id="planetHeadingRange" min="0" max="360" step="0.1" value="0"><input type="number" id="planetHeading" value="0" step="0.1" class="num-in"></div>
         <div class="ctx-row"><label for="planetFov">视场角</label><input type="range" id="planetFovRange" min="1" max="170" step="0.1" value="60"><input type="number" id="planetFov" value="60" step="0.1" class="num-in"></div>
-        <div class="ctx-row"><label for="planetAspect">画面比例</label><select id="planetAspect"><option value="1" selected>1:1</option><option value="1.3333">4:3</option><option value="1.5">3:2</option><option value="1.7778">16:9</option><option value="0.75">3:4</option><option value="0.5625">9:16</option><option value="custom">自定义</option></select></div>
-        <div class="ctx-row" id="planetAspectCustomRow" hidden><label for="planetAspectCustom">宽 / 高</label><input type="number" id="planetAspectCustom" value="1" min="0.1" max="10" step="0.01" class="num-in"></div>
         <button type="button" id="planetCommit" class="btn btn-primary btn-block" style="margin:3px 0 4px;height:30px">应用视角并渲染</button>
         <div id="planetHint" style="font-size:10px;color:var(--sub);margin:2px 0 6px;line-height:1.45">视点经/纬度与高度定义相机位置；俯仰角 −90° 为正下方、0° 为水平；航向角 0° 为北、90° 为东；视场角按对角线计。</div>
       </div>
 
       <div class="tab-panel" id="panel-inverse">
-        <div class="field"><label for="invSource">输入投影</label><select id="invSource">
+        <div class="inv-proj-row">
+          <button type="button" class="inv-proj-card" id="invSourceBtn" title="选择原图投影">
+            <span class="inv-proj-cap">原图投影</span>
+            <canvas class="inv-proj-thumb" id="invSourceThumb" width="192" height="108" aria-hidden="true"></canvas>
+            <span class="inv-proj-name" id="invSourceName">等距圆柱</span>
+          </button>
+          <div class="inv-proj-arrow" aria-hidden="true">→</div>
+          <button type="button" class="inv-proj-card" id="invTargetBtn" title="选择目标投影">
+            <span class="inv-proj-cap">目标投影</span>
+            <canvas class="inv-proj-thumb" id="invTargetThumb" width="192" height="108" aria-hidden="true"></canvas>
+            <span class="inv-proj-name" id="invTargetName">等距圆柱（2:1）</span>
+          </button>
+        </div>
+        <div class="field" hidden><label for="invSource">输入投影</label><select id="invSource">
           <optgroup label="圆柱">
             <option value="equirectangular" selected>等距圆柱</option>
             <option value="mercator">墨卡托（比例数值可调）</option>
@@ -989,7 +1258,7 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
             <option value="d3:AzimuthalEquidistant">方位等距</option>
           </optgroup>
         </select></div>
-        <div class="field"><label for="invTarget">输出投影</label><select id="invTarget">
+        <div class="field" hidden><label for="invTarget">输出投影</label><select id="invTarget">
           <option value="equirectangular" selected>等距圆柱（2:1）</option>
           <option value="mercator">墨卡托（比例数值可调）</option>
           <option value="equalEarth">Equal Earth</option>
@@ -1058,7 +1327,7 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
           <li>多圆锥系列共用“纬线圆弧 + 经差压缩”模型；<code>computePolyBounds()</code> 在赤道与极点扫描真实 <code>xMax / yMax</code>。</li>
           <li>栅格、经纬网、注记与边缘抗锯齿共用同一套 <code>mapPt / sampleNorm</code>，保证经纬网与源影像贴合。</li>
           <li>注记字号按短边自适应；图内 / 图外可选，并与边界保持间距。</li>
-          <li>赤道 / 回归线 / 极圈独立线型与粗细；回归线按 23.44° 固定。背景透明或不透明可选。</li>
+          <li>经线、纬线、赤道、回归线、极圈分别独立设置配色、线型和粗细；回归线按 23.44° 固定。背景透明或不透明可选。</li>
           <li>半球双球并列：右球中心为左球对跖点。区域视图与星球仪支持自定义宽高比。</li>
           <li>渲染分块让出主线程；重采样质量可选原始像素 / 标准 4× 边缘抗锯齿 / 精细 2× 超采样。</li>
           <li>插值方法可选最近邻、双线性、双三次、Lanczos 3；最近邻保留原始像素颜色与硬边。</li>
@@ -1126,6 +1395,16 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
   </div>
 </div>
 
+<div id="lineStyleModal" class="mini-modal" role="dialog" aria-modal="true" aria-label="线条样式">
+  <div class="mini-card line-style-card">
+    <div class="mini-head"><b id="lineStyleTitle">线条样式</b><button type="button" class="mini-close" data-close aria-label="关闭">×</button></div>
+    <div class="mini-body">
+      <div id="lineStyleOptions" class="line-style-options"></div>
+      <div class="mini-hint">选择后立即应用到当前线条；实线、虚线、点线与点划线均按当前粗细显示。</div>
+    </div>
+  </div>
+</div>
+
 <div id="exportModal" class="mini-modal" role="dialog" aria-modal="true" aria-label="导出图像">
   <div class="mini-card">
     <div class="mini-head"><b>导出图像</b><button type="button" class="mini-close" data-close aria-label="关闭">×</button></div>
@@ -1139,6 +1418,13 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
       </button>
     </div>
     <div class="mini-foot"><button type="button" class="btn btn-outline btn-sm" data-close>关闭</button></div>
+  </div>
+</div>
+
+<div id="selectPicker" class="mini-modal select-modal" role="dialog" aria-modal="true" aria-label="选择选项">
+  <div class="mini-card select-picker-card">
+    <div class="mini-head"><b id="selectPickerTitle">选择</b><button type="button" class="mini-close" data-close aria-label="关闭">×</button></div>
+    <div class="mini-body"><div id="selectPickerOptions" class="select-options"></div></div>
   </div>
 </div>
 
@@ -1171,32 +1457,37 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
   </div>
 </div>
 <div id="pickerModal" role="dialog" aria-modal="true" aria-label="颜色选择">
-  <div class="picker-content">
-    <div class="picker-preview-box">
-      <div class="checkerboard"><div id="pickerPreview"></div></div>
-      <div class="picker-info"><div id="pickerHex">#FFFFFF</div><div id="pickerRgba">rgba(255,255,255,1)</div></div>
+  <div class="color-card">
+    <div class="color-card-head">
+      <div><b>颜色</b><span class="color-target" id="pickerTarget"></span></div>
+      <button id="pickerClose" type="button" class="mini-close" aria-label="关闭">×</button>
     </div>
-    <div class="slider-group">
-      <div class="slider-label"><span>色相</span><span id="valHue">0</span></div>
-      <div class="hue-track"><input type="range" id="sliderHue" class="custom-slider" min="0" max="255" value="0"></div>
-      <div class="num-input-group"><button type="button" onclick="stepVal('sliderHue',-1)">−</button><input type="number" id="numHue" value="0"><button type="button" onclick="stepVal('sliderHue',1)">+</button></div>
+    <div class="color-main">
+      <div class="color-sv-wrap">
+        <canvas id="pickerSV" width="280" height="190"></canvas>
+        <div id="pickerSVMark" class="color-sv-mark"></div>
+      </div>
+      <div class="color-side">
+        <div class="color-preview-row">
+          <div class="checkerboard"><div id="pickerPreview"></div></div>
+          <div class="picker-info"><div id="pickerHex">#FFFFFF</div><div id="pickerRgba">rgba(255,255,255,1)</div></div>
+        </div>
+        <div class="color-strip">
+          <canvas id="pickerHue" width="220" height="14"></canvas>
+          <div id="pickerHueMark" class="color-strip-mark"></div>
+        </div>
+        <div class="color-strip">
+          <canvas id="pickerAlpha" width="220" height="14"></canvas>
+          <div id="pickerAlphaMark" class="color-strip-mark"></div>
+        </div>
+        <div class="color-inputs">
+          <label>HEX<input id="pickerHexInput" maxlength="7" spellcheck="false"></label>
+          <label>透明度<input id="pickerAlphaNum" type="number" min="0" max="100" step="1">%</label>
+        </div>
+      </div>
     </div>
-    <div class="slider-group">
-      <div class="slider-label"><span>饱和</span><span id="valSat">255</span></div>
-      <div class="sat-track" id="satTrack"><input type="range" id="sliderSat" class="custom-slider" min="0" max="255" value="255"></div>
-      <div class="num-input-group"><button type="button" onclick="stepVal('sliderSat',-1)">−</button><input type="number" id="numSat" value="255"><button type="button" onclick="stepVal('sliderSat',1)">+</button></div>
-    </div>
-    <div class="slider-group">
-      <div class="slider-label"><span>明度</span><span id="valLight">255</span></div>
-      <div class="light-track" id="lightTrack"><input type="range" id="sliderLight" class="custom-slider" min="-255" max="255" value="255"></div>
-      <div class="num-input-group"><button type="button" onclick="stepVal('sliderLight',-1)">−</button><input type="number" id="numLight" value="255"><button type="button" onclick="stepVal('sliderLight',1)">+</button></div>
-    </div>
-    <div class="slider-group">
-      <div class="slider-label"><span>透明度</span><span id="valAlpha">255</span></div>
-      <div class="hue-track" style="background:linear-gradient(to right,transparent,#333)"><input type="range" id="sliderAlpha" class="custom-slider" min="0" max="255" value="255"></div>
-      <div class="num-input-group"><button type="button" onclick="stepVal('sliderAlpha',-1)">−</button><input type="number" id="numAlpha" value="255"><button type="button" onclick="stepVal('sliderAlpha',1)">+</button></div>
-    </div>
-    <div class="preset-colors" id="presetColors"></div>
+    <div class="color-presets-head"><span>预设色</span><span class="color-presets-hint">彩虹 · 浅到深</span></div>
+    <div id="pickerPresets" class="color-presets"></div>
     <div class="picker-actions">
       <button id="btnPickerCancel" type="button" style="background:var(--field);border-color:var(--line);color:var(--ink)">取消</button>
       <button id="btnPickerOk" type="button" style="background:var(--accent);color:#fff">确定</button>
@@ -1223,10 +1514,11 @@ const tick = () => new Promise(r => setTimeout(r, 0));
 
 function defaultColors() {
   return {
-    grid:  { h: 0,   s: 0,   l: 255, a: 255 },  /* 白 · 默认点线 */
-    eq:    { h: 0,   s: 140, l: -35, a: 255 },  /* 冷红 */
-    trop:  { h: 16,  s: 150, l: -35, a: 255 },  /* 橙红 */
-    polar: { h: 185, s: 100, l: -30, a: 255 },  /* 蓝紫 */
+    gridLon: { h: 0, s: 0, l: 255, a: 255 },  /* 白 · 默认为经线配色 */
+    gridLat: { h: 0, s: 0, l: 255, a: 255 },  /* 白 · 默认纬线配色 */
+    eq:    { h: 0,   s: 0,   l: 255, a: 255 },
+    trop:  { h: 0,   s: 0,   l: 255, a: 255 },
+    polar: { h: 0,   s: 0,   l: 255, a: 255 },
     label: { h: 0,   s: 0,   l: 255, a: 255 },  /* 白字 + 深色描边 */
     bg:    { h: 0,   s: 0,   l: 0,   a: 255 }   /* 不透明背景色 */
   };
@@ -2145,7 +2437,7 @@ function makeD3Entry(name) {
       if (!q || !isFinite(q[0]) || !isFinite(q[1])) return null;
       return [q[0], -q[1]];
     }) : null,
-    kind: ((name === 'Orthographic' || name === 'AzimuthalEqualArea' || name === 'AzimuthalEquidistant') ? 'disk' : (['Equirectangular','Mercator','Miller','CylindricalEqualArea','CylindricalStereographic','GringortenQuincuncial','PeirceQuincuncial'].indexOf(name) >= 0 ? 'rect' : 'pseudo'))
+    kind: ((name === 'Orthographic' || name === 'Stereographic' || name === 'AzimuthalEqualArea' || name === 'AzimuthalEquidistant') ? 'disk' : (['Equirectangular','Mercator','Miller','CylindricalEqualArea','CylindricalStereographic','GringortenQuincuncial','PeirceQuincuncial'].indexOf(name) >= 0 ? 'rect' : 'pseudo'))
   };
 }
 
@@ -2153,7 +2445,7 @@ function makeD3Entry(name) {
   const sel = document.getElementById('projType');
   if (!sel || !window.d3) return;
   const skip = new Set(['Path','Graticule','Circle','Identity','Transform','Projection','ClipExtent','Stream','Interpolate']);
-  const D3_KEEP = new Set(['Albers','AzimuthalEqualArea','AzimuthalEquidistant','ConicEqualArea','ConicEquidistant','EqualEarth','Equirectangular','Mercator','NaturalEarth1','Orthographic','Aitoff','August','Baker','Berghaus','Bertin1953','Boggs','Bonne','Bottomley','Bromley','Collignon','Craster','CylindricalEqualArea','CylindricalStereographic','Eckert1','Eckert2','Eckert3','Eckert4','Eckert5','Eckert6','Eisenlohr','Fahey','Foucaut','FoucautSinusoidal','Gilbert','Gingery','Ginzburg4','Ginzburg5','Ginzburg6','Ginzburg8','Ginzburg9','Gringorten','GringortenQuincuncial','Guyou','Hammer','Hill','Homolosine','Hufnagel','Hyperelliptical','Kavrayskiy7','Lagrange','Larrivee','Laskowski','Loximuthal','Miller','Mollweide','MtFlatPolarParabolic','MtFlatPolarQuartic','MtFlatPolarSinusoidal','NaturalEarth2','NellHammer','Nicolosi','Patterson','PeirceQuincuncial','Polyconic','RectangularPolyconic','Robinson','SinuMollweide','Sinusoidal','Times','VanDerGrinten','VanDerGrinten2','VanDerGrinten3','VanDerGrinten4','Wagner','Wagner4','Wagner6','Wagner7','Wiechel','Winkel3']);
+  const D3_KEEP = new Set(['Albers','AzimuthalEqualArea','Stereographic','AzimuthalEquidistant','ConicEqualArea','ConicEquidistant','EqualEarth','Equirectangular','Mercator','NaturalEarth1','Orthographic','Aitoff','August','Baker','Berghaus','Bertin1953','Boggs','Bonne','Bottomley','Bromley','Collignon','Craster','CylindricalEqualArea','CylindricalStereographic','Eckert1','Eckert2','Eckert3','Eckert4','Eckert5','Eckert6','Eisenlohr','Fahey','Foucaut','FoucautSinusoidal','Gilbert','Gingery','Ginzburg4','Ginzburg5','Ginzburg6','Ginzburg8','Ginzburg9','Gringorten','GringortenQuincuncial','Guyou','Hammer','Hill','Homolosine','Hufnagel','Hyperelliptical','Kavrayskiy7','Lagrange','Larrivee','Laskowski','Loximuthal','Miller','Mollweide','MtFlatPolarParabolic','MtFlatPolarQuartic','MtFlatPolarSinusoidal','NaturalEarth2','NellHammer','Nicolosi','Patterson','PeirceQuincuncial','Polyconic','RectangularPolyconic','Robinson','SinuMollweide','Sinusoidal','Times','VanDerGrinten','VanDerGrinten2','VanDerGrinten3','VanDerGrinten4','Wagner','Wagner4','Wagner6','Wagner7','Wiechel','Winkel3']);
   const group = document.createElement('optgroup');
   let n = 0;
   Object.keys(window.d3).forEach((k) => {
@@ -2993,6 +3285,88 @@ function buildScene(tab, outW) {
   };
 }
 
+function readEqPole() {
+  return {
+    lon: parseFloat(($('eqLon') || {}).value) || 0,
+    lat: parseFloat(($('eqLat') || {}).value) || 0
+  };
+}
+function drawEqPoleCanvas() {
+  if (!state.loaded || !state.sourceCanvas) return;
+  const pcv = $('eqPoleCanvas');
+  if (!pcv) return;
+  const rect = pcv.getBoundingClientRect();
+  if (rect.width < 4 || rect.height < 4) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const cw = Math.round(rect.width), ch = Math.round(rect.height);
+  if (pcv.width !== Math.round(cw * dpr) || pcv.height !== Math.round(ch * dpr)) {
+    pcv.width = Math.round(cw * dpr);
+    pcv.height = Math.round(ch * dpr);
+  }
+  const g = pcv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, cw, ch);
+  g.drawImage(state.sourceCanvas, 0, 0, cw, ch);
+  g.fillStyle = 'rgba(12,17,21,.42)';
+  g.fillRect(0, 0, cw, ch);
+  g.strokeStyle = 'rgba(243,242,237,.18)';
+  g.lineWidth = 1;
+  for (let lon = -180; lon <= 180; lon += 30) {
+    const x = (lon + 180) / 360 * cw;
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x, ch); g.stroke();
+  }
+  for (let lat = -90; lat <= 90; lat += 30) {
+    const y = (90 - lat) / 180 * ch;
+    g.beginPath(); g.moveTo(0, y); g.lineTo(cw, y); g.stroke();
+  }
+  const p = readEqPole();
+  const x = (p.lon + 180) / 360 * cw, y = (90 - p.lat) / 180 * ch;
+  g.beginPath();
+  g.arc(x, y, 9, 0, PI * 2);
+  g.fillStyle = '#D88A62'; g.fill();
+  g.lineWidth = 2.5; g.strokeStyle = 'rgba(255,255,255,.92)'; g.stroke();
+  g.font = '700 10px ui-monospace,Menlo,monospace';
+  g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.lineWidth = 3; g.strokeStyle = 'rgba(12,17,21,.8)';
+  g.strokeText('N′', x + 13, y);
+  g.fillStyle = '#F3F2ED';
+  g.fillText('N′', x + 13, y);
+}
+let eqPoleDrag = false;
+function initEqPoleCanvas() {
+  const p = $('eqPoleCanvas');
+  if (!p || p.__eqPoleBound) return;
+  p.__eqPoleBound = true;
+  const getCssPt = () => {
+    const r = p.getBoundingClientRect();
+    const q = readEqPole();
+    return { r, x: (q.lon + 180) / 360 * r.width, y: (90 - q.lat) / 180 * r.height };
+  };
+  p.addEventListener('pointerdown', e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    const info = getCssPt();
+    const x = e.clientX - info.r.left, y = e.clientY - info.r.top;
+    if (Math.hypot(x - info.x, y - info.y) < 30) {
+      eqPoleDrag = true;
+      p.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    }
+  });
+  p.addEventListener('pointermove', e => {
+    if (!eqPoleDrag) return;
+    const r = p.getBoundingClientRect();
+    const x = clamp((e.clientX - r.left) / r.width, 0, 1);
+    const y = clamp((e.clientY - r.top) / r.height, 0, 1);
+    const lon = Math.round((x * 360 - 180) * 10) / 10;
+    const lat = Math.round((90 - y * 180) * 10) / 10;
+    $('eqLon').value = lon; $('eqLat').value = lat;
+    $('eqLonRange').value = lon; $('eqLatRange').value = lat;
+    drawEqPoleCanvas();
+  });
+  const end = () => { if (eqPoleDrag) { eqPoleDrag = false; markDirty(); } };
+  p.addEventListener('pointerup', end);
+  p.addEventListener('pointercancel', end);
+}
 /* 赤道变换的正交基：e0 = 新本初子午线方向，e1 = 新东向，n = 新北极 */
 function buildEquatorBasis() {
   const modeB = $('eqModeB_Btn').classList.contains('btn-primary');
@@ -3153,8 +3527,117 @@ function gridDashPattern(lw, mode) {
   if (mode === 1) return [lw * 4.2, lw * 3.2];
   if (mode === 2) return [lw * 2.1, lw * 2.1];
   if (mode === 3) return [0.01, lw * 2.55];  /* 点线：圆头 + 极短划 */
+  if (mode === 4) return [lw * 6.0, lw * 2.55, 0.01, lw * 2.55]; /* 点划线 */
   return [];
 }
+
+const LINE_STYLE_ZH = ['实线', '常规虚线', '短虚线', '点线', '点划线'];
+const LINE_STYLE_EN = ['Solid', 'Dashed', 'Short dash', 'Dotted', 'Dash-dot'];
+function lineStyleLabel(mode) {
+  const list = window.__PPROJ_LANG === 'en' ? LINE_STYLE_EN : LINE_STYLE_ZH;
+  return list[mode] || list[0];
+}
+function lineStyleSummary(kind) {
+  if (kind === 'lon') return {
+    select: 'lonDash', swatch: 'lonStyleSwatch', name: 'lonStyleName',
+    colors: [state.colors.gridLon], width: parseFloat(($('gridLonWidth') || {}).value) || 1.2
+  };
+  if (kind === 'lat') return {
+    select: 'latDash', swatch: 'latStyleSwatch', name: 'latStyleName',
+    colors: [state.colors.gridLat], width: parseFloat(($('gridLatWidth') || {}).value) || 1.2
+  };
+  if (kind === 'eq') return {
+    select: 'eqDash', swatch: 'eqStyleSwatch', name: 'eqStyleName',
+    colors: [state.colors.eq], width: parseFloat(($('eqWidth') || {}).value) || 1.4
+  };
+  if (kind === 'trop') return {
+    select: 'tropDash', swatch: 'tropStyleSwatch', name: 'tropStyleName',
+    colors: [state.colors.trop], width: parseFloat(($('tropWidth') || {}).value) || 1.4
+  };
+  return {
+    select: 'polarDash', swatch: 'polarStyleSwatch', name: 'polarStyleName',
+    colors: [state.colors.polar], width: parseFloat(($('polarWidth') || {}).value) || 1.4
+  };
+}
+function paintLineStyleSwatch(cv, mode, colors, width) {
+  if (!cv) return;
+  const g = cv.getContext('2d');
+  const w = cv.width, h = cv.height;
+  g.clearRect(0, 0, w, h);
+  /* Choose a contrast plate so both white and dark line colours stay legible. */
+  const _rgb = (typeof hexToRgb === 'function' && hexToRgb(getHex(colors[0]))) || [255, 255, 255];
+  const _lum = (0.2126 * _rgb[0] + 0.7152 * _rgb[1] + 0.0722 * _rgb[2]) / 255;
+  g.fillStyle = _lum > 0.55 ? '#283238' : '#eef2f4';
+  g.fillRect(0, 0, w, h);
+  const lw = clamp(width || 1.2, 0.8, 4);
+  g.strokeStyle = getRgba(colors[0]);
+  g.lineWidth = Math.max(2, Math.min(lw * 2.2, h * 0.28));
+  g.setLineDash(gridDashPattern(g.lineWidth, mode));
+  g.lineCap = (mode === 3 || mode === 4) ? 'round' : 'butt';
+  const list = colors.length > 1 ? colors : [colors[0]];
+  list.forEach((c, i) => {
+    const y = list.length > 1 ? h * (0.24 + 0.52 * i / (list.length - 1)) : h / 2;
+    g.strokeStyle = getRgba(c);
+    g.beginPath();
+    g.moveTo(5, y);
+    g.lineTo(w - 5, y);
+    g.stroke();
+  });
+  g.setLineDash([]);
+}
+function syncLineStyleUI() {
+  ['lon', 'lat', 'eq', 'trop', 'polar'].forEach((kind) => {
+    const info = lineStyleSummary(kind);
+    const sel = $(info.select);
+    const cv = $(info.swatch);
+    const name = $(info.name);
+    const mode = sel ? (parseInt(sel.value, 10) || 0) : 0;
+    if (name) name.textContent = lineStyleLabel(mode);
+    if (cv) paintLineStyleSwatch(cv, mode, info.colors, info.width);
+  });
+}
+let lineStyleKind = 'lon';
+function openLineStylePicker(kind) {
+  lineStyleKind = kind;
+  const info = lineStyleSummary(kind);
+  const modal = $('lineStyleModal');
+  const box = $('lineStyleOptions');
+  const title = $('lineStyleTitle');
+  if (!modal || !box) return;
+  const sel = $(info.select);
+  const cur = sel ? (parseInt(sel.value, 10) || 0) : 0;
+  const en = window.__PPROJ_LANG === 'en';
+  const kindName = kind === 'lon' ? (en ? 'longitude lines' : '经线')
+    : kind === 'lat' ? (en ? 'latitude lines' : '纬线')
+    : kind === 'eq' ? (en ? 'equator' : '赤道')
+    : kind === 'trop' ? (en ? 'tropics' : '回归线')
+    : (en ? 'polar circles' : '极圈');
+  if (title) title.textContent = (en ? 'Line style · ' : '线条样式 · ') + kindName;
+  box.innerHTML = '';
+  for (let mode = 0; mode <= 4; mode++) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'line-style-option' + (mode === cur ? ' on' : '');
+    const cv = document.createElement('canvas');
+    cv.width = 160; cv.height = 24;
+    paintLineStyleSwatch(cv, mode, info.colors, info.width);
+    const span = document.createElement('span');
+    span.className = 'line-style-option-name';
+    span.textContent = lineStyleLabel(mode);
+    btn.appendChild(cv); btn.appendChild(span);
+    btn.addEventListener('click', () => {
+      if (!sel) return;
+      sel.value = String(mode);
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      syncLineStyleUI();
+      modal.classList.remove('on');
+    });
+    box.appendChild(btn);
+  }
+  modal.classList.add('on');
+}
+window.__syncLineStyleUI = syncLineStyleUI;
+window.__openLineStylePicker = openLineStylePicker;
 
 function strokeGeoLine(ctx, scene, lat1, lon1, lat2, lon2, color, lw, dash, cap) {
   const { W, H } = scene;
@@ -3181,17 +3664,19 @@ function strokeGeoLine(ctx, scene, lat1, lon1, lat2, lon2, color, lw, dash, cap)
 
 function drawGraticule(ctx, scene) {
   if (scene.tab === 'inverse') return;
-  const lw0 = Math.max(0.85, scene.W / 1800) * (parseFloat($('gridWidth').value) || 1);
-  const mode = parseInt($('gridDash').value, 10) || 0;
-  const dash = gridDashPattern(lw0, mode);
-  const cap = mode === 3 ? 'round' : 'butt';
-  const color = getRgba(state.colors.grid);
+  const lwLon = Math.max(0.85, scene.W / 1800) * (parseFloat($('gridLonWidth').value) || 1);
+  const lonMode = parseInt($('lonDash').value, 10) || 0;
+  const lonDash = gridDashPattern(lwLon, lonMode);
+  const lonCap = (lonMode === 3 || lonMode === 4) ? 'round' : 'butt';
+  const lonColor = getRgba(state.colors.gridLon);
 
-  /* 特殊纬线（赤道 / 回归线 / 极圈）独立线型与粗细 */
-  const sw = Math.max(0.85, scene.W / 1800) * (parseFloat($('specialWidth').value) || 1.4);
-  const smode = parseInt($('specialDash').value, 10) || 0;
-  const sdash = gridDashPattern(sw, smode);
-  const scap = smode === 3 ? 'round' : 'butt';
+  const lwLat = Math.max(0.85, scene.W / 1800) * (parseFloat($('gridLatWidth').value) || 1);
+  const latMode = parseInt($('latDash').value, 10) || 0;
+  const latDash = gridDashPattern(lwLat, latMode);
+  const latCap = (latMode === 3 || latMode === 4) ? 'round' : 'butt';
+  const latColor = getRgba(state.colors.gridLat);
+
+
 
   ctx.save();
   applyClip(ctx, scene);
@@ -3199,7 +3684,7 @@ function drawGraticule(ctx, scene) {
   if (currentLonStep > 0) {
     for (const lon of lonValuesFor(scene)) {
       const isCenter = scene.tab === 'global' && Math.abs(wrapDeg(lon - scene.cm)) < 1e-6;
-      strokeGeoLine(ctx, scene, -90, lon, 90, lon, color, isCenter ? lw0 * 1.35 : lw0, dash, cap);
+      strokeGeoLine(ctx, scene, -90, lon, 90, lon, lonColor, isCenter ? lwLon * 1.35 : lwLon, lonDash, lonCap);
     }
   }
 
@@ -3207,20 +3692,26 @@ function drawGraticule(ctx, scene) {
     for (let lat = -90 + currentLatStep; lat < 90 - 1e-9; lat += currentLatStep) {
       const l1 = scene.tab === 'global' ? scene.cm - 180 : -180;
       const l2 = scene.tab === 'global' ? scene.cm + 180 : 180;
-      strokeGeoLine(ctx, scene, lat, l1, lat, l2, color, lw0, dash, cap);
+      strokeGeoLine(ctx, scene, lat, l1, lat, l2, latColor, lwLat, latDash, latCap);
     }
   }
 
-  const sp = [['showEq', 'eq', 0], ['showTrop', 'trop', 1], ['showPolar', 'polar', 2]];
-  for (const [flag, key, kind] of sp) {
+  const specials = [
+    ['showEq', 'eq', [0], 'eqDash', 'eqWidth'],
+    ['showTrop', 'trop', [23.44, -23.44], 'tropDash', 'tropWidth'],
+    ['showPolar', 'polar', [66.56, -66.56], 'polarDash', 'polarWidth']
+  ];
+  for (const [flag, key, lats, dashId, widthId] of specials) {
     if (!state[flag]) continue;
+    const lw = Math.max(0.85, scene.W / 1800) * (parseFloat($(widthId).value) || 1.4);
+    const mode = parseInt($(dashId).value, 10) || 0;
+    const dash = gridDashPattern(lw, mode);
+    const cap = (mode === 3 || mode === 4) ? 'round' : 'butt';
     const c = getRgba(state.colors[key]);
-    const tilt = 23.44;
-    const lats = kind === 0 ? [0] : (kind === 1 ? [tilt, -tilt] : [90 - tilt, -90 + tilt]);
     for (const lat of lats) {
       const l1 = scene.tab === 'global' ? scene.cm - 180 : -180;
       const l2 = scene.tab === 'global' ? scene.cm + 180 : 180;
-      strokeGeoLine(ctx, scene, lat, l1, lat, l2, c, key === 'eq' ? sw * 1.15 : sw, smode === 0 ? [] : sdash, scap);
+      strokeGeoLine(ctx, scene, lat, l1, lat, l2, c, lw, dash, cap);
     }
   }
   ctx.restore();
@@ -3497,36 +3988,237 @@ function getHex(c) {
   return '#' + [r, g, b].map(x => Math.round(x).toString(16).padStart(2, '0')).join('').toUpperCase();
 }
 let currentPickerKey = null;
+let pickerHsv = { h: 0, s: 0, v: 1, a: 1 };
+let pickerDrag = null;
+const PICKER_TARGETS = {
+  gridLon: ['经线', 'Longitude'], gridLat: ['纬线', 'Latitude'],
+  eq: ['赤道', 'Equator'], trop: ['回归线', 'Tropics'], polar: ['极圈', 'Polar circles'],
+  label: ['注记', 'Labels'], bg: ['背景', 'Background']
+};
+function rgbToHex(r, g, b) {
+  return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+function rgbToHsv(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  let h = 0;
+  if (d > 1e-9) {
+    if (mx === r) h = ((g - b) / d) % 6;
+    else if (mx === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h = (h * 60 + 360) % 360;
+  }
+  return { h, s: mx > 1e-9 ? d / mx : 0, v: mx };
+}
+function hexToRgb(hex) {
+  let h = String(hex || '').trim().replace(/^#/, '');
+  if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+function colorStateToHsv(c) {
+  const h = (c.h / 255) * 360;
+  const sBase = (c.s === undefined ? 255 : c.s) / 255;
+  const l = c.l;
+  let s, v;
+  if (l <= 0) { v = 1 + l / 255; s = sBase; }
+  else { v = 1; s = sBase * (1 - l / 255); }
+  return { h: ((h % 360) + 360) % 360, s: clamp(s, 0, 1), v: clamp(v, 0, 1), a: (c.a === undefined ? 255 : c.a) / 255 };
+}
+function hsvToColorState(hsv) {
+  const h = ((hsv.h % 360) + 360) % 360;
+  let l, sStore;
+  if (hsv.v < 0.999) { l = Math.round((hsv.v - 1) * 255); sStore = Math.round(hsv.s * 255); }
+  else { l = Math.round((1 - hsv.s) * 255); sStore = 255; }
+  return { h: Math.round(h / 360 * 255), s: sStore, l, a: Math.round(clamp(hsv.a, 0, 1) * 255) };
+}
+function pickerRgb() {
+  return hsvToRgb(pickerHsv.h / 360, pickerHsv.s, pickerHsv.v);
+}
+function pickerRgba() {
+  const [r, g, b] = pickerRgb();
+  return 'rgba(' + r + ',' + g + ',' + b + ',' + (Math.round(pickerHsv.a * 1000) / 1000) + ')';
+}
+function drawPickerSV() {
+  const cv = $('pickerSV');
+  if (!cv) return;
+  const g = cv.getContext('2d');
+  const w = cv.width, h = cv.height;
+  g.fillStyle = 'hsl(' + pickerHsv.h + ',100%,50%)';
+  g.fillRect(0, 0, w, h);
+  let grd = g.createLinearGradient(0, 0, w, 0);
+  grd.addColorStop(0, 'rgba(255,255,255,1)');
+  grd.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, w, h);
+  grd = g.createLinearGradient(0, 0, 0, h);
+  grd.addColorStop(0, 'rgba(0,0,0,0)');
+  grd.addColorStop(1, 'rgba(0,0,0,1)');
+  g.fillStyle = grd; g.fillRect(0, 0, w, h);
+}
+function drawPickerHue() {
+  const cv = $('pickerHue');
+  if (!cv) return;
+  const g = cv.getContext('2d');
+  const grd = g.createLinearGradient(0, 0, cv.width, 0);
+  for (let i = 0; i <= 6; i++) grd.addColorStop(i / 6, 'hsl(' + (i * 60) + ',100%,50%)');
+  g.fillStyle = grd; g.fillRect(0, 0, cv.width, cv.height);
+}
+function drawPickerAlpha() {
+  const cv = $('pickerAlpha');
+  if (!cv) return;
+  const g = cv.getContext('2d');
+  const [r, gg, b] = pickerRgb();
+  const grd = g.createLinearGradient(0, 0, cv.width, 0);
+  grd.addColorStop(0, 'rgba(' + r + ',' + gg + ',' + b + ',0)');
+  grd.addColorStop(1, 'rgba(' + r + ',' + gg + ',' + b + ',1)');
+  g.fillStyle = grd; g.fillRect(0, 0, cv.width, cv.height);
+}
+function renderPicker() {
+  const [r, g, b] = pickerRgb();
+  const hex = rgbToHex(r, g, b);
+  drawPickerSV(); drawPickerHue(); drawPickerAlpha();
+  const srect = $('pickerSV').getBoundingClientRect();
+  if (srect.width > 2 && srect.height > 2) {
+    $('pickerSVMark').style.left = clamp(pickerHsv.s * srect.width, 7, srect.width - 7) + 'px';
+    $('pickerSVMark').style.top = clamp((1 - pickerHsv.v) * srect.height, 7, srect.height - 7) + 'px';
+  } else {
+    $('pickerSVMark').style.left = (pickerHsv.s * 100) + '%';
+    $('pickerSVMark').style.top = ((1 - pickerHsv.v) * 100) + '%';
+  }
+  $('pickerHueMark').style.left = (pickerHsv.h / 360 * 100) + '%';
+  $('pickerAlphaMark').style.left = (pickerHsv.a * 100) + '%';
+  $('pickerPreview').style.background = pickerRgba();
+  $('pickerHex').textContent = hex;
+  $('pickerRgba').textContent = pickerRgba();
+  const hi = $('pickerHexInput'), an = $('pickerAlphaNum');
+  if (hi && document.activeElement !== hi) hi.value = hex;
+  if (an && document.activeElement !== an) an.value = Math.round(pickerHsv.a * 100);
+}
 function openPicker(key) {
   currentPickerKey = key;
   const c = state.colors[key];
-  $('sliderHue').value = c.h;
-  $('sliderSat').value = c.s === undefined ? 255 : c.s;
-  $('sliderLight').value = c.l;
-  $('sliderAlpha').value = c.a;
-  updatePickerPreview();
+  pickerHsv = colorStateToHsv(c);
+  const en = window.__PPROJ_LANG === 'en';
+  const label = PICKER_TARGETS[key] || ['颜色', 'Color'];
+  $('pickerTarget').textContent = label[en ? 1 : 0];
+  renderPicker();
   $('pickerModal').classList.add('on');
+  requestAnimationFrame(renderPicker);
 }
-function updatePickerPreview() {
-  const c = { h: +$('sliderHue').value, s: +$('sliderSat').value, l: +$('sliderLight').value, a: +$('sliderAlpha').value };
-  $('valHue').textContent = c.h; $('numHue').value = c.h;
-  $('valSat').textContent = c.s; $('numSat').value = c.s;
-  $('valLight').textContent = c.l; $('numLight').value = c.l;
-  $('valAlpha').textContent = c.a; $('numAlpha').value = c.a;
-  $('pickerPreview').style.background = getRgba(c);
-  const pure = getHex({ h: c.h, s: c.s, l: 0, a: 255 });
-  $('lightTrack').style.setProperty('--current-hue', pure);
-  $('satTrack').style.setProperty('--current-hue', pure);
-  $('pickerHex').textContent = getHex(c);
-  $('pickerRgba').textContent = getRgba(c);
+function buildColorPresets() {
+  const pc = $('pickerPresets');
+  if (!pc) return;
+  pc.innerHTML = '';
+  const addRow = (list, cls) => {
+    const row = document.createElement('div');
+    row.className = 'color-preset-row' + (cls ? ' ' + cls : '');
+    list.forEach((p) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'color-swatch';
+      const [r, g, bb] = hsvToRgb(p.h / 360, p.s, p.v);
+      b.style.background = 'rgb(' + r + ',' + g + ',' + bb + ')';
+      b.title = rgbToHex(r, g, bb);
+      b.addEventListener('click', () => {
+        pickerHsv = { h: p.h, s: p.s, v: p.v, a: 1 };
+        renderPicker();
+      });
+      row.appendChild(b);
+    });
+    pc.appendChild(row);
+  };
+  const rainbow = [];
+  for (let i = 0; i < 12; i++) rainbow.push({ h: i * 30, s: 0.82, v: 0.98 });
+  addRow(rainbow);
+  const gray = [];
+  for (let i = 0; i < 12; i++) gray.push({ h: 0, s: 0, v: 1 - i / 11 });
+  addRow(gray);
+  [0, 30, 55, 120, 165, 210, 270, 320].forEach((h) => {
+    const row = [];
+    for (let j = 0; j < 8; j++) {
+      const t = j / 7;
+      row.push({ h, s: 0.22 + 0.78 * t, v: 1 - 0.55 * t });
+    }
+    addRow(row, 'ramp');
+  });
 }
-window.stepVal = function (id, step) {
-  const el = $(id);
-  el.value = clamp(+el.value + step, +el.min, +el.max);
-  updatePickerPreview();
+function initColorPickerUI() {
+  const modal = $('pickerModal');
+  if (!modal || modal.__colorBound) return;
+  modal.__colorBound = true;
+  buildColorPresets();
+  const sv = $('pickerSV'), hue = $('pickerHue'), alpha = $('pickerAlpha');
+  const setSV = (e) => {
+    const r = sv.getBoundingClientRect();
+    pickerHsv.s = clamp((e.clientX - r.left) / r.width, 0, 1);
+    pickerHsv.v = clamp(1 - (e.clientY - r.top) / r.height, 0, 1);
+    renderPicker();
+  };
+  const setHue = (e) => {
+    const r = hue.getBoundingClientRect();
+    pickerHsv.h = clamp((e.clientX - r.left) / r.width, 0, 1) * 360;
+    renderPicker();
+  };
+  const setAlpha = (e) => {
+    const r = alpha.getBoundingClientRect();
+    pickerHsv.a = clamp((e.clientX - r.left) / r.width, 0, 1);
+    renderPicker();
+  };
+  const bindDrag = (cv, kind, fn) => {
+    cv.addEventListener('pointerdown', (e) => {
+      pickerDrag = kind;
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      fn(e);
+      e.preventDefault();
+    });
+    cv.addEventListener('pointermove', (e) => { if (pickerDrag === kind) fn(e); });
+    const end = () => { if (pickerDrag === kind) pickerDrag = null; };
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', end);
+  };
+  bindDrag(sv, 'sv', setSV);
+  bindDrag(hue, 'hue', setHue);
+  bindDrag(alpha, 'alpha', setAlpha);
+  window.addEventListener('pointerup', () => { pickerDrag = null; });
+  $('pickerHexInput').addEventListener('change', (e) => {
+    const rgb = hexToRgb(e.target.value);
+    if (rgb) {
+      const hsv = rgbToHsv(rgb[0], rgb[1], rgb[2]);
+      pickerHsv.h = hsv.h; pickerHsv.s = hsv.s; pickerHsv.v = hsv.v;
+    }
+    renderPicker();
+  });
+  $('pickerAlphaNum').addEventListener('change', (e) => {
+    let v = parseFloat(e.target.value);
+    if (!isFinite(v)) v = 100;
+    pickerHsv.a = clamp(v / 100, 0, 1);
+    renderPicker();
+  });
+  $('pickerClose').addEventListener('click', () => modal.classList.remove('on'));
+  $('btnPickerCancel').addEventListener('click', () => modal.classList.remove('on'));
+  $('btnPickerOk').addEventListener('click', () => {
+    if (!currentPickerKey) return;
+    state.colors[currentPickerKey] = hsvToColorState(pickerHsv);
+    updateColorBtns();
+    modal.classList.remove('on');
+    markDirty();
+  });
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('on'); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('on')) modal.classList.remove('on');
+  });
+}
+window.__syncLineStyleUI = window.__syncLineStyleUI || syncLineStyleUI;
+window.__syncColorPickerUI = function () {
+  if (currentPickerKey && $('pickerModal').classList.contains('on')) {
+    const en = window.__PPROJ_LANG === 'en';
+    const label = PICKER_TARGETS[currentPickerKey] || ['颜色', 'Color'];
+    $('pickerTarget').textContent = label[en ? 1 : 0];
+  }
 };
+
 function updateColorBtns() {
-  ['grid', 'eq', 'trop', 'polar', 'label', 'bg'].forEach(k => {
+  ['gridLon', 'gridLat', 'eq', 'trop', 'polar', 'label', 'bg'].forEach(k => {
     const btn = $('btn' + k.charAt(0).toUpperCase() + k.slice(1) + 'Color');
     if (!btn) return;
     const prev = btn.querySelector('.color-preview');
@@ -3534,6 +4226,8 @@ function updateColorBtns() {
     const txt = btn.querySelector('.color-text');
     if (txt) txt.textContent = getHex(state.colors[k]);
   });
+  try { syncLineStyleUI(); } catch (e) {}
+  if (typeof scheduleLinePrefsSave === 'function') scheduleLinePrefsSave();
 }
 
 /* ============================================================================
@@ -4031,7 +4725,7 @@ function setSource(canvas, w, h, name, autoRender) {
   setStatus('已载入源影像，开始渲染…');
   syncActionLabels();
   if (autoRender) render({});
-  if (state.tab === 'equator') requestAnimationFrame(drawPickCanvas);
+  if (state.tab === 'equator') requestAnimationFrame(() => { drawPickCanvas(); drawEqPoleCanvas(); });
 }
 
 function loadFile(file) {
@@ -4325,6 +5019,9 @@ function applyTheme(dark) {
   document.body.classList.toggle('dark', !!dark);
   $('themeTxt').textContent = dark ? '浅色' : '深色';
   if (typeof drawSourceRangePreview === 'function') drawSourceRangePreview();
+  try { if (typeof window.__resetProjThumbColors === 'function') window.__resetProjThumbColors(); } catch (e) {}
+  try { if (typeof window.__syncInvProjUI === 'function') window.__syncInvProjUI(); } catch (e) {}
+  try { if (typeof window.__syncProjPicker === 'function') window.__syncProjPicker(); } catch (e) {}
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', dark ? '#141617' : '#E9EAE6');
   try { localStorage.setItem('pg-theme', dark ? 'dark' : 'light'); } catch (e) {}
@@ -4471,7 +5168,11 @@ function syncContextBand() {
   const c = $('ctxTag'); if (c) c.textContent = names[tab] || '全球';
   const tl = $('tabLabel'); if (tl) tl.textContent = names[tab] || '全球';
   syncCurrentProjectionLabel();
+  if (tab === 'equator') requestAnimationFrame(() => { drawPickCanvas(); drawEqPoleCanvas(); });
   syncSourceRangeUI();
+  const pab = $('planetAspectBar');
+  if (pab) pab.hidden = tab !== 'planet';
+  if (typeof syncPlanetAspectUI === 'function') syncPlanetAspectUI();
 }
 
 /* ---------- 移动端标签栏溢出提示 ---------- */
@@ -4542,7 +5243,7 @@ function resetAll() {
     regLon: 105, regLat: 35, regStdLat1: 25, regStdLat2: 47,
     regZoom: 1, regOffX: 0, regOffY: 0, regAspectCustom: 1.4286,
     mercLatLimit: 85.0511, mercAspect: 1,
-    planetLon: 0, planetLat: 20, planetZ: 12000000, planetTilt: -90, planetRoll: 0, planetHeading: 0, planetFov: 60, planetAspect: 1, planetAspectCustom: 1, planetProj: 'persp',
+    planetLon: 0, planetLat: 20, planetZ: 12000000, planetTilt: -90, planetRoll: 0, planetHeading: 0, planetFov: 60, planetAspect: 1, planetProj: 'persp',
     invLatLimit: 85, invLon0: 0, invZoom: 1, invOffX: 0, invOffY: 0, invMercRatioSrc: 1, invMercRatioTgt: 1, invOrthoLon: 0, invOrthoLat: 0,
     axisTilt: 23.44, customWidth: 2400
   };
@@ -4556,15 +5257,23 @@ function resetAll() {
   syncGridSelects();
   $('btnNoLon').className = 'btn btn-outline wheel-btn';
   $('btnNoLat').className = 'btn btn-outline wheel-btn';
-  $('gridDash').value = '3';
-  $('gridWidth').value = '1.2';
-  $('gridWidthRange').value = '1.2';
-  $('specialDash').value = '0';
-  $('specialWidth').value = '1.4';
-  $('specialWidthRange').value = '1.4';
+  $('lonDash').value = '3';
+  $('latDash').value = '3';
+  $('gridLonWidth').value = '1.2';
+  $('gridLatWidth').value = '1.2';
+  $('gridLonWidthRange').value = '1.2';
+  $('gridLatWidthRange').value = '1.2';
+  ['eq','trop','polar'].forEach(k => {
+    $('toggle' + k.charAt(0).toUpperCase() + k.slice(1)).className = 'btn btn-outline btn-sm toggle-btn';
+    $('btn' + k.charAt(0).toUpperCase() + k.slice(1) + 'Color').querySelector('.color-preview').style.background = '';
+    $(k + 'Dash').value = '0';
+    $(k + 'Width').value = '1.4';
+    $(k + 'WidthRange').value = '1.4';
+  });
   ['Eq', 'Trop', 'Polar'].forEach(k => { $('toggle' + k).className = 'btn btn-outline btn-sm toggle-btn'; });
   ['labLonTop', 'labLonMid', 'labLonBot', 'labLatLeft', 'labLatMid', 'labLatRight'].forEach(id => { $(id).checked = false; });
   $('labelPos').value = 'out';
+  syncLabelSideUI();
   $('showBorder').checked = true;
   if ($('tightCrop')) $('tightCrop').checked = true;
   $('bgMode').value = 'transparent';
@@ -4583,9 +5292,267 @@ function resetAll() {
   syncProjectionUI();
   syncContextBand();
   scheduleInvPreview();
+  if (typeof syncCustomSelects === 'function') syncCustomSelects();
   syncActionLabels();
   if (state.loaded) render({});
   else { setStatus('已恢复默认参数'); markDirty(); }
+}
+
+const CUSTOM_SELECT_IDS = ['lonStepSel','latStepSel','polyPole','regAspect','invEqCut','bgMode','quality','interpMode'];
+const CUSTOM_SELECT_TITLES = {
+  lonStepSel: ['经线间隔', 'Longitude interval'],
+  latStepSel: ['纬线间隔', 'Latitude interval'],
+  polyPole: ['极区处理', 'Polar-area treatment'],
+  regAspect: ['图幅比例', 'Region aspect'],
+  invEqCut: ['源图极区', 'Source polar area'],
+  bgMode: ['画布背景', 'Canvas background'],
+  quality: ['重采样质量', 'Resampling quality'],
+  interpMode: ['插值方法', 'Interpolation']
+};
+function customSelectTitle(sel) {
+  const en = window.__PPROJ_LANG === 'en';
+  const m = CUSTOM_SELECT_TITLES[sel.id];
+  if (m) return m[en ? 1 : 0];
+  const lab = document.querySelector('label[for="' + sel.id + '"]');
+  return lab ? lab.textContent.trim() : '';
+}
+function customSelectButton(id) { return document.querySelector('.select-btn[data-for="' + id + '"]'); }
+function syncCustomSelects() {
+  document.querySelectorAll('.select-btn').forEach((btn) => {
+    const sel = $(btn.dataset.for);
+    if (!sel) return;
+    const opt = sel.options[sel.selectedIndex];
+    const text = opt ? opt.textContent.trim() : '';
+    const lab = btn.querySelector('.select-btn-label');
+    if (lab) lab.textContent = text;
+    btn.disabled = !!sel.disabled;
+    const title = customSelectTitle(sel);
+    btn.title = title ? title + '：' + text : text;
+    btn.setAttribute('aria-label', title ? title + '：' + text : text);
+  });
+}
+window.__syncCustomSelects = syncCustomSelects;
+function openCustomSelect(id) {
+  const sel = $(id);
+  const modal = $('selectPicker');
+  const box = $('selectPickerOptions');
+  const title = $('selectPickerTitle');
+  if (!sel || !modal || !box) return;
+  if (title) title.textContent = customSelectTitle(sel) || '选择';
+  box.innerHTML = '';
+  const optionTexts = Array.from(sel.options).map(o => o.textContent.trim());
+  box.className = 'select-options' + (sel.options.length > 12 && optionTexts.every(t => t.length <= 6) ? ' compact-3' : sel.options.length > 7 ? ' compact' : '');
+  Array.from(sel.options).forEach((opt) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'select-option' + (opt.value === sel.value ? ' on' : '');
+    btn.disabled = opt.disabled;
+    const span = document.createElement('span');
+    span.textContent = opt.textContent.trim();
+    const check = document.createElement('span');
+    check.className = 'select-check';
+    check.textContent = opt.value === sel.value ? '✓' : '';
+    btn.appendChild(span); btn.appendChild(check);
+    btn.addEventListener('click', () => {
+      if (sel.disabled || opt.disabled) return;
+      sel.value = opt.value;
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      syncCustomSelects();
+      modal.classList.remove('on');
+    });
+    box.appendChild(btn);
+  });
+  modal.classList.add('on');
+}
+function initCustomSelects() {
+  CUSTOM_SELECT_IDS.forEach((id) => {
+    const sel = $(id);
+    if (!sel || sel.__customSelect) return;
+    sel.__customSelect = true;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'select-btn';
+    btn.id = 'customSelect_' + id;
+    btn.dataset.for = id;
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.innerHTML = '<span class="select-btn-label"></span><span class="select-btn-arrow" aria-hidden="true">▾</span>';
+    btn.addEventListener('click', () => openCustomSelect(id));
+    const lab = document.querySelector('label[for="' + id + '"]');
+    if (lab) lab.htmlFor = btn.id;
+    sel.parentNode.insertBefore(btn, sel.nextSibling);
+    sel.hidden = true;
+    sel.style.display = 'none';
+    sel.addEventListener('change', syncCustomSelects);
+  });
+  syncCustomSelects();
+}
+
+const LINE_PREFS_KEY = 'pg-line-prefs-v1';
+const LINE_PREF_FIELDS = ['lonDash','latDash','eqDash','tropDash','polarDash','gridLonWidth','gridLonWidthRange','gridLatWidth','gridLatWidthRange','eqWidth','eqWidthRange','tropWidth','tropWidthRange','polarWidth','polarWidthRange'];
+let linePrefsReady = false;
+let linePrefsTimer = 0;
+function linePrefsSnapshot() {
+  const colors = {};
+  Object.keys(state.colors || {}).forEach((k) => {
+    const c = state.colors[k];
+    if (c && typeof c === 'object') colors[k] = { h: c.h, s: c.s, l: c.l, a: c.a };
+  });
+  const lines = {};
+  LINE_PREF_FIELDS.forEach((id) => { const el = $(id); if (el) lines[id] = el.value; });
+  return {
+    colors,
+    lines,
+    showEq: !!state.showEq,
+    showTrop: !!state.showTrop,
+    showPolar: !!state.showPolar,
+    lonStep: currentLonStep,
+    latStep: currentLatStep
+  };
+}
+function saveLinePrefs() {
+  if (!linePrefsReady) return;
+  clearTimeout(linePrefsTimer);
+  linePrefsTimer = 0;
+  try { localStorage.setItem(LINE_PREFS_KEY, JSON.stringify(linePrefsSnapshot())); } catch (e) {}
+}
+function scheduleLinePrefsSave() {
+  if (!linePrefsReady) return;
+  clearTimeout(linePrefsTimer);
+  linePrefsTimer = setTimeout(saveLinePrefs, 180);
+}
+function syncSpecialToggleClasses() {
+  [['Eq', 'showEq'], ['Trop', 'showTrop'], ['Polar', 'showPolar']].forEach(([key, flag]) => {
+    const btn = $('toggle' + key);
+    if (btn) btn.className = state[flag] ? 'btn btn-primary btn-sm toggle-btn' : 'btn btn-outline btn-sm toggle-btn';
+  });
+}
+function initLinePrefs() {
+  if (linePrefsReady) return;
+  try {
+    const raw = localStorage.getItem(LINE_PREFS_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      const defs = defaultColors();
+      Object.keys(defs).forEach((k) => {
+        const c = saved && saved.colors && saved.colors[k];
+        if (!c || typeof c !== 'object') return;
+        if (!['h', 's', 'l', 'a'].every((f) => typeof c[f] === 'number' && isFinite(c[f]))) return;
+        state.colors[k] = {
+          h: clamp(c.h, 0, 255),
+          s: clamp(c.s === undefined ? 255 : c.s, 0, 255),
+          l: clamp(c.l, -255, 255),
+          a: clamp(c.a, 0, 255)
+        };
+      });
+      if (saved && saved.lines) {
+        LINE_PREF_FIELDS.forEach((id) => {
+          const el = $(id);
+          if (el && saved.lines[id] !== undefined) el.value = String(saved.lines[id]);
+        });
+      }
+      if (saved) {
+        state.showEq = !!saved.showEq;
+        state.showTrop = !!saved.showTrop;
+        state.showPolar = !!saved.showPolar;
+        if (typeof saved.lonStep === 'number' && isFinite(saved.lonStep)) currentLonStep = saved.lonStep;
+        if (typeof saved.latStep === 'number' && isFinite(saved.latStep)) currentLatStep = saved.latStep;
+      }
+    }
+  } catch (e) {}
+  linePrefsReady = true;
+  syncSpecialToggleClasses();
+  if (typeof syncGridSelects === 'function') syncGridSelects();
+  updateColorBtns();
+  if (typeof syncLineStyleUI === 'function') syncLineStyleUI();
+  if (typeof syncCustomSelects === 'function') syncCustomSelects();
+  document.addEventListener('input', scheduleLinePrefsSave, true);
+  document.addEventListener('change', scheduleLinePrefsSave, true);
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('#toggleEq,#toggleTrop,#togglePolar')) {
+      setTimeout(scheduleLinePrefsSave, 0);
+    }
+  });
+  window.addEventListener('beforeunload', saveLinePrefs);
+}
+
+function numberStepDecimals(x) {
+  const s = String(x);
+  const i = s.indexOf('.');
+  return i < 0 ? 0 : Math.min(10, s.length - i - 1);
+}
+function stepNumberInput(input, dir) {
+  if (!input || input.disabled) return;
+  let v = parseFloat(input.value);
+  if (!isFinite(v)) v = parseFloat(input.min) || 0;
+  const step = parseFloat(input.step);
+  const st = isFinite(step) && step > 0 ? step : 1;
+  const min = parseFloat(input.min), max = parseFloat(input.max);
+  let next = v + dir * st;
+  if (isFinite(min)) next = Math.max(min, next);
+  if (isFinite(max)) next = Math.min(max, next);
+  const dec = Math.min(10, Math.max(numberStepDecimals(st), numberStepDecimals(v)));
+  let text = next.toFixed(dec);
+  if (text.indexOf('.') >= 0) text = text.replace(/0+$/, '').replace(/\.$/, '');
+  input.value = text;
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+}
+function initNumberSteps() {
+  document.querySelectorAll('input[type="number"]').forEach((input) => {
+    if (input.closest('.merc-step-row') || input.closest('.num-step-group')) return;
+    const group = document.createElement('span');
+    group.className = 'num-step-group';
+    const minus = document.createElement('button');
+    minus.type = 'button';
+    minus.className = 'num-step-btn';
+    minus.textContent = '−';
+    minus.setAttribute('aria-label', '减小');
+    minus.title = '减小';
+    const plus = document.createElement('button');
+    plus.type = 'button';
+    plus.className = 'num-step-btn';
+    plus.textContent = '+';
+    plus.setAttribute('aria-label', '增大');
+    plus.title = '增大';
+    minus.addEventListener('click', () => stepNumberInput(input, -1));
+    plus.addEventListener('click', () => stepNumberInput(input, 1));
+    input.parentNode.insertBefore(group, input);
+    group.appendChild(minus);
+    group.appendChild(input);
+    group.appendChild(plus);
+  });
+}
+
+function syncLabelSideUI() {
+  const sel = $('labelPos');
+  const out = $('labelOutBtn'), inn = $('labelInBtn');
+  if (!sel) return;
+  const isIn = sel.value === 'in';
+  if (out) {
+    out.className = 'btn btn-sm ' + (isIn ? 'btn-outline' : 'btn-primary');
+    out.setAttribute('aria-pressed', String(!isIn));
+  }
+  if (inn) {
+    inn.className = 'btn btn-sm ' + (isIn ? 'btn-primary' : 'btn-outline');
+    inn.setAttribute('aria-pressed', String(isIn));
+  }
+}
+function setLabelPosSide(value) {
+  const sel = $('labelPos');
+  if (!sel) return;
+  sel.value = value === 'in' ? 'in' : 'out';
+  sel.dispatchEvent(new Event('change', { bubbles: true }));
+  syncLabelSideUI();
+}
+function initLabelSideUI() {
+  const sel = $('labelPos');
+  const out = $('labelOutBtn'), inn = $('labelInBtn');
+  if (!sel || !out || !inn || out.__labelSideBound) { syncLabelSideUI(); return; }
+  out.__labelSideBound = true;
+  out.addEventListener('click', () => setLabelPosSide('out'));
+  inn.addEventListener('click', () => setLabelPosSide('in'));
+  sel.addEventListener('change', syncLabelSideUI);
+  syncLabelSideUI();
 }
 
 
@@ -4609,8 +5576,7 @@ function readPlanetCam() {
     heading: pnum('planetHeading', 0),
     fov: clamp(pnum('planetFov', 60), 1, 170),
     aspect: (() => {
-      const sel = $('planetAspect');
-      return clamp(sel && sel.value === 'custom' ? pnum('planetAspectCustom', 1) : pnum('planetAspect', 1), 0.1, 10);
+      return clamp(pnum('planetAspect', 1), 0.05, 50);
     })(),
     proj: (projEl && projEl.value === 'ortho') ? 'ortho' : 'persp',
     look: state.planetFree && state.planetLook === 'globe' ? 'globe' : 'camera'
@@ -4618,7 +5584,7 @@ function readPlanetCam() {
 }
 function buildPlanetScene(outW, camOverride) {
   const cam = camOverride || readPlanetCam();
-  const aspect = clamp(cam.aspect || 1, 0.1, 10);
+  const aspect = clamp(cam.aspect || 1, 0.05, 50);
   const proj = cam.proj === 'ortho' ? 'ortho' : 'persp';
   const W = Math.max(120, Math.round(outW));
   const H = Math.max(2, Math.round(W / aspect));
@@ -4978,6 +5944,7 @@ function syncGridSelects() {
   const lonSel = $('lonStepSel'), latSel = $('latStepSel');
   if (lonSel) lonSel.value = currentLonStep > 0 ? String(currentLonStep) : '0';
   if (latSel) latSel.value = currentLatStep > 0 ? String(currentLatStep) : '0';
+  if (typeof window.__syncCustomSelects === 'function') window.__syncCustomSelects();
 }
 let invLastSourceKey = '';
 function syncInvLatUI() {
@@ -5036,7 +6003,7 @@ function drawPlanetGlobeShape(ctx, scene) {
 }
 function drawPlanetTextureBase(ctx, scene) {
   if (!state.loaded || !state.imageData) return;
-  const maxSide = state.planetDragging ? 170 : (state.planetEditorOpen ? 260 : 190);
+  const maxSide = state.planetDragging ? 280 : (state.planetEditorOpen ? 520 : 420);
   const q = Math.min(1, maxSide / Math.max(scene.W, scene.H, 1));
   const bw = Math.max(64, Math.round(scene.W * q));
   const bh = Math.max(64, Math.round(scene.H * q));
@@ -5088,11 +6055,13 @@ function paintPlanetSchematic(canvas, W, withTexture) {
 }
 function planetSchematicWidth(target) {
   const rect = target && target.getBoundingClientRect ? target.getBoundingClientRect() : null;
-  const cw = Math.max(240, (rect && rect.width) || 360);
-  const ch = Math.max(180, (rect && rect.height) || 300);
-  const aspect = clamp(readPlanetCam().aspect || 1, 0.1, 10);
+  const cw = Math.max(220, (rect && rect.width) || 360);
+  const ch = Math.max(140, (rect && rect.height) || 300);
+  const aspect = clamp(readPlanetCam().aspect || 1, 0.05, 50);
   const fit = Math.min(cw, ch * aspect);
-  return Math.min(1200, Math.max(360, Math.round(fit * 1.5)));
+  let W = fit * 1.5;
+  W = Math.min(W, 1200, Math.sqrt(1.2e6 * aspect));
+  return Math.max(180, Math.round(W));
 }
 function schematicMetaText(scene) {
   return '示意图 · ' + (scene.proj === 'ortho' ? '正射投影' : '透视投影') +
@@ -5102,16 +6071,14 @@ function drawPlanetSchematicMain() {
   if (state.tab !== 'planet' || !state.planetFree) return;
   const box = $('resultBox');
   if (!box) return;
-  const W = Math.min(1000, Math.max(420, Math.round((box.clientWidth || 360) * 1.5)));
+  const W = planetSchematicWidth(box);
   const c = document.createElement('canvas');
   const scene = paintPlanetSchematic(c, W, true);
   showPreview(c);
   state.previewMeta = null;
   state.currentBlob = null;
   state.renderCanvas = null;
-  const sb = $('saveBtn'), sg = $('saveGridBtn');
-  if (sb) sb.disabled = true;
-  if (sg) sg.disabled = true;
+  if (typeof syncExportUI === 'function') syncExportUI();
   const pm = $('previewMeta');
   if (pm) pm.textContent = schematicMetaText(scene);
   const hint = document.createElement('button');
@@ -5135,6 +6102,7 @@ function drawPlanetSchematicEditor() {
 }
 
 let _planetPreviewRaf = 0;
+let _planetHiTimer = 0;
 function setPlanetField(id, v) {
   const n = $(id), r = $(id + 'Range');
   if (n) n.value = v;
@@ -5182,6 +6150,8 @@ function syncPlanetModeUI() {
     rb.style.cursor = on ? (free ? 'grab' : 'zoom-in') : '';
     rb.title = (on && free) ? '点击示意图进入详细调整' : '点击放大预览';
   }
+  const aspectBar = $('planetAspectBar');
+  if (aspectBar) aspectBar.hidden = state.tab !== 'planet';
   const hint = $('planetHint');
   if (hint) {
     hint.textContent = free
@@ -5201,13 +6171,19 @@ function setPlanetLook(look) {
 function schedulePlanetPreview() {
   if (state.tab !== 'planet') return;
   if (!state.loaded && !state.planetFree) return;
+  clearTimeout(_planetHiTimer);
+  _planetHiTimer = setTimeout(() => {
+    _planetHiTimer = 0;
+    if (state.tab !== 'planet' || state.planetFree || _busy) return;
+    try { drawPlanetQuick(true); } catch (e) { console.error(e); }
+  }, 220);
   if (_planetPreviewRaf) return;
   _planetPreviewRaf = requestAnimationFrame(() => {
     _planetPreviewRaf = 0;
-    try { drawPlanetQuick(); } catch (e) { console.error(e); }
+    try { drawPlanetQuick(false); } catch (e) { console.error(e); }
   });
 }
-function drawPlanetQuick() {
+function drawPlanetQuick(hi) {
   if (state.tab !== 'planet' || _busy) return;
   if (state.planetFree) {
     if (state.planetEditorOpen) drawPlanetSchematicEditor();
@@ -5215,15 +6191,28 @@ function drawPlanetQuick() {
     return;
   }
   if (!state.loaded) return;
-  drawPlanetRayPreview();
+  drawPlanetRayPreview(!!hi);
 }
-function drawPlanetRayPreview() {
+function planetPreviewWidth(box, aspect, hi) {
+  const rect = box.getBoundingClientRect ? box.getBoundingClientRect() : null;
+  const cw = Math.max(220, (rect && rect.width) || box.clientWidth || 360);
+  const ch = Math.max(140, (rect && rect.height) || box.clientHeight || 300);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const availW = Math.max(1, cw - 20);
+  const availH = Math.max(1, ch - 20);
+  const fitW = Math.min(availW, availH * aspect);
+  const scale = hi ? (1.05 * dpr) : Math.min(1.2, Math.max(1, dpr * 0.7));
+  let W = fitW * scale;
+  const pixCap = hi ? 1.4e6 : 0.45e6;
+  W = Math.min(W, hi ? 1500 : 720, Math.sqrt(pixCap * aspect));
+  return Math.max(160, Math.round(W));
+}
+function drawPlanetRayPreview(hi) {
   const box = $('resultBox');
   if (!box) return;
   const cam = readPlanetCam();
-  const aspect = clamp(cam.aspect || 1, 0.1, 10);
-  let W = Math.min(520, Math.max(280, Math.round((box.clientWidth || 360) * 1.15)));
-  W = Math.min(W, Math.max(240, Math.round(Math.sqrt(260000 * aspect))));
+  const aspect = clamp(cam.aspect || 1, 0.05, 50);
+  const W = planetPreviewWidth(box, aspect, !!hi);
   const scene = buildPlanetScene(W, cam);
   const pad = computePad(scene);
   const base = document.createElement('canvas');
@@ -5261,8 +6250,7 @@ function drawPlanetRayPreview() {
   showPreview(c);
   state.currentBlob = null;
   state.renderCanvas = null;
-  $('saveBtn').disabled = true;
-  $('saveGridBtn').disabled = true;
+  if (typeof syncExportUI === 'function') syncExportUI();
   const pm = $('previewMeta');
   if (pm) pm.textContent = '参数预览 · 点击“开始渲染”生成精确图';
   setStatus('参数预览已更新；点击“开始渲染”生成精确图。');
@@ -5412,9 +6400,42 @@ function bindPlanetPad(el, onTap) {
     schedulePlanetPreview();
   }, { passive: false });
 }
+const PLANET_ASPECT_MIN = 0.05;
+const PLANET_ASPECT_MAX = 50;
+function planetAspectFromSlider(t) {
+  t = clamp(t, 0, 1);
+  if (t <= 0.5) return Math.exp(Math.log(PLANET_ASPECT_MIN) + (Math.log(1) - Math.log(PLANET_ASPECT_MIN)) * (t / 0.5));
+  return Math.exp(Math.log(1) + (Math.log(PLANET_ASPECT_MAX) - Math.log(1)) * ((t - 0.5) / 0.5));
+}
+function planetAspectToSlider(a) {
+  a = clamp(a, PLANET_ASPECT_MIN, PLANET_ASPECT_MAX);
+  if (a <= 1) return 500 * Math.log(a / PLANET_ASPECT_MIN) / Math.log(1 / PLANET_ASPECT_MIN);
+  return 500 + 500 * Math.log(a) / Math.log(PLANET_ASPECT_MAX);
+}
+function planetAspectApply(a, keepInput) {
+  a = clamp(a, PLANET_ASPECT_MIN, PLANET_ASPECT_MAX);
+  const num = $('planetAspect'), range = $('planetAspectRange');
+  if (range) range.value = String(Math.round(planetAspectToSlider(a)));
+  if (num && !keepInput) num.value = String(Number(a.toFixed(3)));
+  if (state.tab === 'planet') {
+    state.planetCam = readPlanetCam();
+    markDirty();
+    schedulePlanetPreview();
+  }
+}
+function fitPlanetAspectToStage() {
+  const box = $('resultBox');
+  if (!box) return;
+  const cs = getComputedStyle(box);
+  const w = Math.max(1, (box.clientWidth || 1) - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0));
+  const h = Math.max(1, (box.clientHeight || 1) - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0));
+  planetAspectApply(w / h, false);
+}
 function syncPlanetAspectUI() {
-  const sel = $('planetAspect'), row = $('planetAspectCustomRow');
-  if (row) row.hidden = !(sel && sel.value === 'custom');
+  const num = $('planetAspect'), range = $('planetAspectRange');
+  if (!num || !range) return;
+  const a = clamp(parseFloat(num.value) || 1, PLANET_ASPECT_MIN, PLANET_ASPECT_MAX);
+  range.value = String(Math.round(planetAspectToSlider(a)));
 }
 function initPlanetUI() {
   state.planetFree = false;
@@ -5422,8 +6443,21 @@ function initPlanetUI() {
   state.planetEditorOpen = false;
   state.planetCam = readPlanetCam();
   syncPlanetAspectUI();
-  const aspSel = $('planetAspect');
-  if (aspSel) aspSel.addEventListener('change', () => { syncPlanetAspectUI(); if (state.tab === 'planet') { markDirty(); schedulePlanetPreview(); } });
+  const aspRange = $('planetAspectRange'), aspNum = $('planetAspect');
+  if (aspRange) aspRange.addEventListener('input', () => {
+    planetAspectApply(planetAspectFromSlider((parseFloat(aspRange.value) || 0) / 1000), false);
+  });
+  if (aspNum) {
+    aspNum.addEventListener('input', () => {
+      const a = parseFloat(aspNum.value);
+      if (isFinite(a)) planetAspectApply(a, true);
+    });
+    aspNum.addEventListener('change', () => {
+      planetAspectApply(parseFloat(aspNum.value) || 1, false);
+    });
+  }
+  const fitBtn = $('planetAspectFit');
+  if (fitBtn) fitBtn.onclick = fitPlanetAspectToStage;
   const panel = $('panel-planet');
   if (panel && !panel.__fvHome) panel.__fvHome = { parent: panel.parentNode, next: panel.nextSibling };
   const a = $('planetModeParam'), b = $('planetModeFree');
@@ -5774,7 +6808,7 @@ function drawInvPreview() {
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.clearRect(0, 0, f.cw, f.ch);
   const shape = invSourceShape(P);
-  g.fillStyle = '#000'; g.fillRect(0, 0, f.cw, f.ch);
+  g.fillStyle = '#1a1e21'; g.fillRect(0, 0, f.cw, f.ch);
   g.beginPath(); invShapePath(g, shape, f.ox, f.oy, f.w, f.h);
   g.fillStyle = cssVar('--card', '#fff'); g.fill();
   if (state.sourceCanvas) {
@@ -5786,7 +6820,8 @@ function drawInvPreview() {
   g.beginPath();
   g.rect(0, 0, f.cw, f.ch);
   invShapePath(g, shape, f.ox, f.oy, f.w, f.h);
-  g.fillStyle = 'rgba(0,0,0,0.78)';
+  g.globalCompositeOperation = 'multiply';
+  g.fillStyle = 'rgba(0,0,0,0.5)';
   g.fill('evenodd');
   g.restore();
   g.beginPath(); invShapePath(g, shape, f.ox, f.oy, f.w, f.h);
@@ -5868,7 +6903,222 @@ function initInvPreviewDrag() {
     if (!state.loaded) { setStatus('请先载入一张源影像。', true); return; }
     render({});
   });
+  initInvProjUI();
 }
+function invProjGroupLabel(label) {
+  if (window.__PPROJ_LANG !== 'en') return label;
+  return ({
+    '圆柱': 'Cylindrical',
+    '伪圆柱 / 折衷': 'Pseudocylindrical / Compromise',
+    '多圆锥': 'Polyconic',
+    '方位 / 极坐标': 'Azimuthal / Polar'
+  })[label] || label;
+}
+const PROJ_CARD_THUMB = {
+  hemProj: { ortho:'d3:Orthographic', lambert:'d3:AzimuthalEqualArea', stereo:'d3:Stereographic', azimuthal:'d3:AzimuthalEquidistant', lambertEqu:'d3:AzimuthalEqualArea', aziEqu:'d3:AzimuthalEquidistant' },
+  regProj: { albers:'d3:Albers', lambertConic:'d3:ConicEqualArea', obliqueAzi:'d3:AzimuthalEqualArea', bonne:'d3:Bonne' },
+  planetProj: { persp:'planet:persp', ortho:'planet:ortho' }
+};
+const PROJ_SELECT_META = {
+  invSource: { zh:'选择原图投影', en:'Choose Source Projection' },
+  invTarget: { zh:'选择目标投影', en:'Choose Target Projection' },
+  hemProj: { zh:'选择半球投影', en:'Choose Hemisphere Projection' },
+  regProj: { zh:'选择区域投影', en:'Choose Region Projection' },
+  planetProj: { zh:'选择成像方式', en:'Choose Imaging Mode' }
+};
+function projThumbKey(selectId, value) {
+  if (selectId === 'invSource' && value === 'orthoCenter') return 'd3:Orthographic';
+  const map = PROJ_CARD_THUMB[selectId];
+  return (map && map[value]) || value;
+}
+function drawPlanetModeThumb(cv, mode) {
+  if (!cv || typeof paintPlanetSchematic !== 'function') return;
+  const sel = $('planetProj');
+  if (!sel) return;
+  const old = sel.value;
+  const tmp = document.createElement('canvas');
+  try {
+    sel.value = mode;
+    paintPlanetSchematic(tmp, 192, true);
+  } catch (e) {
+    tmp.width = 192; tmp.height = 108;
+  } finally {
+    sel.value = old;
+  }
+  const g = cv.getContext('2d');
+  const cw = cv.width, ch = cv.height;
+  g.clearRect(0, 0, cw, ch);
+  if (!tmp.width || !tmp.height) return;
+  const k = Math.min(cw / tmp.width, ch / tmp.height);
+  const dw = tmp.width * k, dh = tmp.height * k;
+  g.imageSmoothingEnabled = true;
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(tmp, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+}
+function drawProjSelectThumb(cv, selectId, value) {
+  if (!cv) return;
+  const key = projThumbKey(selectId, value);
+  try {
+    if (key.indexOf('planet:') === 0) drawPlanetModeThumb(cv, key.slice(7));
+    else if (typeof window.__drawProjThumb === 'function') window.__drawProjThumb(cv, key);
+  } catch (e) {}
+}
+function syncProjSelectUI(selectId) {
+  const sel = $(selectId);
+  if (!sel) return;
+  const opt = sel.selectedOptions && sel.selectedOptions[0];
+  const name = $(selectId + 'Name'), thumb = $(selectId + 'Thumb');
+  if (name) name.textContent = opt ? opt.textContent : sel.value;
+  if (thumb) drawProjSelectThumb(thumb, selectId, sel.value);
+}
+function syncProjSelectCards() {
+  syncProjSelectUI('hemProj');
+  syncProjSelectUI('regProj');
+  syncProjSelectUI('planetProj');
+}
+function syncInvProjUI() {
+  const s = $('invSource'), t = $('invTarget');
+  if (!s || !t) return;
+  const so = s.selectedOptions && s.selectedOptions[0];
+  const to = t.selectedOptions && t.selectedOptions[0];
+  const sn = $('invSourceName'), tn = $('invTargetName');
+  if (sn) sn.textContent = so ? so.textContent : s.value;
+  if (tn) tn.textContent = to ? to.textContent : t.value;
+  const si = $('invSourceThumb'), ti = $('invTargetThumb');
+  if (si) drawProjSelectThumb(si, 'invSource', s.value);
+  if (ti) drawProjSelectThumb(ti, 'invTarget', t.value);
+  syncProjSelectCards();
+}
+function closeInvProjPicker() {
+  const m = $('invProjPicker');
+  if (m) m.hidden = true;
+}
+let invProjPickerAt = 0;
+let invProjPickerSelect = '';
+let invProjPickerThumbRaf = 0;
+function queueProjPickerThumbs() {
+  const body = $('invProjPickerBody'), modal = $('invProjPicker');
+  if (!body || !modal) return;
+  const list = [...body.querySelectorAll('canvas[data-thumb-key]')];
+  let i = 0;
+  function run() {
+    if (modal.hidden) { invProjPickerThumbRaf = 0; return; }
+    const t0 = performance.now();
+    let n = 0;
+    while (i < list.length && n < 2 && performance.now() - t0 < 8) {
+      const cv = list[i++];
+      const key = cv.dataset.thumbKey || '';
+      try {
+        if (key.indexOf('planet:') === 0) drawPlanetModeThumb(cv, key.slice(7));
+        else if (typeof window.__drawProjThumb === 'function') window.__drawProjThumb(cv, key);
+      } catch (e) {}
+      n++;
+    }
+    if (i < list.length) invProjPickerThumbRaf = requestAnimationFrame(run);
+    else invProjPickerThumbRaf = 0;
+  }
+  if (invProjPickerThumbRaf) cancelAnimationFrame(invProjPickerThumbRaf);
+  invProjPickerThumbRaf = requestAnimationFrame(run);
+}
+function openInvProjPicker(kind) {
+  const selectId = kind === 'source' ? 'invSource' : kind === 'target' ? 'invTarget' : kind;
+  const sel = $(selectId);
+  const body = $('invProjPickerBody');
+  const modal = $('invProjPicker');
+  if (!sel || !body || !modal) return;
+  invProjPickerSelect = selectId;
+  const en = window.__PPROJ_LANG === 'en';
+  const meta = PROJ_SELECT_META[selectId];
+  const title = $('invProjPickerTitle');
+  if (title && meta) title.textContent = en ? meta.en : meta.zh;
+  body.innerHTML = '';
+  const addSection = (label, opts) => {
+    if (!opts || !opts.length) return;
+    const sec = document.createElement('section');
+    sec.className = 'picker-sec';
+    if (label) {
+      const h4 = document.createElement('h4');
+      h4.textContent = label;
+      sec.appendChild(h4);
+    }
+    const grid = document.createElement('div');
+    grid.className = 'picker-grid';
+    opts.forEach((opt) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'picker-item inv-opt';
+      btn.dataset.k = opt.value;
+      const cv = document.createElement('canvas');
+      cv.className = 'proj-thumb';
+      cv.width = 192; cv.height = 108;
+      cv.dataset.thumbKey = projThumbKey(selectId, opt.value);
+      cv.setAttribute('aria-hidden', 'true');
+      const span = document.createElement('span');
+      span.className = 'inv-opt-name';
+      span.textContent = opt.textContent;
+      btn.appendChild(cv); btn.appendChild(span);
+      if (opt.value === sel.value) btn.classList.add('on');
+      btn.addEventListener('click', () => {
+        if (performance.now() - invProjPickerAt < 250) return;
+        sel.value = btn.dataset.k;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+        if (selectId === 'invSource' || selectId === 'invTarget') syncInvProjUI();
+        else syncProjSelectUI(selectId);
+        closeInvProjPicker();
+      });
+      grid.appendChild(btn);
+    });
+    sec.appendChild(grid);
+    body.appendChild(sec);
+  };
+  const groups = sel.querySelectorAll('optgroup');
+  if (groups.length) {
+    groups.forEach((g) => addSection(invProjGroupLabel(g.label), g.querySelectorAll('option')));
+  } else {
+    addSection('', sel.querySelectorAll('option'));
+  }
+  modal.hidden = false;
+  invProjPickerAt = performance.now();
+  queueProjPickerThumbs();
+  const active = body.querySelector('.picker-item.on');
+  if (active) requestAnimationFrame(() => { try { active.scrollIntoView({ block: 'nearest' }); } catch (e) {} });
+}
+function initProjSelectUI() {
+  ['hemProj','regProj','planetProj'].forEach((id) => {
+    const btn = $(id + 'Btn'), sel = $(id);
+    if (btn && !btn.__projCardBound) {
+      btn.__projCardBound = true;
+      btn.addEventListener('click', () => openInvProjPicker(id));
+    }
+    if (sel && !sel.__projCardBound) {
+      sel.__projCardBound = true;
+      sel.addEventListener('change', () => syncProjSelectUI(id));
+    }
+    syncProjSelectUI(id);
+  });
+}
+function initInvProjUI() {
+  const srcBtn = $('invSourceBtn'), tgtBtn = $('invTargetBtn');
+  const modal = $('invProjPicker');
+  if (!srcBtn || !tgtBtn || !modal || modal.__bound) { syncInvProjUI(); return; }
+  modal.__bound = true;
+  srcBtn.addEventListener('click', () => openInvProjPicker('invSource'));
+  tgtBtn.addEventListener('click', () => openInvProjPicker('invTarget'));
+  const closeBtn = $('invProjPickerClose');
+  if (closeBtn) closeBtn.addEventListener('click', () => { if (performance.now() - invProjPickerAt >= 250) closeInvProjPicker(); });
+  modal.addEventListener('click', (e) => {
+    if (performance.now() - invProjPickerAt >= 250 && e.target === modal) closeInvProjPicker();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInvProjPicker(); });
+  ['invSource','invTarget'].forEach((id) => {
+    const el = $(id);
+    if (el) el.addEventListener('change', syncInvProjUI);
+  });
+  initProjSelectUI();
+  syncInvProjUI();
+}
+window.__syncInvProjUI = syncInvProjUI;
+window.__syncProjSelectUI = syncProjSelectCards;
 function syncInvLatUI() {
   const key = ($('invSource') && $('invSource').value) || '';
   const tkey = ($('invTarget') && $('invTarget').value) || '';
@@ -6088,7 +7338,7 @@ function initUI() {
 
   /* 数值/滑块同步 */
   ['projLon','eqLat','eqLon','eqSpin','eqALat','eqALon','eqBLat','eqBLon',
-   'hemLon','hemLat','gridWidth','specialWidth','regZoom','regOffX','regOffY',
+   'hemLon','hemLat','gridLonWidth','gridLatWidth','eqWidth','tropWidth','polarWidth','regZoom','regOffX','regOffY',
    'planetLon','planetLat','planetZ','planetTilt','planetRoll','planetHeading','planetFov',
    'invLatLimit','invLon0','invZoom','invOffX','invOffY','invMercRatioSrc','invMercRatioTgt','invOrthoLon','invOrthoLat'].forEach(bindSync);
   (function bindInv() {
@@ -6112,9 +7362,14 @@ function initUI() {
     });
     syncInvLatUI();
     initInvPreviewDrag();
+    initInvProjUI();
     scheduleInvPreview();
   })();
   initPlanetUI();
+  ['eqLat','eqLatRange','eqLon','eqLonRange'].forEach(id => {
+    const el = $(id);
+    if (el) el.addEventListener('input', drawEqPoleCanvas);
+  });
   ['axisTilt','regLon','regLat','regStdLat1','regStdLat2','customWidth','regAspectCustom','invMercRatioSrc','invMercRatioTgt'].forEach(id => {
     const el = $(id);
     if (!el) return;
@@ -6174,7 +7429,7 @@ function initUI() {
     markDirty();
   });
   $('polyPole').addEventListener('change', markDirty);
-  ['hemProj','regProj','gridDash','specialDash','labelPos','quality','interpMode'].forEach(id => {
+  ['hemProj','regProj','lonDash','latDash','eqDash','tropDash','polarDash','labelPos','quality','interpMode'].forEach(id => {
     $(id).addEventListener('change', () => {
       if (id === 'interpMode') SAMPLE_MODE = $('interpMode').value || 'bilinear';
       if (id === 'quality' || id === 'interpMode') syncActionLabels();
@@ -6206,58 +7461,29 @@ function initUI() {
   });
 
   /* 颜色 */
-  $('btnGridColor').onclick = () => openPicker('grid');
+  $('btnGridLonColor').onclick = () => openPicker('gridLon');
+  $('btnGridLatColor').onclick = () => openPicker('gridLat');
   $('btnEqColor').onclick = () => openPicker('eq');
   $('btnTropColor').onclick = () => openPicker('trop');
   $('btnPolarColor').onclick = () => openPicker('polar');
   $('btnLabelColor').onclick = () => openPicker('label');
   $('btnBgColor').onclick = () => openPicker('bg');
-  ['sliderHue','sliderSat','sliderLight','sliderAlpha'].forEach(id => $(id).addEventListener('input', updatePickerPreview));
-  ['numHue','numSat','numLight','numAlpha'].forEach(id => {
-    $(id).addEventListener('change', () => {
-      let v = +$(id).value;
-      if (!isFinite(v)) v = 0;
-      v = clamp(v, id === 'numLight' ? -255 : 0, 255);
-      if (id === 'numSat') v = clamp(v, 0, 255);
-      $(id).value = v;
-      $('slider' + id.replace('num','')).value = v;
-      updatePickerPreview();
-    });
+  $('lonStyleBtn').onclick = () => openLineStylePicker('lon');
+  $('latStyleBtn').onclick = () => openLineStylePicker('lat');
+  $('eqStyleBtn').onclick = () => openLineStylePicker('eq');
+  $('tropStyleBtn').onclick = () => openLineStylePicker('trop');
+  $('polarStyleBtn').onclick = () => openLineStylePicker('polar');
+  ['gridLonWidth','gridLatWidth','eqWidth','tropWidth','polarWidth'].forEach(id => {
+    const el = $(id);
+    if (!el) return;
+    ['input', 'change'].forEach(ev => el.addEventListener(ev, () => syncLineStyleUI()));
   });
-  const presets = [
-    { h: 0, s: 0, l: 255, a: 255 }, { h: 0, s: 0, l: -255, a: 255 },
-    { h: 21, s: 117, l: -43, a: 255 }, { h: 208, s: 72, l: -59, a: 255 },
-    { h: 205, s: 68, l: -199, a: 255 }, { h: 33, s: 140, l: -30, a: 255 },
-    { h: 95, s: 120, l: -40, a: 255 }, { h: 115, s: 135, l: -45, a: 255 },
-    { h: 145, s: 170, l: -10, a: 255 }, { h: 185, s: 110, l: -35, a: 255 },
-    { h: 0, s: 150, l: -35, a: 255 }, { h: 30, s: 60, l: 55, a: 255 }
-  ];
-  const pc = $('presetColors');
-  pc.innerHTML = '';
-  presets.forEach(p => {
-    const d = document.createElement('div');
-    d.className = 'preset-color';
-    d.style.background = getRgba(p);
-    d.onclick = () => {
-      $('sliderHue').value = p.h;
-      $('sliderSat').value = p.s;
-      $('sliderLight').value = p.l;
-      $('sliderAlpha').value = p.a;
-      updatePickerPreview();
-    };
-    pc.appendChild(d);
+  ['lonDash','latDash','eqDash','tropDash','polarDash'].forEach(id => {
+    const el = $(id);
+    if (el) el.addEventListener('change', () => syncLineStyleUI());
   });
-  $('btnPickerCancel').onclick = () => $('pickerModal').classList.remove('on');
-  $('btnPickerOk').onclick = () => {
-    if (!currentPickerKey) return;
-    state.colors[currentPickerKey] = { h: +$('sliderHue').value, s: +$('sliderSat').value, l: +$('sliderLight').value, a: +$('sliderAlpha').value };
-    updateColorBtns();
-    $('pickerModal').classList.remove('on');
-    markDirty();
-  };
-  $('pickerModal').addEventListener('click', e => {
-    if (e.target === $('pickerModal')) $('pickerModal').classList.remove('on');
-  });
+  syncLineStyleUI();
+  initColorPickerUI();
 
   /* 尺寸 / 画质 */
   document.querySelectorAll('.sizeBtn').forEach(btn => {
@@ -6316,6 +7542,7 @@ function initUI() {
     $('eqModeB_Btn').className = 'btn btn-outline';
     $('eqModeA').style.display = 'block';
     $('eqModeB').style.display = 'none';
+    drawEqPoleCanvas();
     markDirty();
   };
   $('eqModeB_Btn').onclick = () => {
@@ -6330,12 +7557,14 @@ function initUI() {
     $(id).addEventListener('change', () => requestAnimationFrame(drawPickCanvas));
   });
   initPickCanvas();
+  initEqPoleCanvas();
   window.addEventListener('resize', () => {
     clearTimeout(initUI._rz);
     initUI._rz = setTimeout(() => {
       syncLayout(true);
       drawSourcePreview();
       if (state.tab === 'equator' && $('eqModeB_Btn').classList.contains('btn-primary')) drawPickCanvas();
+      if (state.tab === 'equator' && $('eqModeA_Btn').classList.contains('btn-primary')) drawEqPoleCanvas();
     }, 120);
   });
 
@@ -6387,6 +7616,10 @@ function initUI() {
   updateColorBtns();
   syncProjectionUI();
   syncContextBand();
+  initCustomSelects();
+  initLabelSideUI();
+  initLinePrefs();
+  initNumberSteps();
   syncLayout();
   initGridSelects();
   syncGridSelects();
@@ -6489,6 +7722,16 @@ initUI();
       <button type="button" class="picker-close" id="projPickerClose">关闭</button>
     </div>
     <div class="picker-body" id="projPickerBody"></div>
+  </div>
+</div>
+
+<div class="picker" id="invProjPicker" hidden>
+  <div class="picker-panel inv-proj-picker-panel">
+    <div class="picker-head">
+      <b id="invProjPickerTitle">选择投影</b><span class="sp"></span>
+      <button type="button" class="picker-close" id="invProjPickerClose">关闭</button>
+    </div>
+    <div class="picker-body inv-proj-options" id="invProjPickerBody"></div>
   </div>
 </div>
 
@@ -6637,10 +7880,11 @@ initUI();
     return PROJ_LIST[key] || null;
   }
   function projVisible(P, dd, phi) {
+    dd = ((dd + PI) % (2 * PI) + 2 * PI) % (2 * PI) - PI;
     let q = null;
     try { q = P.fwd(dd, phi); } catch (e) { return null; }
     if (!q || !isFinite(q[0]) || !isFinite(q[1])) return null;
-    if (P.inv) {
+    if (P.inv && !P.isPoly) {
       let r = null;
       try { r = P.inv(q[0], q[1]); } catch (e) { return null; }
       if (!r || !isFinite(r[0]) || !isFinite(r[1])) return null;
@@ -6648,6 +7892,20 @@ initUI();
       if (Math.abs(ddl) > 0.03 || Math.abs(r[1] - phi) > 0.03) return null;
     }
     return q;
+  }
+  let THUMB_COLORS = null;
+  function thumbColors() {
+    if (THUMB_COLORS) return THUMB_COLORS;
+    const cs = getComputedStyle(document.body);
+    const get = (name, fallback) => cs.getPropertyValue(name).trim() || fallback;
+    THUMB_COLORS = {
+      card: get('--card', '#fff'),
+      blue: get('--blue', '#8DA9C4'),
+      sub: get('--sub', '#5F6E79'),
+      line2: get('--line2', '#D3CFC4'),
+      accent: get('--accent', '#D88A62')
+    };
+    return THUMB_COLORS;
   }
   const LAND_MASK = (function () {
     try {
@@ -6693,10 +7951,11 @@ initUI();
     ctx.restore();
     return true;
   }
-  function drawPickerThumb(cv, P) {
+  function drawPickerThumb(cv, P, overlay) {
     if (!P) return;
     const w = cv.width, h = cv.height;
     const ctx = cv.getContext('2d');
+    const TC = thumbColors();
     ctx.clearRect(0, 0, w, h);
     const xMax = +P.xMax, yMax = +P.yMax;
     if (!(xMax > 0) || !(yMax > 0)) return;
@@ -6724,7 +7983,7 @@ initUI();
     };
     ctx.save();
     path(); ctx.clip();
-    ctx.fillStyle = cssVar('--card', '#fff');
+    ctx.fillStyle = TC.card;
     ctx.fillRect(0, 0, w, h);
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     const linePath = (pairs, field) => {
@@ -6760,7 +8019,7 @@ initUI();
           ctx.closePath();
         }
       }
-      ctx.fillStyle = cssVar('--blue', '#8DA9C4');
+      ctx.fillStyle = TC.blue;
       ctx.globalAlpha = 0.72;
       ctx.fill('evenodd');
       ctx.globalAlpha = 1;
@@ -6780,7 +8039,7 @@ initUI();
       for (let lon = -180; lon <= 180; lon += 3) pts.push([lon, lat]);
       linePath(pts);
     }
-    ctx.strokeStyle = cssVar('--sub', '#5F6E79');
+    ctx.strokeStyle = TC.sub;
     ctx.lineWidth = Math.max(2.5, w / 78);
     ctx.globalAlpha = 0.52;
     ctx.stroke();
@@ -6788,10 +8047,13 @@ initUI();
     ctx.restore();
     ctx.save();
     path();
-    ctx.strokeStyle = cssVar('--line2', '#D3CFC4');
+    ctx.strokeStyle = TC.line2;
     ctx.lineWidth = Math.max(1.1, w / 140);
     ctx.stroke();
     ctx.restore();
+    if (typeof overlay === 'function') {
+      try { overlay(ctx, toPx, P, cm); } catch (e) {}
+    }
   }
 
   function build() {
@@ -6832,6 +8094,7 @@ initUI();
         const cv = document.createElement('canvas');
         cv.className = 'proj-thumb';
         cv.width = 192; cv.height = 108;
+        cv.dataset.thumb = '0';
         cv.setAttribute('aria-hidden', 'true');
         const tp = document.createElement('div');
         tp.className = 'proj-text';
@@ -6844,7 +8107,6 @@ initUI();
         tp.appendChild(tt); tp.appendChild(sub);
         card.appendChild(cv); card.appendChild(tp);
         grid.appendChild(card);
-        try { drawPickerThumb(cv, projByKey(k)); } catch (e) {}
       });
       sec.appendChild(grid);
       body.appendChild(sec);
@@ -6853,6 +8115,7 @@ initUI();
     count.textContent = total + (window.__PPROJ_LANG === 'en' ? ' projections' : ' 种');
     body.querySelectorAll('.picker-item').forEach((b) => {
       b.addEventListener('click', () => {
+        if (performance.now() - openedAt < 300) return;
         sel.value = b.dataset.k;
         sel.dispatchEvent(new Event('change'));
         syncBtn();
@@ -6866,6 +8129,8 @@ initUI();
     const isEn = window.__PPROJ_LANG === 'en';
     name.textContent = isEn ? enOf(k) : labelOf(k);
     catEl.textContent = isEn ? (EN_CAT[catOf(k)] || 'Other') : LABEL[catOf(k)];
+    const th = document.getElementById('projPickThumb');
+    if (th) { try { drawProjThumb(th, k); } catch (e) {} }
     body.querySelectorAll('.picker-item').forEach((b) => {
       b.classList.toggle('on', b.dataset.k === k);
     });
@@ -6876,39 +8141,105 @@ initUI();
     if (!built) { syncBtn(); return; }
     body.querySelectorAll('.picker-sec').forEach((sec) => {
       const h4 = sec.querySelector('h4');
-      if (h4) h4.textContent = (isEn ? EN_CAT[sec.dataset.cat] : LABEL[sec.dataset.cat]) + ' · ' + sec.dataset.count;
+      if (!h4) return;
+      h4.textContent = (isEn ? EN_CAT[sec.dataset.cat] : LABEL[sec.dataset.cat]) + ' · ' + sec.dataset.count;
     });
     let total = 0;
     body.querySelectorAll('.picker-sec').forEach((sec) => { total += parseInt(sec.dataset.count || '0', 10) || 0; });
     count.textContent = total + (isEn ? ' projections' : ' 种');
     syncBtn();
   }
+  function drawProjThumb(canvas, key) {
+    if (!canvas) return;
+    const k = key === 'orthoCenter' ? 'd3:Orthographic' : key;
+    const P = projByKey(k);
+    if (!P) { const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
+    drawPickerThumb(canvas, P);
+  }
+  window.__drawProjThumb = drawProjThumb;
+  window.__resetProjThumbColors = function () { THUMB_COLORS = null; };
   window.__projEnOf = enOf;
   window.__syncProjPicker = syncBtn;
   window.__syncProjPickerLanguage = syncLanguageUI;
 
-  let built = false, builtDark = false;
+  let built = false, builtDark = false, building = false;
+  let openedAt = 0;
+  let thumbObserver = null;
+  function paintCard(card) {
+    const cv = card && card.querySelector('canvas');
+    if (!cv) return;
+    try { drawPickerThumb(cv, projByKey(card.dataset.k)); } catch (e) {}
+    cv.dataset.thumb = '1';
+  }
+  function armThumbs() {
+    if (thumbObserver) { thumbObserver.disconnect(); thumbObserver = null; }
+    const pending = [];
+    body.querySelectorAll('.picker-item').forEach((card) => {
+      const cv = card.querySelector('canvas');
+      if (cv && cv.dataset.thumb !== '1') pending.push(card);
+    });
+    if (!pending.length) return;
+    if (!('IntersectionObserver' in window)) {
+      pending.forEach(paintCard);
+      return;
+    }
+    thumbObserver = new IntersectionObserver((entries) => {
+      if (modal.hidden) return;
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const card = entry.target;
+        thumbObserver.unobserve(card);
+        paintCard(card);
+      });
+    }, { root: body, rootMargin: '120px 0px' });
+    pending.forEach((card) => thumbObserver.observe(card));
+  }
   function open() {
     const dark = document.body.classList.contains('dark');
-    if (!built) { build(); built = true; builtDark = dark; }
-    else if (dark !== builtDark) {
-      body.querySelectorAll('.picker-item').forEach((b) => {
-        try { drawPickerThumb(b.querySelector('canvas'), projByKey(b.dataset.k)); } catch (e) {}
+    modal.hidden = false;
+    openedAt = performance.now();
+    if (!built) {
+      if (building) return;
+      building = true;
+      body.innerHTML = '<div class="picker-loading">' + (window.__PPROJ_LANG === 'en' ? 'Loading projections…' : '正在载入投影…') + '</div>';
+      requestAnimationFrame(() => {
+        building = false;
+        build();
+        built = true;
+        builtDark = dark;
+        syncBtn();
+        armThumbs();
       });
+      return;
+    }
+    if (dark !== builtDark) {
       builtDark = dark;
+      THUMB_COLORS = null;
+      body.querySelectorAll('.picker-item canvas').forEach((cv) => { cv.dataset.thumb = '0'; });
     }
     syncBtn();
-    modal.hidden = false;
+    armThumbs();
   }
-  function close() { modal.hidden = true; }
+  function close() {
+    modal.hidden = true;
+    if (thumbObserver) { thumbObserver.disconnect(); thumbObserver = null; }
+  }
 
   btn.addEventListener('click', open);
-  document.getElementById('projPickerClose').addEventListener('click', close);
-  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  document.getElementById('projPickerClose').addEventListener('click', () => {
+    if (performance.now() - openedAt < 300) return;
+    close();
+  });
+  modal.addEventListener('click', (e) => {
+    if (performance.now() - openedAt < 300) return;
+    if (e.target === modal) close();
+  });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   sel.addEventListener('change', syncBtn);
 
   syncBtn();
+  try { if (typeof initInvProjUI === 'function') initInvProjUI(); } catch (e) {}
+  try { if (typeof window.__syncInvProjUI === 'function') window.__syncInvProjUI(); } catch (e) {}
 })();
 
 </script>
@@ -6975,13 +8306,37 @@ initUI();
   "常规虚线": "Dashed",
   "短虚线": "Short dash",
   "点线": "Dotted",
+  "点划线": "Dash-dot",
+  "经线样式": "Longitude style",
+  "纬线样式": "Latitude style",
+  "经线颜色": "Longitude color",
+  "纬线颜色": "Latitude color",
+  "预设色": "Presets",
+  "彩虹 · 浅到深": "Rainbow · light to dark",
+  "选择线条样式": "Choose line style",
+  "线条样式": "Line style",
+  "选择经线线型": "Choose longitude line style",
+  "选择纬线线型": "Choose latitude line style",
+  "选择特殊纬线线型": "Choose special latitude line style",
   "透明": "Transparent",
   "不透明": "Opaque",
   "线型与粗细应用于下方赤道 / 回归线 / 极圈": "Line style and width apply to Equator / Tropics / Polar Circles below",
   "仅完整图像；经纬线透明蒙版始终透明。": "Full image only; the graticule-only mask is always transparent.",
   "字号按画布短边自适应；注记与边界保留间距。": "Label size adapts to the short edge; labels keep clear of the frame.",
   "注记字号按短边自适应；图内 / 图外可选，并与边界保持间距。": "Label size adapts to the short edge; labels can be inside or outside with frame clearance.",
-  "滚动选择；选“不绘制”隐藏该方向。": "Scroll to select; choose “Off” to hide that direction.",
+  "选择间隔；选“不绘制”隐藏该方向。": "Choose the interval; select “Off” to hide that direction.",
+  "选择间隔；颜色、线型、粗细可分别设置。": "Choose intervals; color, line style, and thickness are set separately.",
+  "选择后立即应用到当前线条；实线、虚线、点线与点划线均按当前粗细显示。": "Applies immediately to the current line; solid, dashed, dotted, and dash-dot all follow the current thickness.",
+  "粗": "W",
+  "减小": "Decrease",
+  "增大": "Increase",
+  "每个线条可独立设置颜色、线型和粗细。": "Each line has its own color, line style, and thickness.",
+  "赤道颜色": "Equator color",
+  "回归线颜色": "Tropics color",
+  "极圈颜色": "Polar circles color",
+  "选择赤道线型": "Choose Equator line style",
+  "选择回归线线型": "Choose Tropics line style",
+  "选择极圈线型": "Choose Polar Circles line style",
   "滑动选择；选“不绘制”隐藏该方向。": "Scroll to select; choose “Off” to hide that direction.",
   "输出尺寸": "Output Size",
   "原始像素": "Original",
@@ -7091,6 +8446,9 @@ initUI();
   "中央经线": "Center Lon",
   "注记在图外": "Labels Outside",
   "注记在图内": "Labels Inside",
+  "注记位置": "Label position",
+  "图外": "Outside",
+  "图内": "Inside",
   "载入影像": "Load Image",
   "示例影像 · 地形 · 海深": "Sample · Terrain · Bathymetry",
   "地形与海底地形": "Terrain and Bathymetry",
@@ -7139,6 +8497,8 @@ initUI();
   "视场角": "FOV",
   "画面比例": "Aspect",
   "宽 / 高": "W / H",
+  "适配屏幕": "Fit to Screen",
+  "按当前预览区比例": "Match current preview area",
   "高 / 宽": "H / W",
   "新北极纬度": "Pole Lat",
   "新北极经度": "Pole Lon",
@@ -7150,6 +8510,7 @@ initUI();
   "点 B 纬度": "Point B Latitude",
   "点 B 经度": "Point B Longitude",
   "默认新北极位于 0°, 90°E，原 0° 经线成为新赤道；绕轴旋转在下方“投影参数”中调整。": "Default new north pole is at 0°, 90°E; the original 0° meridian becomes the new equator. Adjust axial rotation under “Projection Parameters”.",
+  "拖动地图上的红点定义新北极。": "Drag the red dot on the map to define the new north pole.",
   "拖动 A / B 定义新赤道；重合或对跖无效。": "Drag A / B to define the new equator; coincident or antipodal points are invalid.",
   "双半球并列（右球为左球对跖点）": "Dual Hemispheres (right = antipodal)",
   "双半球并列（右球为对跖半球）": "Dual Hemispheres (right = antipodal)",
@@ -7168,6 +8529,14 @@ initUI();
   "正射半球 · 自定义中心": "Orthographic Hemisphere · Custom Center",
   "输入投影": "Input Projection",
   "输出投影": "Output Projection",
+  "原图投影": "Source Projection",
+  "目标投影": "Target Projection",
+  "选择原图投影": "Choose Source Projection",
+  "选择目标投影": "Choose Target Projection",
+  "选择投影": "Choose Projection",
+  "选择半球投影": "Choose Hemisphere Projection",
+  "选择区域投影": "Choose Region Projection",
+  "选择成像方式": "Choose Imaging Mode",
   "输入比例": "In Aspect",
   "输出比例": "Out Aspect",
   "方位与极坐标：正射半球中心纬度设为 +90° 或 −90° 即为极点；Stereographic 等为常用方位投影。": "Azimuthal/polar: setting the orthographic hemisphere center latitude to +90° or −90° gives a polar view; Stereographic is a common azimuthal projection.",
@@ -7301,7 +8670,7 @@ initUI();
   "画布不再保留 6px 透明边距；局部范围会裁到所选范围。图外注记需要留白，请改用图内注记或关闭紧贴。": "The 6 px transparent margin is removed; a partial input extent is cropped to the selected extent. Outside labels need padding: use inside labels or turn Tight off.",
   "高度按投影自动计算；自定义设置整幅投影宽度。局部范围紧贴裁切后实际画布会小于整幅；若源图本身是局部图块，保持像素密度时整幅宽度 ≈ 图块宽度 × 360 / 经度跨度。": "Height follows the projection; Custom sets the full-projection width. With a partial tight crop the actual canvas is smaller. If the source itself is a tile, to keep pixel density set the full width ≈ tile width × 360 / longitude span."
 };
-  const ABOUT_EN = "<ul>\n<li>The source image is interpreted as an <b>Equirectangular</b> map; the default input extent is global −180°→180°, 90°→−90°. Set a local latitude/longitude extent under “Input Extent” to use a tile; non-default aspect ratios are stretched to that extent. Inverse transform always uses the full source image.</li>\n<li>Tight to projection is on by default: the 6 px transparent margin is gone, and a partial extent is rendered cropped to its projected bounding box. Turn it off to keep the full projection canvas; outside labels need their margin.</li>\n<li>Default: <b>Equal Earth</b> + <b>white dotted 30° graticule</b>; the frame is a 1 px solid line.</li>\n<li>The polyconic series share the “circular latitude arcs + longitude convergence” model; <code>computePolyBounds()</code> scans true <code>xMax / yMax</code> at equator and poles.</li>\n<li>Raster, graticule, labels and edge antialiasing share the same <code>mapPt / sampleNorm</code> mapping.</li>\n<li>Label size adapts to the short edge; inside/outside placement with boundary clearance.</li>\n<li>Equator / tropics / polar circles have independent line styles and widths; tropics are fixed at 23.44°. Background may be transparent or opaque.</li>\n<li>Dual hemispheres: right globe is the antipodal hemisphere. Regional view and Orbital Globe support custom aspect ratio.</li>\n<li>Rendering is chunked to yield the main thread; resampling quality: original pixels / standard 4× edge AA / fine 2× supersampling.</li>\n<li>Interpolation: nearest, bilinear, bicubic, Lanczos 3; nearest preserves original colors and hard edges.</li>\n<li>Export either the full image or a graticule-only transparent mask; opening the export panel draws the required content automatically.</li>\n</ul>";
+  const ABOUT_EN = "<ul>\n<li>The source image is interpreted as an <b>Equirectangular</b> map; the default input extent is global −180°→180°, 90°→−90°. Set a local latitude/longitude extent under “Input Extent” to use a tile; non-default aspect ratios are stretched to that extent. Inverse transform always uses the full source image.</li>\n<li>Tight to projection is on by default: the 6 px transparent margin is gone, and a partial extent is rendered cropped to its projected bounding box. Turn it off to keep the full projection canvas; outside labels need their margin.</li>\n<li>Default: <b>Equal Earth</b> + <b>white dotted 30° graticule</b>; the frame is a 1 px solid line.</li>\n<li>The polyconic series share the “circular latitude arcs + longitude convergence” model; <code>computePolyBounds()</code> scans true <code>xMax / yMax</code> at equator and poles.</li>\n<li>Raster, graticule, labels and edge antialiasing share the same <code>mapPt / sampleNorm</code> mapping.</li>\n<li>Label size adapts to the short edge; inside/outside placement with boundary clearance.</li>\n<li>Meridians, parallels, equator, tropics and polar circles each have independent color, line style and thickness; tropics are fixed at 23.44°. Background may be transparent or opaque.</li>\n<li>Dual hemispheres: right globe is the antipodal hemisphere. Regional view and Orbital Globe support custom aspect ratio.</li>\n<li>Rendering is chunked to yield the main thread; resampling quality: original pixels / standard 4× edge AA / fine 2× supersampling.</li>\n<li>Interpolation: nearest, bilinear, bicubic, Lanczos 3; nearest preserves original colors and hard edges.</li>\n<li>Export either the full image or a graticule-only transparent mask; opening the export panel draws the required content automatically.</li>\n</ul>";
   const textState = new WeakMap();
   const attrState = new WeakMap();
   let lang = 'zh';
@@ -7440,6 +8809,7 @@ initUI();
   function setLanguage(next) {
     lang = next === 'en' ? 'en' : 'zh';
     window.__PPROJ_LANG = lang;
+    try { localStorage.setItem('pg-lang', lang); } catch (e) {}
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
     document.body.classList.toggle('lang-en', lang === 'en');
     if (lang === 'en') applyAll(); else {
@@ -7458,6 +8828,10 @@ initUI();
     if (btn) btn.title = lang === 'en' ? 'Switch language' : '切换界面语言';
     try { if (typeof window.__syncProjPickerLanguage === 'function') window.__syncProjPickerLanguage(); } catch (e) {}
     try { if (typeof window.__syncProjPicker === 'function') window.__syncProjPicker(); } catch (e) {}
+    try { if (typeof window.__syncInvProjUI === 'function') window.__syncInvProjUI(); } catch (e) {}
+    try { if (typeof window.__syncLineStyleUI === 'function') window.__syncLineStyleUI(); } catch (e) {}
+    try { if (typeof window.__syncColorPickerUI === 'function') window.__syncColorPickerUI(); } catch (e) {}
+    try { if (typeof window.__syncCustomSelects === 'function') window.__syncCustomSelects(); } catch (e) {}
     try { if (typeof syncCurrentProjectionLabel === 'function') syncCurrentProjectionLabel(); } catch (e) {}
     try { if (typeof syncPreviewMeta === 'function') syncPreviewMeta(); } catch (e) {}
     try { if (typeof window.__syncTabScrollHint === 'function') window.__syncTabScrollHint(); } catch (e) {}
@@ -7470,6 +8844,10 @@ initUI();
   if (btn) btn.title = '切换界面语言';
   const txt = document.getElementById('langTxt');
   if (txt) txt.textContent = 'EN';
+  try {
+    const saved = localStorage.getItem('pg-lang');
+    if (saved === 'en' || saved === 'zh') setLanguage(saved);
+  } catch (e) {}
   // Initial translations are not needed in Chinese; keep the observer ready for dynamic UI.
 })();
 
