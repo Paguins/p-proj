@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FBF9F4">
-<meta name="app-version" content="1.5.2">
+<meta name="app-version" content="1.5.5">
 <title>P.proj</title>
 <style>
 :root{
@@ -646,7 +646,7 @@ body.lang-en .grid .p-tag,body.lang-en .p-row .hint{letter-spacing:0}
 
 
 /* ===== 单文件 · 竖版极简 ===== */
-.back-home,#layoutBtn,.side-info,details.about,.p-readout{display:none!important}
+.back-home,.side-info,details.about,.p-readout{display:none!important}
 body.app-stack .hint{display:none!important}
 body.app-stack #tabs{grid-template-columns:repeat(6,1fr)}
 body.app-stack #tabs button{font-size:10px;padding:0 2px}
@@ -735,7 +735,7 @@ body.adv-hidden .app{grid-template-rows:50px minmax(0,1fr) 124px}
 .inv-toolbar button{border:1px solid rgba(255,255,255,.22);background:rgba(10,14,18,.68);color:#fff;font-size:11px;line-height:1;padding:6px 8px;border-radius:5px;cursor:pointer}
 .inv-toolbar .inv-primary{background:var(--accent);border-color:var(--accent)}
 #invZoomPct{color:#fff;font-size:10px;font-variant-numeric:tabular-nums;background:rgba(10,14,18,.68);padding:5px 6px;border-radius:4px;min-width:38px;text-align:center}
-.inv-ov-hint{position:absolute;left:6px;bottom:6px;color:rgba(255,255,255,.72);font-size:9px;background:rgba(0,0,0,.42);padding:3px 6px;border-radius:4px;pointer-events:none}
+.inv-ov-hint{position:absolute;left:6px;bottom:6px;z-index:3;color:rgba(255,255,255,.72);font-size:9px;background:rgba(0,0,0,.42);padding:3px 6px;border-radius:4px;pointer-events:none}
 #invSourceOpts{display:flex;flex-direction:column;gap:4px}
 .inv-eq-hint{margin-top:6px;padding:6px 8px;border:1px dashed #C9A97F;border-radius:6px;background:#FFF8ED;font-size:9px;line-height:1.5;color:#6F6151}
 
@@ -812,6 +812,7 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
 <aside class="rail">
   <button id="themeBtn" class="rail-btn" type="button" title="切换主题模式"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="7"/><path d="M12 5a7 7 0 0 1 0 14z" fill="currentColor" stroke="none"/></svg></span><span class="rl" id="themeTxt">深色</span></button>
   <button id="langBtn" class="rail-btn" type="button" title="切换界面语言" data-i18n-ignore="1"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 6h8M8 4v2M5.5 6c0 3.2 2.1 6.2 5.5 7.3M12 9c-1.1 2.3-3.2 4.3-6.5 5.2"/><path d="m14 20 4-9 4 9M15.5 17h5"/></svg></span><span class="rl" id="langTxt">EN</span></button>
+  <button id="layoutBtn" class="rail-btn" type="button" title="横屏 / 竖屏"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="4" width="16" height="16"/><path d="M9 4v16"/></svg></span><span class="rl" id="layoutTxt">竖屏</span></button>
   <button id="resetAllBtn" class="rail-btn" type="button" title="恢复默认参数"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4v6h6"/><path d="M4.5 10a8 8 0 1 1 2 8"/></svg></span><span class="rl">重置</span></button>
 </aside>
 
@@ -1035,7 +1036,7 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
           <canvas id="srcRangePreview" width="240" height="120" aria-label="导入范围在等距圆柱中的位置"></canvas>
         </div>
       </div>
-      <div class="src-range src-range-off" id="srcRangeInverse" hidden>逆变换按完整源影像处理，不使用导入范围。</div>
+      <div class="src-range src-range-off" id="srcRangeInverse" hidden>当前源投影类型暂不支持导入范围；圆柱类源投影可使用导入范围。</div>
     </section>
 
     <section class="side-group">
@@ -1047,6 +1048,10 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
           <option value="equirectangular">等距圆柱 Equirectangular</option>
           <option value="mercator">墨卡托 Mercator</option>
           <option value="miller">米勒圆柱 Miller</option>
+          <option value="miller2">米勒圆柱 II Miller Cylindrical II</option>
+          <option value="millerPerspective">米勒透视折衷 Miller Perspective Compromise</option>
+          <option value="tobler1">托布勒变体 I Tobler Variant I</option>
+          <option value="tobler2">托布勒变体 II Tobler Variant II</option>
           <option value="lambertCEA">圆柱等面积 CEA</option>
           <option value="gallPeters">高尔-彼得斯 Gall-Peters</option>
         </optgroup>
@@ -1114,6 +1119,7 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
         <div class="seg" style="margin-bottom:6px">
           <button id="eqModeA_Btn" class="btn btn-primary" type="button">按北极定义</button>
           <button id="eqModeB_Btn" class="btn btn-outline" type="button">按两点定义</button>
+          <button id="eqModeC_Btn" class="btn btn-outline" type="button">移动现有极点</button>
         </div>
         <div id="eqModeA">
           <div class="ctrl-row"><label for="eqLatRange">新北极纬度</label><input type="range" id="eqLatRange" min="-90" max="90" step="1" value="0"><input type="number" id="eqLat" value="0" class="num-in"></div>
@@ -1133,6 +1139,15 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
             <canvas id="pickCanvas" style="width:100%;aspect-ratio:2/1;display:block;touch-action:none;cursor:crosshair"></canvas>
           </div>
           <div class="hint" style="margin-top:4px">拖动 A / B 定义新赤道；重合或对跖无效。</div>
+        </div>
+        <div id="eqModeC" style="display:none">
+          <div class="ctrl-row"><label for="eqMoveLatRange">移动纬度</label><input type="range" id="eqMoveLatRange" min="0" max="180" step="1" value="0"><input type="number" id="eqMoveLat" value="0" class="num-in"></div>
+          <div class="ctrl-row"><label for="eqMoveLonRange">移动经度</label><input type="range" id="eqMoveLonRange" min="0" max="360" step="1" value="0"><input type="number" id="eqMoveLon" value="0" class="num-in"></div>
+          <div class="hint">从原北极移动：移动纬度 0–180° 表示移动距离，移动经度 0–360° 表示移动方向。</div>
+          <div style="border:1px solid var(--line);overflow:hidden;background:var(--field);margin-top:5px">
+            <canvas id="eqMoveCanvas" style="width:100%;aspect-ratio:2/1;display:block;touch-action:none;cursor:grab"></canvas>
+          </div>
+          <div class="hint" style="margin-top:4px">拖动小图：左右改变移动经度，上下改变移动纬度。</div>
         </div>
       </div>
 
@@ -1233,6 +1248,11 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
             <option value="equirectangular" selected>等距圆柱</option>
             <option value="mercator">墨卡托（比例数值可调）</option>
             <option value="miller">米勒圆柱</option>
+            <option value="compactMiller">紧凑型米勒</option>
+            <option value="miller2">米勒圆柱 II</option>
+            <option value="millerPerspective">米勒透视折衷</option>
+            <option value="tobler1">托布勒变体 I</option>
+            <option value="tobler2">托布勒变体 II</option>
             <option value="gallPeters">高尔-彼得斯</option>
             <option value="lambertCEA">圆柱等面积</option>
           </optgroup>
@@ -1261,6 +1281,12 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
         <div class="field" hidden><label for="invTarget">输出投影</label><select id="invTarget">
           <option value="equirectangular" selected>等距圆柱（2:1）</option>
           <option value="mercator">墨卡托（比例数值可调）</option>
+          <option value="miller">米勒圆柱</option>
+          <option value="compactMiller">紧凑型米勒</option>
+          <option value="miller2">米勒圆柱 II</option>
+          <option value="millerPerspective">米勒透视折衷</option>
+          <option value="tobler1">托布勒变体 I</option>
+          <option value="tobler2">托布勒变体 II</option>
           <option value="equalEarth">Equal Earth</option>
           <option value="mollweide">摩尔威德</option>
           <option value="robinson">罗宾逊</option>
@@ -1299,9 +1325,9 @@ body.app-stack.actionbar-focus .save-row{display:none!important}
             <div class="ctx-row"><label for="invOrthoLon">中心经线</label><input type="range" id="invOrthoLonRange" min="-180" max="180" step="0.5" value="0"><input type="number" id="invOrthoLon" value="0" step="0.5" class="num-in"></div>
             <div class="ctx-row"><label for="invOrthoLat">中心纬度</label><input type="range" id="invOrthoLatRange" min="-90" max="90" step="0.5" value="0"><input type="number" id="invOrthoLat" value="0" step="0.5" class="num-in"></div>
           </div>
-          <div class="ctx-row"><label for="invZoom">对齐缩放</label><input type="range" id="invZoomRange" min="0.2" max="10" step="0.01" value="1"><input type="number" id="invZoom" value="1" step="0.01" class="num-in"></div>
-          <div class="ctx-row"><label for="invOffX">水平偏移</label><input type="range" id="invOffXRange" min="-1" max="1" step="0.005" value="0"><input type="number" id="invOffX" value="0" step="0.005" class="num-in"></div>
-          <div class="ctx-row"><label for="invOffY">垂直偏移</label><input type="range" id="invOffYRange" min="-1" max="1" step="0.005" value="0"><input type="number" id="invOffY" value="0" step="0.005" class="num-in"></div>
+          <div class="ctx-row"><label for="invZoom">对齐缩放</label><input type="range" id="invZoomRange" min="0.2" max="50" step="0.01" value="1"><input type="number" id="invZoom" value="1" step="0.01" class="num-in"></div>
+          <div class="ctx-row"><label for="invOffX">水平偏移</label><input type="range" id="invOffXRange" min="-50" max="50" step="0.005" value="0"><input type="number" id="invOffX" value="0" step="0.005" class="num-in"></div>
+          <div class="ctx-row"><label for="invOffY">垂直偏移</label><input type="range" id="invOffYRange" min="-50" max="50" step="0.005" value="0"><input type="number" id="invOffY" value="0" step="0.005" class="num-in"></div>
         </div>
         <div class="inv-eq-hint" id="invEqHint" hidden>等差分纬线多圆锥（1963）为作者基于公开资料 + 多轮拟合的近似模型；与官方出版地图不会逐像素一致。源图按所选“源图极区”模型反算，结果用于转换、比较与近似对齐。平头裁切源图会缺少极区，逆变换不会补出被裁掉的内容。</div>
       </div>
@@ -1566,8 +1592,14 @@ function sourceRangeIsFull() {
   const r = state.srcRange;
   return !!r && r.lonMin <= -180 + 1e-6 && r.lonMax >= 180 - 1e-6 && r.latMin <= -90 + 1e-6 && r.latMax >= 90 - 1e-6;
 }
+function inverseSourceRangeSupported() {
+  if (typeof invSourceProj !== 'function') return false;
+  try { const P = invSourceProj(); return !!(P && P.cyl); } catch (e) { return false; }
+}
 function sourceRangePartial() {
-  return state.tab !== 'inverse' && !sourceRangeIsFull();
+  if (sourceRangeIsFull()) return false;
+  if (state.tab === 'inverse') return inverseSourceRangeSupported();
+  return true;
 }
 function sourceRangeAspect() {
   const r = state.srcRange || { lonMin: -180, lonMax: 180, latMin: -90, latMax: 90 };
@@ -1634,10 +1666,11 @@ function refreshSourceInfo() {
 function syncSourceRangeUI() {
   const r = state.srcRange || { lonMin: -180, lonMax: 180, latMin: -90, latMax: 90 };
   const inv = state.tab === 'inverse';
+  const invUnsupported = inv && !inverseSourceRangeSupported();
   const box = $('srcRangeBox'), off = $('srcRangeInverse'), bar = $('srcRangeBar');
-  if (bar) bar.hidden = inv;
-  if (box) box.hidden = inv || !srcRangeOpen;
-  if (off) off.hidden = !inv;
+  if (bar) bar.hidden = invUnsupported;
+  if (box) box.hidden = invUnsupported || !srcRangeOpen;
+  if (off) off.hidden = !invUnsupported;
   const tog = $('srcRangeToggle');
   if (tog) tog.setAttribute('aria-expanded', srcRangeOpen ? 'true' : 'false');
   const sum = $('srcRangeSummary');
@@ -1656,7 +1689,9 @@ function syncSourceRangeUI() {
   if (badge) badge.textContent = label;
   const note = $('srcRangeNote');
   if (note) {
-    if (state.loaded && !inv && sourceRangePartial()) {
+    if (state.loaded && inv && sourceRangePartial()) {
+      note.textContent = '圆柱类源投影 · 局部范围导入';
+    } else if (state.loaded && !inv && sourceRangePartial()) {
       const eq = Math.round(state.width * 360 / (r.lonMax - r.lonMin));
       note.textContent = '等距圆柱 · 图块等效整幅约 ' + eq + 'px';
     } else {
@@ -1669,6 +1704,8 @@ function syncSourceRangeUI() {
 function setSourceRange(next, silent) {
   state.srcRange = normalizeSourceRange(next || state.srcRange);
   syncSourceRangeUI();
+  if (state.tab === 'inverse' && typeof scheduleInvPreview === 'function') scheduleInvPreview();
+  if (state.tab === 'equator' && $('eqModeC_Btn') && $('eqModeC_Btn').classList.contains('btn-primary')) scheduleEqMoveCanvas();
   if (!silent) {
     if (state.loaded) markDirty();
     else setStatus('已设置导入范围。');
@@ -2129,6 +2166,71 @@ function eck4_inv(x, y) {
 }
 
 /* ===== 补充投影（ArcGIS 常见投影） ===== */
+/* ===== Miller family variants ===== */
+const MILL2_YMAX = 1.5 * Math.log(Math.tan(Math.PI / 4 + HPI / 3));
+function mill2_fwd(l, p) {
+  if (Math.abs(p) > HPI + 1e-9) return null;
+  return [l, 1.5 * Math.log(Math.tan(Math.PI / 4 + p / 3))];
+}
+function mill2_inv(x, y) {
+  if (Math.abs(y) > MILL2_YMAX + 1e-9) return null;
+  const p = 3 * (Math.atan(Math.exp(y / 1.5)) - Math.PI / 4);
+  if (Math.abs(p) > HPI + 1e-6) return null;
+  return [x, p];
+}
+const MILLP_YMAX = Math.sin(Math.PI / 4) + Math.tan(Math.PI / 4);
+function millp_fwd(l, p) {
+  if (Math.abs(p) > HPI + 1e-9) return null;
+  const t = p / 2;
+  return [l, Math.sin(t) + Math.tan(t)];
+}
+function millp_inv(x, y) {
+  if (Math.abs(y) > MILLP_YMAX + 1e-9) return null;
+  let t = clamp(y * 0.5, -Math.PI / 4, Math.PI / 4);
+  for (let i = 0; i < 8; i++) {
+    const c = Math.cos(t);
+    const f = Math.sin(t) + Math.tan(t) - y;
+    const df = c + 1 / (c * c);
+    t -= f / df;
+    t = clamp(t, -Math.PI / 4, Math.PI / 4);
+  }
+  return [x, 2 * t];
+}
+const TOB1_YMAX = HPI + Math.pow(HPI, 3) / 6;
+function tob1_fwd(l, p) {
+  if (Math.abs(p) > HPI + 1e-9) return null;
+  return [l, p + p * p * p / 6];
+}
+function tob1_inv(x, y) {
+  if (Math.abs(y) > TOB1_YMAX + 1e-9) return null;
+  let p = clamp(y, -HPI, HPI);
+  for (let i = 0; i < 8; i++) {
+    const f = p + p * p * p / 6 - y;
+    const df = 1 + p * p / 2;
+    p -= f / df;
+    p = clamp(p, -HPI, HPI);
+  }
+  return [x, p];
+}
+const TOB2_YMAX = HPI + Math.pow(HPI, 3) / 6 + Math.pow(HPI, 5) / 24;
+function tob2_fwd(l, p) {
+  if (Math.abs(p) > HPI + 1e-9) return null;
+  const p2 = p * p;
+  return [l, p + p * p2 / 6 + p * p2 * p2 / 24];
+}
+function tob2_inv(x, y) {
+  if (Math.abs(y) > TOB2_YMAX + 1e-9) return null;
+  let p = clamp(y, -HPI, HPI);
+  for (let i = 0; i < 8; i++) {
+    const p2 = p * p;
+    const f = p + p * p2 / 6 + p * p2 * p2 / 24 - y;
+    const df = 1 + p2 / 2 + 5 * p2 * p2 / 24;
+    p -= f / df;
+    p = clamp(p, -HPI, HPI);
+  }
+  return [x, p];
+}
+
 const CM_YMAX = 0.6000207669862655 * PI;
 function cm_fwd(l, p) {
   const p2 = p * p;
@@ -2336,6 +2438,10 @@ const PROJ_LIST = {
   eckert4:         { name: '埃克特 IV', fwd: eck4_fwd, inv: eck4_inv, xMax: ECK_xMax, yMax: ECK_yMax, kind: 'pseudo' },
   cassini:                { name: '卡西尼', fwd: cassini_fwd, inv: cassini_inv, xMax: HPI, yMax: HPI, kind: 'pseudo', outlineLonLat: [CASSINI_OUTLINE] },
   compactMiller:          { name: '紧凑型米勒', fwd: cm_fwd, inv: cm_inv, xMax: PI, yMax: CM_YMAX, kind: 'rect' },
+  miller2:                { name: '米勒圆柱 II', fwd: mill2_fwd, inv: mill2_inv, xMax: PI, yMax: MILL2_YMAX, kind: 'rect' },
+  millerPerspective:      { name: '米勒透视折衷', fwd: millp_fwd, inv: millp_inv, xMax: PI, yMax: MILLP_YMAX, kind: 'rect' },
+  tobler1:                { name: '托布勒变体 I', fwd: tob1_fwd, inv: tob1_inv, xMax: PI, yMax: TOB1_YMAX, kind: 'rect' },
+  tobler2:                { name: '托布勒变体 II', fwd: tob2_fwd, inv: tob2_inv, xMax: PI, yMax: TOB2_YMAX, kind: 'rect' },
   quarticAuthalic:        { name: '四次等积地图', fwd: qa_fwd, inv: qa_inv, xMax: PI, yMax: SQRT2, kind: 'pseudo' },
   eckertGreifendorff:     { name: '埃克特-格里芬多夫', fwd: eg_fwd, inv: eg_inv, xMax: 3.0614674589207183, yMax: SQRT2, kind: 'pseudo' },
   perspectiveCylindrical: { name: '透视圆柱', fwd: pc_fwd, inv: pc_inv, xMax: PC_XMAX, yMax: PC_YMAX, kind: 'rect' },
@@ -3367,11 +3473,96 @@ function initEqPoleCanvas() {
   p.addEventListener('pointerup', end);
   p.addEventListener('pointercancel', end);
 }
+/* 移动现有极点：小图实时重算原始影像 */
+let eqMoveRaf = 0;
+function scheduleEqMoveCanvas() {
+  if (eqMoveRaf) return;
+  eqMoveRaf = requestAnimationFrame(() => { eqMoveRaf = 0; drawEqMoveCanvas(); });
+}
+function drawEqMoveCanvas() {
+  const c = $('eqMoveCanvas');
+  if (!c) return;
+  const W = 420, H = 210;
+  if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, W, H);
+  if (!state.loaded || !state.imageData) return;
+  const basis = buildEquatorBasis();
+  const e0 = basis.e0, e1 = basis.e1, n = basis.n;
+  const img = g.createImageData(W, H);
+  const data = img.data, out = [0, 0, 0, 0];
+  for (let y = 0; y < H; y++) {
+    const B = (0.5 - (y + 0.5) / H) * PI;
+    const cp = Math.cos(B), sp = Math.sin(B);
+    for (let x = 0; x < W; x++) {
+      const L = ((x + 0.5) / W - 0.5) * 2 * PI;
+      const xp = cp * Math.cos(L), yp = cp * Math.sin(L), zp = sp;
+      const gx = e0[0] * xp + e1[0] * yp + n[0] * zp;
+      const gy = e0[1] * xp + e1[1] * yp + n[1] * zp;
+      const gz = e0[2] * xp + e1[2] * yp + n[2] * zp;
+      if (sampleInto(Math.atan2(gy, gx), Math.asin(clamp(gz, -1, 1)), out)) {
+        const i = (y * W + x) * 4;
+        data[i] = out[0]; data[i + 1] = out[1]; data[i + 2] = out[2]; data[i + 3] = out[3];
+      }
+    }
+  }
+  g.putImageData(img, 0, 0);
+}
+let eqMoveDrag = null;
+function initEqMoveCanvas() {
+  const c = $('eqMoveCanvas');
+  if (!c || c.__eqMoveBound) return;
+  c.__eqMoveBound = true;
+  const setVals = (lat, lon) => {
+    lat = clamp(lat, 0, 180); lon = ((lon % 360) + 360) % 360;
+    $('eqMoveLat').value = lat; $('eqMoveLatRange').value = lat;
+    $('eqMoveLon').value = lon; $('eqMoveLonRange').value = lon;
+    scheduleEqMoveCanvas();
+  };
+  c.addEventListener('pointerdown', e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    const r = c.getBoundingClientRect();
+    eqMoveDrag = {
+      x: e.clientX, y: e.clientY, r,
+      lat: parseFloat($('eqMoveLat').value) || 0,
+      lon: parseFloat($('eqMoveLon').value) || 0
+    };
+    try { c.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  c.addEventListener('pointermove', e => {
+    if (!eqMoveDrag) return;
+    const dx = (e.clientX - eqMoveDrag.x) / Math.max(1, eqMoveDrag.r.width) * 360;
+    const dy = (e.clientY - eqMoveDrag.y) / Math.max(1, eqMoveDrag.r.height) * 180;
+    setVals(eqMoveDrag.lat - dy, eqMoveDrag.lon + dx);
+  });
+  const end = () => { if (eqMoveDrag) { eqMoveDrag = null; markDirty(); } };
+  c.addEventListener('pointerup', end);
+  c.addEventListener('pointercancel', end);
+}
+
 /* 赤道变换的正交基：e0 = 新本初子午线方向，e1 = 新东向，n = 新北极 */
 function buildEquatorBasis() {
   const modeB = $('eqModeB_Btn').classList.contains('btn-primary');
+  const modeC = $('eqModeC_Btn') && $('eqModeC_Btn').classList.contains('btn-primary');
   let e0, e1, n;
-  if (!modeB) {
+  if (modeC) {
+    const d = clamp(parseFloat(($('eqMoveLat') || {}).value) || 0, 0, 180) * D2R;
+    const a = (((parseFloat(($('eqMoveLon') || {}).value) || 0) % 360) + 360) % 360 * D2R;
+    n = [Math.sin(d) * Math.cos(a), Math.sin(d) * Math.sin(a), Math.cos(d)];
+    if (d < 1e-9) {
+      e0 = [1, 0, 0]; e1 = [0, 1, 0];
+    } else {
+      const K = [-Math.sin(a), Math.cos(a), 0];
+      const c = Math.cos(d), s = Math.sin(d);
+      const rotate = (v) => {
+        const cross = [K[1] * v[2] - K[2] * v[1], K[2] * v[0] - K[0] * v[2], K[0] * v[1] - K[1] * v[0]];
+        const kd = K[0] * v[0] + K[1] * v[1] + K[2] * v[2];
+        return [v[0] * c + cross[0] * s + K[0] * kd * (1 - c), v[1] * c + cross[1] * s + K[1] * kd * (1 - c), v[2] * c + cross[2] * s + K[2] * kd * (1 - c)];
+      };
+      e0 = rotate([1, 0, 0]); e1 = rotate([0, 1, 0]);
+    }
+  } else if (!modeB) {
     const pLat = (parseFloat($('eqLat').value) || 0) * D2R;
     const pLon = (parseFloat($('eqLon').value) || 0) * D2R;
     const spin = (parseFloat($('eqSpin').value) || 0) * D2R;
@@ -4585,7 +4776,7 @@ async function render(opts) {
     let W = Math.max(200, Math.round(state.outputSize || state.width));
     const MAX_PIX = 250e6;
     const tight = $('tightCrop') ? $('tightCrop').checked : true;
-    const cropOn = tight && sourceRangePartial() && tab !== 'inverse';
+    const cropOn = tight && sourceRangePartial();
     const buildForOutput = (w) => {
       let sc = buildScene(tab, w);
       if (cropOn) {
@@ -4606,7 +4797,7 @@ async function render(opts) {
     const qv = parseInt($('quality').value, 10) || 0;
     const SS = (!gridOnly && qv === 2 && scene.W * scene.H * 4 <= 12e6) ? 2 : 1;
 
-    const rangeMask = sourceRangePartial();
+    const rangeMask = tab !== 'inverse' && sourceRangePartial();
     let base = null;
     if (!gridOnly || rangeMask) {
       base = await renderBase(scene, token, SS, qv !== 0);
@@ -4725,7 +4916,7 @@ function setSource(canvas, w, h, name, autoRender) {
   setStatus('已载入源影像，开始渲染…');
   syncActionLabels();
   if (autoRender) render({});
-  if (state.tab === 'equator') requestAnimationFrame(() => { drawPickCanvas(); drawEqPoleCanvas(); });
+  if (state.tab === 'equator') requestAnimationFrame(() => { drawPickCanvas(); drawEqPoleCanvas(); scheduleEqMoveCanvas(); });
 }
 
 function loadFile(file) {
@@ -5028,7 +5219,7 @@ function applyTheme(dark) {
 }
 
 const PROJ_SHORT = {
-  equirectangular: '等距圆柱', mercator: '墨卡托', miller: '米勒圆柱', lambertCEA: '圆柱等面积',
+  equirectangular: '等距圆柱', mercator: '墨卡托', miller: '米勒圆柱', miller2: '米勒圆柱 II', millerPerspective: '米勒透视折衷', tobler1: '托布勒变体 I', tobler2: '托布勒变体 II', compactMiller: '紧凑型米勒', lambertCEA: '圆柱等面积',
   gallPeters: '高尔-彼得斯', equalEarth: '平等地球', mollweide: '摩尔威德', hammer: '哈默',
   sinusoidal: '正弦', robinson: '罗宾逊', winkel: '温克尔三重', aitoff: '艾托夫',
   naturalEarth: '自然地球', kavrayskiy: '卡夫拉伊斯基七世', eckert4: '埃克特 IV'
@@ -5168,7 +5359,7 @@ function syncContextBand() {
   const c = $('ctxTag'); if (c) c.textContent = names[tab] || '全球';
   const tl = $('tabLabel'); if (tl) tl.textContent = names[tab] || '全球';
   syncCurrentProjectionLabel();
-  if (tab === 'equator') requestAnimationFrame(() => { drawPickCanvas(); drawEqPoleCanvas(); });
+  if (tab === 'equator') requestAnimationFrame(() => { drawPickCanvas(); drawEqPoleCanvas(); scheduleEqMoveCanvas(); });
   syncSourceRangeUI();
   const pab = $('planetAspectBar');
   if (pab) pab.hidden = tab !== 'planet';
@@ -5186,24 +5377,52 @@ function syncTabScrollHint() {
 window.__syncTabScrollHint = syncTabScrollHint;
 
 /* ---------- 横版 / 竖版 ---------- */
+const LAYOUT_PREF_KEY = 'pg-layout';
+function layoutPreference() {
+  try {
+    const v = localStorage.getItem(LAYOUT_PREF_KEY);
+    if (v === 'mobile' || v === 'desktop') return v;
+  } catch (e) {}
+  return null;
+}
+function autoStackLayout() {
+  if (window.__DSH_PHONE_LAYOUT !== true) return false;
+  const landscape = window.matchMedia ? window.matchMedia('(orientation: landscape)').matches : (window.innerWidth > window.innerHeight);
+  return !(landscape && window.innerWidth >= 720);
+}
+function syncLayoutButton(stack) {
+  const btn = $('layoutBtn'), txt = $('layoutTxt');
+  if (!btn) return;
+  if (txt) txt.textContent = stack ? '桌面版' : '手机版';
+  btn.title = stack ? '切换到桌面版布局' : '切换到手机版布局';
+  btn.setAttribute('aria-label', btn.title);
+}
 function syncLayout(init) {
-  const phone = (typeof window.__DSH_PHONE_LAYOUT === 'boolean') ? window.__DSH_PHONE_LAYOUT : false;
-  state.forceStack = phone;
-  document.body.classList.toggle('app-stack', phone);
-  if (phone) return;
+  const pref = layoutPreference();
+  const stack = pref === 'mobile' ? true : (pref === 'desktop' ? false : autoStackLayout());
+  state.forceStack = stack;
+  document.body.classList.toggle('app-stack', stack);
+  const top = $('topUtil');
+  const rail = document.querySelector('.rail');
+  const controls = [$('themeBtn'), $('langBtn'), $('layoutBtn'), $('resetAllBtn')];
+  const target = stack ? rail : top;
+  if (target) controls.forEach((el) => { if (el && el.parentElement !== target) target.appendChild(el); });
+  const side = document.querySelector('.side');
   const sideScroll = document.querySelector('.side-scroll');
   const params = $('params');
-  if (sideScroll && params && params.parentElement !== sideScroll) sideScroll.appendChild(params);
-  const top = $('topUtil');
-  if (top) {
-    const tb = $('themeBtn'), rb = $('resetAllBtn'), lb = $('langBtn');
-    if (tb && tb.parentElement !== top) top.appendChild(tb);
-    if (lb && lb.parentElement !== top) top.appendChild(lb);
-    if (rb && rb.parentElement !== top) top.appendChild(rb);
+  if (params && side) {
+    if (stack) {
+      if (side.parentElement) side.parentElement.insertBefore(params, side);
+    } else if (sideScroll && params.parentElement !== sideScroll) {
+      sideScroll.appendChild(params);
+    }
   }
-  const tools = document.querySelector('.stage-tools');
-  const status = $('renderStatus');
-  if (tools && status && status.parentElement !== tools) tools.appendChild(status);
+  if (!stack) {
+    const tools = document.querySelector('.stage-tools');
+    const status = $('renderStatus');
+    if (tools && status && status.parentElement !== tools) tools.appendChild(status);
+  }
+  syncLayoutButton(stack);
 }
 
 /* 尺寸变化后重画源影像预览，避免画布尺寸和容器不同步造成错位 */
@@ -5235,10 +5454,13 @@ function resetAll() {
   $('regAspectRow').hidden = true;
   $('eqModeA_Btn').className = 'btn btn-primary';
   $('eqModeB_Btn').className = 'btn btn-outline';
+  if ($('eqModeC_Btn')) $('eqModeC_Btn').className = 'btn btn-outline';
   $('eqModeA').style.display = 'block';
   $('eqModeB').style.display = 'none';
+  if ($('eqModeC')) $('eqModeC').style.display = 'none';
   const vals = {
     eqLat: 0, eqLon: 90, eqSpin: 0, eqALat: 0, eqALon: 0, eqBLat: 0, eqBLon: 90,
+    eqMoveLat: 0, eqMoveLon: 0,
     hemLon: 0, hemLat: 0,
     regLon: 105, regLat: 35, regStdLat1: 25, regStdLat2: 47,
     regZoom: 1, regOffX: 0, regOffY: 0, regAspectCustom: 1.4286,
@@ -5724,7 +5946,7 @@ function buildPlanetScene(outW, camOverride) {
 
 
 
-const INV_CYL_KEYS = new Set(['equirectangular','mercator','miller','gallPeters','lambertCEA','d3:Mercator','d3:Miller','d3:Equirectangular','d3:CylindricalEqualArea']);
+const INV_CYL_KEYS = new Set(['equirectangular','mercator','miller','miller2','millerPerspective','tobler1','tobler2','compactMiller','gallPeters','lambertCEA','d3:Mercator','d3:Miller','d3:Equirectangular','d3:CylindricalEqualArea']);
 function invSourceProj() {
   const key = ($('invSource') && $('invSource').value) || 'equirectangular';
   const isPoly = POLY_KEYS.has(key);
@@ -5755,9 +5977,9 @@ function invSourceProj() {
   };
 }
 function invAlignGeom(P) {
-  const zoom = clamp(parseFloat(($('invZoom') || {}).value) || 1, 0.1, 20);
-  const ox = clamp(parseFloat(($('invOffX') || {}).value) || 0, -5, 5);
-  const oy = clamp(parseFloat(($('invOffY') || {}).value) || 0, -5, 5);
+  const zoom = clamp(parseFloat(($('invZoom') || {}).value) || 1, 0.1, 50);
+  const ox = clamp(parseFloat(($('invOffX') || {}).value) || 0, -50, 50);
+  const oy = clamp(parseFloat(($('invOffY') || {}).value) || 0, -50, 50);
   const Ab = (P.xMax / P.yMax) || 1;
   const Ai = (state.width && state.height) ? state.width / state.height : Ab;
   let fw, fh;
@@ -5818,7 +6040,7 @@ function drawInvPreview() {
   if (!c) return;
   const rect = c.getBoundingClientRect();
   if (rect.width < 4 || rect.height < 4) return;
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const dpr = Math.min(3, window.devicePixelRatio || 1);
   const cw = Math.round(rect.width * dpr), ch = Math.round(rect.height * dpr);
   if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
   const g = c.getContext('2d');
@@ -6616,10 +6838,42 @@ function initZoomPreview() {
 /* 逆变换 v2：可自定义比例的墨卡托、自定义中心的球面正射、更多常用投影 */
 const INV_SRC_CYL2 = new Set([
   'equirectangular','mercator',
-  'miller','gallPeters','lambertCEA','d3:Mercator','d3:Miller','d3:Equirectangular','d3:CylindricalEqualArea'
+  'miller','miller2','millerPerspective','tobler1','tobler2','compactMiller','gallPeters','lambertCEA','d3:Mercator','d3:Miller','d3:Equirectangular','d3:CylindricalEqualArea'
 ]);
 function invMercatorRatio(id) {
   return clamp(parseFloat(($(id) || {}).value) || 1, 0.1, 10);
+}
+function invCropSourceRange(P) {
+  if (!P || !P.cyl || sourceRangeIsFull()) return P;
+  const r = state.srcRange;
+  if (!r) return P;
+  const lim = isFinite(P.latLim) ? P.latLim : 90;
+  const la0 = Math.max(r.latMin, -lim) * D2R;
+  const la1 = Math.min(r.latMax, lim) * D2R;
+  if (!(la1 > la0)) return P;
+  const q = [
+    P.fwd(r.lonMin * D2R, la0), P.fwd(r.lonMax * D2R, la0),
+    P.fwd(r.lonMin * D2R, la1), P.fwd(r.lonMax * D2R, la1)
+  ];
+  if (q.some(v => !v || !isFinite(v[0]) || !isFinite(v[1]))) return P;
+  let xL0 = q[0][0], xR0 = q[1][0], xL1 = q[2][0], xR1 = q[3][0];
+  const yL0 = q[0][1], yR0 = q[1][1], yL1 = q[2][1], yR1 = q[3][1];
+  const period = 2 * P.xMax;
+  /* A range ending at +180 wraps to -180 inside cylindrical projects; unwrap it. */
+  if (xR0 < xL0) xR0 += period;
+  if (xR1 < xL1) xR1 += period;
+  const xs = [xL0, xR0, xL1, xR1], ys = [yL0, yR0, yL1, yR1];
+  const xmin = Math.min.apply(null, xs), xmax = Math.max.apply(null, xs);
+  const ymin = Math.min.apply(null, ys), ymax = Math.max.apply(null, ys);
+  if (!(xmax - xmin > 1e-9) || !(ymax - ymin > 1e-9)) return P;
+  const cx = (xmin + xmax) / 2, cy = (ymin + ymax) / 2;
+  return Object.assign({}, P, {
+    xMax: (xmax - xmin) / 2, yMax: (ymax - ymin) / 2,
+    fwd: (lonRad, latRad) => {
+      const t = P.fwd(lonRad, latRad);
+      return t ? [t[0] - cx, t[1] - cy] : null;
+    }
+  });
 }
 function invMakeMercator(ratio, latLim, lon0, xMax, yMax, useLatLimit) {
   const base = PROJ_LIST.mercator;
@@ -6679,8 +6933,8 @@ function invSourceProj() {
   const mercRatio = key === 'mercator' ? invMercatorRatio('invMercRatioSrc') : null;
   if (mercRatio) {
     const m = invMakeMercator(mercRatio, latLim, lon0, PROJ_LIST.mercator.xMax, PROJ_LIST.mercator.yMax, true);
-    return { key, name: '墨卡托 · 宽/高 ' + mercRatio.toFixed(2),
-      xMax: m.xMax, yMax: m.yMax, cyl: true, latLim, lon0, fwd: m.fwd, whiteOutside: false, base: m.base, kind: 'rect' };
+    return invCropSourceRange({ key, name: '墨卡托 · 宽/高 ' + mercRatio.toFixed(2),
+      xMax: m.xMax, yMax: m.yMax, cyl: true, latLim, lon0, fwd: m.fwd, whiteOutside: false, base: m.base, kind: 'rect' });
   }
   const base = PROJ_LIST[key] || PROJ_LIST.equirectangular;
   let xMax = base.xMax, yMax = base.yMax;
@@ -6689,7 +6943,7 @@ function invSourceProj() {
     const q = base.fwd(0, latLim * D2R);
     if (q && isFinite(q[1]) && Math.abs(q[1]) > 1e-6) yMax = Math.abs(q[1]);
   }
-  return {
+  return invCropSourceRange({
     key, name: base.name || key, xMax, yMax, cyl, latLim, lon0, whiteOutside: key === 'd3:Orthographic', base, kind: base.kind || 'rect',
     fwd: (lonRad, latRad) => {
       if (cyl && Math.abs(latRad) > latLim * D2R + 1e-9) return null;
@@ -6697,7 +6951,7 @@ function invSourceProj() {
       l = ((l + PI) % (2 * PI) + 2 * PI) % (2 * PI) - PI;
       return base.fwd(l, latRad);
     }
-  };
+  });
 }
 function invTargetProj() {
   const key = ($('invTarget') && $('invTarget').value) || 'equirectangular';
@@ -6790,12 +7044,61 @@ function invShapePath(g, shape, ox, oy, fw, fh) {
 }
 function invFrameGeom(c, P) {
   const rect = c.getBoundingClientRect();
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const dpr = Math.min(3, window.devicePixelRatio || 1);
   const cw = Math.round(rect.width * dpr), ch = Math.round(rect.height * dpr);
   const Ab = (P.xMax / P.yMax) || 1;
   const pad = 10 * dpr;
   const sc = Math.min((cw - pad * 2) / Ab, (ch - pad * 2));
   return { rect, dpr, cw, ch, Ab, pad, sc, ox: (cw - Ab * sc) / 2, oy: (ch - sc) / 2, w: Ab * sc, h: sc };
+}
+function invEnsureMaskSvg(c) {
+  let svg = $('invMaskSvg');
+  if (svg) return svg;
+  svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.id = 'invMaskSvg';
+  svg.setAttribute('aria-hidden', 'true');
+  svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible';
+  const ns = 'http://www.w3.org/2000/svg';
+  const shade = document.createElementNS(ns, 'path');
+  shade.id = 'invMaskShade';
+  shade.setAttribute('fill', '#1a1e21');
+  shade.setAttribute('fill-rule', 'evenodd');
+  const outline = document.createElementNS(ns, 'path');
+  outline.id = 'invMaskOutline';
+  outline.setAttribute('fill', 'none');
+  outline.setAttribute('stroke-width', '1');
+  outline.setAttribute('vector-effect', 'non-scaling-stroke');
+  svg.appendChild(shade);
+  svg.appendChild(outline);
+  c.parentNode.insertBefore(svg, c.nextSibling);
+  return svg;
+}
+function invShapePathD(shape, ox, oy, fw, fh) {
+  if (shape.type === 'ellipse') {
+    return 'M ' + (ox + fw) + ' ' + (oy + fh / 2) + ' A ' + (fw / 2) + ' ' + (fh / 2) + ' 0 1 0 ' + ox + ' ' + (oy + fh / 2) +
+      ' A ' + (fw / 2) + ' ' + (fh / 2) + ' 0 1 0 ' + (ox + fw) + ' ' + (oy + fh / 2) + ' Z';
+  }
+  if (shape.type === 'poly' && shape.pts && shape.pts.length) {
+    const p = shape.pts;
+    let d = 'M ' + (ox + p[0][0] * fw) + ' ' + (oy + p[0][1] * fh);
+    for (let i = 1; i < p.length; i++) d += ' L ' + (ox + p[i][0] * fw) + ' ' + (oy + p[i][1] * fh);
+    return d + ' Z';
+  }
+  return 'M ' + ox + ' ' + oy + ' H ' + (ox + fw) + ' V ' + (oy + fh) + ' H ' + ox + ' Z';
+}
+function syncInvMaskSvg(c, f, shape) {
+  const svg = invEnsureMaskSvg(c);
+  const W = f.rect.width, H = f.rect.height;
+  if (!(W > 0) || !(H > 0)) return;
+  const dpr = f.dpr || 1;
+  const d = invShapePathD(shape, f.ox / dpr, f.oy / dpr, f.w / dpr, f.h / dpr);
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  const shade = $('invMaskShade'), outline = $('invMaskOutline');
+  if (shade) shade.setAttribute('d', 'M 0 0 H ' + W + ' V ' + H + ' H 0 Z ' + d);
+  if (outline) {
+    outline.setAttribute('d', d);
+    outline.setAttribute('stroke', cssVar('--line2', '#D3CFC4'));
+  }
 }
 function drawInvPreview() {
   const c = $('invPreview');
@@ -6816,18 +7119,7 @@ function drawInvPreview() {
     const x0 = geom.cx - geom.w / 2, y0 = geom.cy - geom.h / 2;
     try { g.drawImage(state.sourceCanvas, f.ox + x0 * f.w, f.oy + y0 * f.h, geom.w * f.w, geom.h * f.h); } catch (e) {}
   }
-  g.save();
-  g.beginPath();
-  g.rect(0, 0, f.cw, f.ch);
-  invShapePath(g, shape, f.ox, f.oy, f.w, f.h);
-  g.globalCompositeOperation = 'multiply';
-  g.fillStyle = 'rgba(0,0,0,0.5)';
-  g.fill('evenodd');
-  g.restore();
-  g.beginPath(); invShapePath(g, shape, f.ox, f.oy, f.w, f.h);
-  g.strokeStyle = cssVar('--line2', '#D3CFC4');
-  g.lineWidth = Math.max(1, f.dpr);
-  g.stroke();
+  syncInvMaskSvg(c, f, shape);
 }
 function initInvPreviewDrag() {
   const c = $('invPreview');
@@ -6835,7 +7127,7 @@ function initInvPreviewDrag() {
   const pts = new Map();
   let gesture = null;
   function setView(z, ox, oy) {
-    z = clamp(z, 0.2, 10); ox = clamp(ox, -1, 1); oy = clamp(oy, -1, 1);
+    z = clamp(z, 0.2, 50); ox = clamp(ox, -50, 50); oy = clamp(oy, -50, 50);
     const zi = $('invZoom'), ziR = $('invZoomRange');
     const xo = $('invOffX'), xoR = $('invOffXRange');
     const yo = $('invOffY'), yoR = $('invOffYRange');
@@ -6851,7 +7143,8 @@ function initInvPreviewDrag() {
   }
   function beginPinch() {
     const p = [...pts.values()];
-    gesture = { type: 'pinch', geom: invFrameGeom(c, invSourceProj()), zoom: +$('invZoom').value || 1, ox: +$('invOffX').value || 0, oy: +$('invOffY').value || 0,
+    const P = invSourceProj();
+    gesture = { type: 'pinch', frame: invFrameGeom(c, P), geom: invAlignGeom(P), zoom: +$('invZoom').value || 1, ox: +$('invOffX').value || 0, oy: +$('invOffY').value || 0,
       dist: Math.max(1, Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y)),
       cx: (p[0].x + p[1].x) / 2, cy: (p[0].y + p[1].y) / 2 };
   }
@@ -6868,10 +7161,16 @@ function initInvPreviewDrag() {
       const p = [...pts.values()];
       const dist = Math.max(1, Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y));
       const cx = (p[0].x + p[1].x) / 2, cy = (p[0].y + p[1].y) / 2;
-      const g = gesture.geom;
-      const du = (cx - gesture.cx) * g.dpr / (g.Ab * g.sc);
-      const dv = (cy - gesture.cy) * g.dpr / g.sc;
-      setView(gesture.zoom * dist / gesture.dist, gesture.ox + du, gesture.oy + dv);
+      const f = gesture.frame, g = gesture.geom;
+      const u0 = (gesture.cx * f.dpr - f.ox) / f.w, v0 = (gesture.cy * f.dpr - f.oy) / f.h;
+      const u1 = (cx * f.dpr - f.ox) / f.w, v1 = (cy * f.dpr - f.oy) / f.h;
+      const iu = (u0 - (g.cx - g.w / 2)) / g.w, iv = (v0 - (g.cy - g.h / 2)) / g.h;
+      const z = clamp(gesture.zoom * dist / gesture.dist, 0.2, 50);
+      const baseW = g.w / gesture.zoom, baseH = g.h / gesture.zoom;
+      const w = baseW * z, h = baseH * z;
+      const ox = u1 - 0.5 + w / 2 - iu * w;
+      const oy = v1 - 0.5 + h / 2 - iv * h;
+      setView(z, ox, oy);
     } else if (pts.size === 1 && gesture.type === 'pan') {
       const g = gesture.geom;
       const du = (e.clientX - gesture.x) * g.dpr / (g.Ab * g.sc);
@@ -7309,7 +7608,15 @@ function initUI() {
     if (srcRangeOpen) { ensureSourceRangePreviewBg(); drawSourceRangePreview(); }
   };
   syncSourceRangeUI();
-  if ($('layoutBtn')) $('layoutBtn').onclick = () => {};
+  if ($('layoutBtn')) $('layoutBtn').onclick = () => {
+    const next = document.body.classList.contains('app-stack') ? 'desktop' : 'mobile';
+    try { localStorage.setItem(LAYOUT_PREF_KEY, next); } catch (e) {}
+    syncLayout(true);
+    requestAnimationFrame(() => {
+      try { drawSourcePreview(); } catch (e) {}
+      try { syncTabScrollHint(); } catch (e) {}
+    });
+  };
   $('resetAllBtn').onclick = () => resetAll();
 
   /* 滚轮 */
@@ -7337,7 +7644,7 @@ function initUI() {
   };
 
   /* 数值/滑块同步 */
-  ['projLon','eqLat','eqLon','eqSpin','eqALat','eqALon','eqBLat','eqBLon',
+  ['projLon','eqLat','eqLon','eqSpin','eqALat','eqALon','eqBLat','eqBLon','eqMoveLat','eqMoveLon',
    'hemLon','hemLat','gridLonWidth','gridLatWidth','eqWidth','tropWidth','polarWidth','regZoom','regOffX','regOffY',
    'planetLon','planetLat','planetZ','planetTilt','planetRoll','planetHeading','planetFov',
    'invLatLimit','invLon0','invZoom','invOffX','invOffY','invMercRatioSrc','invMercRatioTgt','invOrthoLon','invOrthoLat'].forEach(bindSync);
@@ -7369,6 +7676,10 @@ function initUI() {
   ['eqLat','eqLatRange','eqLon','eqLonRange'].forEach(id => {
     const el = $(id);
     if (el) el.addEventListener('input', drawEqPoleCanvas);
+  });
+  ['eqMoveLat','eqMoveLatRange','eqMoveLon','eqMoveLonRange'].forEach(id => {
+    const el = $(id);
+    if (el) el.addEventListener('input', scheduleEqMoveCanvas);
   });
   ['axisTilt','regLon','regLat','regStdLat1','regStdLat2','customWidth','regAspectCustom','invMercRatioSrc','invMercRatioTgt'].forEach(id => {
     const el = $(id);
@@ -7537,27 +7848,26 @@ function initUI() {
   });
 
   /* 赤道变换模式 */
-  $('eqModeA_Btn').onclick = () => {
-    $('eqModeA_Btn').className = 'btn btn-primary';
-    $('eqModeB_Btn').className = 'btn btn-outline';
-    $('eqModeA').style.display = 'block';
-    $('eqModeB').style.display = 'none';
-    drawEqPoleCanvas();
+  const applyEqMode = (mode) => {
+    ['A', 'B', 'C'].forEach((m) => {
+      const b = $('eqMode' + m + '_Btn'), p = $('eqMode' + m);
+      if (b) b.className = 'btn ' + (m === mode ? 'btn-primary' : 'btn-outline');
+      if (p) p.style.display = m === mode ? 'block' : 'none';
+    });
+    if (mode === 'A') drawEqPoleCanvas();
+    else if (mode === 'B') requestAnimationFrame(drawPickCanvas);
+    else scheduleEqMoveCanvas();
     markDirty();
   };
-  $('eqModeB_Btn').onclick = () => {
-    $('eqModeB_Btn').className = 'btn btn-primary';
-    $('eqModeA_Btn').className = 'btn btn-outline';
-    $('eqModeB').style.display = 'block';
-    $('eqModeA').style.display = 'none';
-    requestAnimationFrame(drawPickCanvas);
-    markDirty();
-  };
+  $('eqModeA_Btn').onclick = () => applyEqMode('A');
+  $('eqModeB_Btn').onclick = () => applyEqMode('B');
+  if ($('eqModeC_Btn')) $('eqModeC_Btn').onclick = () => applyEqMode('C');
   ['eqALat','eqALon','eqBLat','eqBLon'].forEach(id => {
     $(id).addEventListener('change', () => requestAnimationFrame(drawPickCanvas));
   });
   initPickCanvas();
   initEqPoleCanvas();
+  initEqMoveCanvas();
   window.addEventListener('resize', () => {
     clearTimeout(initUI._rz);
     initUI._rz = setTimeout(() => {
@@ -7565,6 +7875,7 @@ function initUI() {
       drawSourcePreview();
       if (state.tab === 'equator' && $('eqModeB_Btn').classList.contains('btn-primary')) drawPickCanvas();
       if (state.tab === 'equator' && $('eqModeA_Btn').classList.contains('btn-primary')) drawEqPoleCanvas();
+      if (state.tab === 'equator' && $('eqModeC_Btn') && $('eqModeC_Btn').classList.contains('btn-primary')) scheduleEqMoveCanvas();
     }, 120);
   });
 
@@ -7771,7 +8082,7 @@ initUI();
     /* 其它 */
     equirectangular:'other', robinson2:'mix',
     winkel:'mix', naturalEarth:'mix', kavrayskiy:'mix',
-    cassini:'other', compactMiller:'mix', quarticAuthalic:'area', eckertGreifendorff:'area',
+    cassini:'other', compactMiller:'mix', miller2:'mix', millerPerspective:'mix', tobler1:'mix', tobler2:'mix', quarticAuthalic:'area', eckertGreifendorff:'area',
     perspectiveCylindrical:'other', cube:'other', doubleStereographic:'angle', hotine:'angle'
   };
   const LABEL = { area:'等面积', angle:'等角', mix:'折衷', azi:'方位', poly:'多圆锥', other:'其它' };
@@ -7786,7 +8097,7 @@ initUI();
   const PRIORITY = {
     area: ['equalEarth','mollweide','hammer','eckert4','d3:Eckert6','sinusoidal','gallPeters','lambertCEA','d3:Albers','d3:Homolosine','d3:Boggs','d3:Craster'],
     angle: ['mercator','doubleStereographic','hotine','d3:CylindricalStereographic','d3:GringortenQuincuncial','d3:Lagrange'],
-    mix: ['robinson','winkel','naturalEarth','aitoff','d3:NaturalEarth2','miller','kavrayskiy','d3:Times','d3:Bertin1953','d3:Polyconic'],
+    mix: ['robinson','winkel','naturalEarth','aitoff','d3:NaturalEarth2','miller','compactMiller','miller2','millerPerspective','tobler1','tobler2','kavrayskiy','d3:Times','d3:Bertin1953','d3:Polyconic'],
     azi: ['d3:Orthographic','d3:AzimuthalEquidistant'],
     poly: ['eq1963','tan1976','sinSuper','hao','haoOblique'],
     other: ['equirectangular','cassini','cube','perspectiveCylindrical','d3:Gringorten','d3:Gilbert','d3:Wagner']
@@ -7852,7 +8163,7 @@ initUI();
     naturalEarth:'Natural Earth', kavrayskiy:'Kavrayskiy VII', eckert4:'Eckert IV',
     tan1976:'Tan 1976', sinSuper:'Sinus Super', hao:'Hao Axis', haoOblique:'Hao Oblique',
     eq1963:'Eq 1963',
-    cassini:'Cassini', compactMiller:'Compact Miller', quarticAuthalic:'Quartic Authalic',
+    cassini:'Cassini', compactMiller:'Compact Miller', miller2:'Miller Cylindrical II', millerPerspective:'Miller Perspective Compromise', tobler1:'Tobler Variant I', tobler2:'Tobler Variant II', quarticAuthalic:'Quartic Authalic',
     eckertGreifendorff:'Eckert-Greifendorff', perspectiveCylindrical:'Perspective Cylindrical',
     cube:'Cube', doubleStereographic:'Double Stereographic', hotine:'Rectified Skew Orthomorphic'
   };
@@ -8386,6 +8697,7 @@ initUI();
   "纬度": "Latitude",
   "等距圆柱": "Equirectangular",
   "逆变换按完整源影像处理，不使用导入范围。": "Inverse transform processes the full source image and ignores the input extent.",
+  "当前源投影类型暂不支持导入范围；圆柱类源投影可使用导入范围。": "This source projection does not support an input extent; cylindrical source projections do.",
   "已设置导入范围。": "Input extent set.",
   "经度西界": "West bound",
   "经度东界": "East bound",
@@ -8460,6 +8772,10 @@ initUI();
   "横屏 / 竖屏": "Orientation",
   "横屏": "Landscape",
   "竖屏": "Portrait",
+  "桌面版": "Desktop",
+  "手机版": "Mobile",
+  "切换到桌面版布局": "Switch to desktop layout",
+  "切换到手机版布局": "Switch to mobile layout",
   "返回工坊": "Back to Workshop",
   "界面控制": "Interface controls",
   "模式": "Modes",
@@ -8505,6 +8821,11 @@ initUI();
   "绕轴旋转": "Rotation",
   "按北极定义": "Define by North Pole",
   "按两点定义": "Define by Two Points",
+  "移动现有极点": "Move existing pole",
+  "移动纬度": "Move latitude",
+  "移动经度": "Move longitude",
+  "从原北极移动：移动纬度 0–180° 表示移动距离，移动经度 0–360° 表示移动方向。": "From the old North Pole: 0–180° is travel distance, 0–360° is travel azimuth.",
+  "拖动小图：左右改变移动经度，上下改变移动纬度。": "Drag the mini map: left/right moves longitude, up/down moves latitude.",
   "点 A 纬度": "Point A Latitude",
   "点 A 经度": "Point A Longitude",
   "点 B 纬度": "Point B Latitude",
@@ -8622,6 +8943,11 @@ initUI();
   "等距圆柱": "Equirectangular",
   "墨卡托（比例数值可调）": "Mercator (adjustable aspect)",
   "米勒圆柱": "Miller Cylindrical",
+  "紧凑型米勒": "Compact Miller",
+  "米勒圆柱 II": "Miller Cylindrical II",
+  "米勒透视折衷": "Miller Perspective Compromise",
+  "托布勒变体 I": "Tobler Variant I",
+  "托布勒变体 II": "Tobler Variant II",
   "高尔-彼得斯": "Gall–Peters",
   "圆柱等面积": "Cylindrical Equal-Area",
   "Equal Earth 平等地球": "Equal Earth",
